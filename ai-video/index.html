@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fil">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#14386c">
+<title>AI ba 'to? Libreng AI Video Checker para sa YouTube, TikTok at Facebook | Dunong Bantay</title>
+<meta name="claude:search" content="A Snopes-style fact-check tool in Taglish for telling whether a YouTube, TikTok or Facebook video is AI-generated or real. Paste a video link, review flags from its title and caption, answer a short checklist, and get a rating such as Gawa ng AI, Malamang AI, Maling Konteksto or Malamang Totoo. Navy and amber design with a shareable result card and guide pages.">
+
+<meta name="description" content="I-paste ang link ng video mula YouTube, TikTok o Facebook at alamin kung AI o totoo. May simpleng checklist sa Taglish at Snopes-style na rating: Gawa ng AI, Malamang AI, Maling Konteksto o Malamang Totoo. Libre, walang sign-up.">
+<link rel="canonical" href="https://bantay.dunong.org/ai-video/">
+<link rel="alternate" hreflang="fil" href="https://bantay.dunong.org/ai-video/">
+<link rel="alternate" hreflang="en" href="https://bantay.dunong.org/ai-video/en/">
+<link rel="alternate" hreflang="x-default" href="https://bantay.dunong.org/ai-video/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Dunong Bantay">
+<meta property="og:title" content="AI ba 'to? Suriin ang video bago i-share">
+<meta property="og:description" content="Libreng AI video checker para sa YouTube, TikTok at Facebook. Snopes-style na rating, sa Taglish.">
+<meta property="og:url" content="https://bantay.dunong.org/ai-video/"><meta property="og:locale" content="fil_PH">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"AI ba 'to? AI Video Checker","url":"https://bantay.dunong.org/ai-video/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"fil","offers":{"@type":"Offer","price":"0","priceCurrency":"PHP"},"description":"Libreng gabay para malaman kung AI o totoo ang isang video sa YouTube, TikTok o Facebook.","publisher":{"@type":"Organization","name":"Dunong","url":"https://dunong.org/"}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="https://bantay.dunong.org/">🛡️ Dunong Bantay <span>AI ba 'to?</span></a>
+  <nav aria-label="Pangunahing menu"><a href="https://bantay.dunong.org/">Scam Checker</a><a href="./" aria-current="page">AI Video Checker</a><a href="gabay/">Guides</a><a id="langSwitch" href="en/" hreflang="en" lang="en">English</a></nav>
+</header>
+
+<section class="hero"><div class="in">
+  <small>AI VIDEO CHECKER</small>
+  <h1>AI ba 'to? Suriin ang video bago i-share.</h1>
+  <p>I-paste ang link mula YouTube, TikTok o Facebook. Titingnan namin ang title, channel at caption, tapos sasagutin mo ang ilang mabilis na tanong tungkol sa nakikita mo. Sa dulo, may rating ka na puwedeng i-share.</p>
+</div></section>
+
+<main class="wrap">
+
+  <section class="card" aria-labelledby="h1">
+    <span class="step">Hakbang 1</span>
+    <h2 id="h1">I-paste ang link ng video</h2>
+    <form id="urlForm" class="urlrow" autocomplete="off">
+      <label for="url" class="hidden">Link ng video</label>
+      <input id="url" type="url" inputmode="url" placeholder="https://www.tiktok.com/@.../video/..." required>
+      <button type="submit">Suriin ›</button>
+    </form>
+    <p class="hint">Puwede: youtube.com, youtu.be, YouTube Shorts, tiktok.com, vt.tiktok.com, facebook.com, fb.watch at FB Reels.</p>
+    <p id="urlErr" class="err hidden" role="alert"></p>
+    <div class="notice"><b>Tapat na paalala:</b> Walang app na 100% sigurado kung AI ang isang video mula sa link lang. Kaya pinagsasama namin ang makukuhang info sa link at ang sarili mong obserbasyon. Gabay ito para mag-isip muna bago mag-share, hindi pangwakas na hatol.</div>
+  </section>
+
+  <section id="metaCard" class="card hidden" aria-labelledby="h2">
+    <span class="step">Hakbang 2</span>
+    <h2 id="h2">Ano ang nakita namin sa link</h2>
+    <div class="meta">
+      <div id="playerBox"></div>
+      <div class="kv">
+        <b>Platform</b><div id="mPlatform">—</div>
+        <b>Title / caption</b><div id="mTitle">—</div>
+        <b>Nag-post</b><div id="mAuthor">—</div>
+        <b>Kung hindi lumabas ang title o caption, i-paste dito</b>
+        <textarea id="caption" placeholder="I-paste ang caption, title o hashtags ng video..."></textarea>
+        <button type="button" class="ghost" id="rescan" style="margin-top:8px">I-scan ulit ang caption</button>
+      </div>
+    </div>
+    <ul id="flags" class="flags" aria-live="polite"></ul>
+    <h3 style="font-size:17px;margin:16px 0 0;color:var(--navy)">Mga tool para mas masuri</h3>
+    <div class="tools" id="tools"></div>
+  </section>
+
+  <section id="qCard" class="card hidden" aria-labelledby="h3">
+    <span class="step">Hakbang 3</span>
+    <h2 id="h3">Panoorin ang video at sagutin ito</h2>
+    <p class="hint" style="margin-top:0">Hindi kailangang sagutin lahat. Kapag hindi ka sigurado, piliin ang “Di sigurado.” Mas marami kang sagot, mas malinaw ang rating.</p>
+    <div id="questions"></div>
+    <div class="actions"><button type="button" id="showResult">Tingnan ang rating ›</button></div>
+  </section>
+
+  <section id="resultCard" class="card result hidden" aria-labelledby="h4" aria-live="polite">
+    <span class="step">Resulta</span>
+    <h2 id="h4">Fact-check ng video</h2>
+    <div class="claim"><b>Claim</b><span id="rClaim"></span></div>
+    <div class="rating"><div class="badge" id="rIcon" aria-hidden="true"></div><div><div class="lbl">Rating</div><div class="val" id="rLabel"></div></div></div>
+    <div class="meter" id="meter" aria-hidden="true"></div>
+    <div class="meterlbl" aria-hidden="true"><span>Gawa ng AI</span><span>Malamang Totoo</span></div>
+    <p id="rSummary" style="margin:0"></p>
+    <h3>Ano ang nakita</h3>
+    <ul id="rWhy"></ul>
+    <h3>Ano ang dapat gawin</h3>
+    <ul id="rDo"></ul>
+    <div class="actions">
+      <button type="button" id="copyLink">🔗 Kopyahin ang link ng fact-check</button>
+      <button type="button" class="ghost" id="copyText">📋 Kopyahin bilang comment</button>
+      <button type="button" class="ghost" id="dlCard">🖼️ I-download ang result card</button>
+      <button type="button" class="ghost" id="again">↺ Ibang video</button>
+    </div>
+    <p class="disclaimer">Ang rating ay batay sa mga sagot sa checklist at sa makikitang info sa link. Hindi nito sinusuri ang bawat frame ng video, kaya puwede pa itong magkamali. Kapag mahalaga ang usapin (pera, kalusugan, eleksyon, emergency), maghanap ng report mula sa mapagkakatiwalaang news outlet o fact-checker.</p>
+  </section>
+
+  <section class="card" aria-labelledby="hg">
+    <h2 id="hg">Mga gabay</h2>
+    <div class="guides">
+      <a class="gcard" href="gabay/paano-malaman-kung-ai-ang-video/"><h3>Paano malaman kung AI ang video</h3><p>10 senyales na makikita mo mismo sa video, at ang 3 tanong bago mag-share.</p></a>
+      <a class="gcard" href="gabay/ai-label-sa-youtube-tiktok-facebook/"><h3>Saan makikita ang AI label</h3><p>Ang AI labels ng YouTube, TikTok at Facebook, at bakit hindi lahat ng AI video ay may label.</p></a>
+      <a class="gcard" href="gabay/ai-video-scam-at-hoax-sa-pilipinas/"><h3>AI video scams at hoaxes sa Pilipinas</h3><p>Deepfake na endorsement, pekeng ayuda, “himala” videos at iba pa.</p></a>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast" role="status"></div>
+
+<footer><div class="in">
+  <span>🛡️ Dunong Bantay · bahagi ng <a href="https://dunong.org/">Dunong</a></span>
+  <span><a href="gabay/">Guides</a> · <a href="https://dunong.org/privacy/">Privacy</a></span>
+  <span>Para makuha ang title ng video, ipinapadala ang link sa noembed.com o sa platform mismo. Walang ibang info na kinukuha o ini-store.</span>
+</div></footer>
+
+<script src="app.js"></script>
+</body>
+</html>

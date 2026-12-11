@@ -5,7 +5,7 @@ from guides import GUIDES
 SITE = "https://bantay.dunong.org"
 OUT = os.path.join(os.path.dirname(__file__), "..")
 TODAY = datetime.date.today().isoformat()
-VER = "1"
+VER = "2"
 
 def page(path, title, desc, body, schema=None, extra_head=""):
     canon = SITE + ("/" if path == "index" else "/" + path)
@@ -34,7 +34,7 @@ def page(path, title, desc, body, schema=None, extra_head=""):
 <body>
 <header class="site"><div class="wrap">
   <a class="logo" href="/"><img src="/favicon.svg" alt=""><span>Dunong Bantay<small>Totoo ba 'to?</small></span></a>
-  <nav class="top"><a href="/">Suriin</a><a href="/gabay/">Gabay</a><a class="opt" href="/saan-magreport">Mag-report</a></nav>
+  <nav class="top"><a href="/">Scam<span class="lg"> Checker</span></a><a class="ai-link" href="/ai-video/">AI Video</a><a class="gb" href="/gabay/">Gabay</a><a class="opt" href="/saan-magreport">Mag-report</a></nav>
 </div></header>
 <main class="wrap">
 {body}
@@ -93,6 +93,12 @@ home_body = """
   <div style="font-size:2rem">☎️</div>
   <div><a class="num" href="tel:1326">1326</a><br><span class="note">Anti-scam hotline ng gobyerno (CICC). Libre, 24/7, kasama ang holidays.</span></div>
 </div>
+
+<a class="ai-promo" href="/ai-video/">
+  <span class="ai-emo">🎥</span>
+  <span><strong>Bago: AI ba 'to? AI Video Checker</strong><span>I-paste ang link ng video mula TikTok, YouTube o Facebook at alamin kung AI o totoo. May English version din.</span></span>
+  <span class="ai-go">Suriin ang video ›</span>
+</a>
 
 <h2 style="margin-top:30px">Kilalanin ang karaniwang scam</h2>
 """ + guide_cards(limit=6) + """
@@ -223,6 +229,11 @@ page("404", "Hindi makita ang page | Dunong Bantay", "Hindi makita ang page.",
 
 # ---------- sitemap, robots, CNAME, manifest, service worker ----------
 urls = ["/", "/gabay/", "/saan-magreport", "/tungkol"] + [f"/gabay/{g['slug']}" for g in GUIDES]
+# AI Video Checker (sariling folder at theme sa /ai-video/)
+urls += ["/ai-video/", "/ai-video/gabay/", "/ai-video/gabay/paano-malaman-kung-ai-ang-video/",
+         "/ai-video/gabay/ai-label-sa-youtube-tiktok-facebook/", "/ai-video/gabay/ai-video-scam-at-hoax-sa-pilipinas/",
+         "/ai-video/en/", "/ai-video/en/guides/", "/ai-video/en/guides/how-to-tell-if-a-video-is-ai/",
+         "/ai-video/en/guides/ai-labels-on-youtube-tiktok-facebook/", "/ai-video/en/guides/ai-video-scams-and-hoaxes-philippines/"]
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + \
      "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{TODAY}</lastmod></url>\n" for u in urls) + "</urlset>\n"
 open(os.path.join(OUT, "sitemap.xml"), "w").write(sm)

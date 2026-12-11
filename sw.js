@@ -1,5 +1,5 @@
-const CACHE='bantay-v1';
-const CORE=["/", "/style.css?v=1", "/rules.js?v=1", "/app.js?v=1", "/favicon.svg", "/saan-magreport", "/gabay/"];
+const CACHE='bantay-v2';
+const CORE=["/", "/style.css?v=2", "/rules.js?v=2", "/app.js?v=2", "/favicon.svg", "/saan-magreport", "/gabay/"];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
