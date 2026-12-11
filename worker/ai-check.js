@@ -17,8 +17,8 @@
 */
 
 const ALLOWED_ORIGINS = ['https://bantay.dunong.org', 'http://localhost:8000', 'http://127.0.0.1:8000'];
-const CACHE_VERSION = 'v4';
-const WORKER_VERSION = '2026-12-11e';
+const CACHE_VERSION = 'v5';
+const WORKER_VERSION = '2026-12-11f';
 const DAY = 86400;
 
 export default {
@@ -27,6 +27,8 @@ export default {
     const cors = {
       'Access-Control-Allow-Origin': ALLOWED_ORIGINS.includes(origin) ? origin : ALLOWED_ORIGINS[0],
       'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+      'Access-Control-Allow-Headers': 'Content-Type',
+      'Access-Control-Max-Age': '86400',
       'Vary': 'Origin'
     };
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
@@ -136,7 +138,10 @@ async function getMeta(video, diag) {
       const r = await fetchJSON('https://www.tiktok.com/oembed?url=' + encodeURIComponent(t));
       if (r.ok && r.data && r.data.thumbnail_url) return r.data;
       if (r.ok && r.data && r.data.title && !best) best = r.data;
-      if (r.ok && r.data && !r.data.title && r.data.html && !best) best = fromEmbedHtml(r.data.html);
+      if (r.ok && r.data && !r.data.title && r.data.html && !best) {
+        best = fromEmbedHtml(r.data.html);
+        if (!best) diag.push('embed_html=' + String(r.data.html).replace(/\s+/g, ' ').slice(0, 400));
+      }
       diag.push('tiktok_oembed_' + r.status + (r.data ? ':keys=' + Object.keys(r.data).slice(0, 6).join(',') : ':notjson=' + (r.text || '').replace(/\s+/g, ' ').slice(0, 50)));
     }
     // Fallback: TikTok's embed page also carries the video's cover image
