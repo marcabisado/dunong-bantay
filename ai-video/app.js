@@ -7,6 +7,7 @@
   var T = function (fil, en) { return EN ? en : fil; };
   // Automatic AI check (Cloudflare Worker: worker/ai-check.js). Empty = off.
   var AI_API = 'https://ai-check.dunong.org/check';
+  var AI_IMG_API = 'https://ai-check.dunong.org/check-image';
   var SHARE_BASE = EN ? 'https://bantay.dunong.org/ai-video/en/' : 'https://bantay.dunong.org/ai-video/';
   var GUIDE_SCAM = EN ? 'guides/ai-video-scams-and-hoaxes-philippines/' : 'gabay/ai-video-scam-at-hoax-sa-pilipinas/';
   var $ = function (id) { return document.getElementById(id); };
@@ -299,6 +300,8 @@
   function renderFlags(extra) {
     state.scan = scanText(state.title, $('caption').value, state.author);
     var df = detFlag();
+    var noScore = !!(state.det && !state.det.loading && !(state.det.ai && typeof state.det.ai.score === 'number'));
+    $('shotBox').classList.toggle('hidden', !noScore || !AI_IMG_API);
     var all = [].concat(df || [], extra || [], state.scan.flags);
     $('flags').innerHTML = all.map(function (f) { return '<li class="' + f.c + '">' + f.t + '</li>'; }).join('');
     renderTools();
@@ -385,6 +388,39 @@
   }
 
   function usedDetNow() { return !!(state.det && state.det.ai && typeof state.det.ai.score === 'number'); }
+  // Screenshot upload → resize to max 1280px JPEG → Worker → AI detector
+  function checkShot(file) {
+    var st = $('shotStatus'), info = state.info;
+    if (!file || !/^image\//.test(file.type)) { st.textContent = T('Larawan lang ang puwede.', 'Images only, please.'); return; }
+    st.textContent = T('Sinusuri…', 'Checking…');
+    var img = new Image(), url = URL.createObjectURL(file);
+    img.onload = function () {
+      var k = Math.min(1, 1280 / Math.max(img.width, img.height));
+      var c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      c.toBlob(function (blob) {
+        fetch(AI_IMG_API, { method: 'POST', headers: { 'Content-Type': 'image/jpeg' }, body: blob })
+          .then(function (r) { return r.json(); })
+          .then(function (d) {
+            if (state.info !== info) return;
+            if (d && d.ai && typeof d.ai.score === 'number') {
+              state.det = Object.assign({}, state.det || {}, { ai: { score: d.ai.score }, viaShot: true });
+              st.textContent = '';
+            } else {
+              st.textContent = (d && d.ai && /limit/i.test((d.ai.error || '') + (d.ai.message || '')))
+                ? T('Naabot na ng AI detector ang limit ngayong araw.', 'The AI detector has reached today’s limit.')
+                : T('Hindi masuri ang screenshot ngayon. Subukan ulit.', 'Couldn’t check the screenshot right now. Please try again.');
+            }
+            renderFlags(metaExtra);
+          })
+          .catch(function () { st.textContent = T('Hindi masuri ang screenshot ngayon. Subukan ulit.', 'Couldn’t check the screenshot right now. Please try again.'); });
+      }, 'image/jpeg', 0.88);
+    };
+    img.onerror = function () { st.textContent = T('Hindi mabasa ang larawan.', 'Couldn’t read that image.'); };
+    img.src = url;
+  }
+
   function pct(x) { return Math.round(x * 100) + '%'; }
 
   // The detector's verdict as a flag line for Step 2
@@ -397,13 +433,14 @@
     var a = d.ai || {};
     if (typeof a.score === 'number') {
       var sc = a.score;
+      if (d.viaShot) out.push({ c: 'f-ok', t: T('📸 Sinuri ng AI detector ang screenshot mo.', '📸 The AI detector checked your screenshot.') });
       if (sc >= 0.7) out.push({ c: 'f-ai', t: T('🤖 AI detector: ' + pct(sc) + ' ang tsansang gawa ng AI ang frame ng video.', '🤖 AI detector: ' + pct(sc) + ' chance that the video frame is AI-generated.') });
       else if (sc >= 0.4) out.push({ c: 'f-warn', t: T('🤖 AI detector: ' + pct(sc) + ' ang tsansang AI. Hindi tiyak, kaya tingnan ang 4 na tanong sa ibaba.', '🤖 AI detector: ' + pct(sc) + ' chance of AI. Not conclusive, so check the 4 questions below.') });
       else out.push({ c: 'f-ok', t: T('🤖 AI detector: ' + pct(sc) + ' lang ang tsansang AI. Mukhang totoong kuha ang frame ng video.', '🤖 AI detector: only ' + pct(sc) + ' chance of AI. The video frame looks like real footage.') });
     } else if (state.info && state.info.platform === 'facebook') {
-      out.push({ c: 'f-warn', t: T('Hindi masuri ng AI detector ang Facebook videos dahil walang larawang ibinibigay ang Facebook. Gamitin ang 4 na tanong sa ibaba.', 'The AI detector can’t check Facebook videos because Facebook doesn’t share a preview image. Use the 4 questions below.') });
+      out.push({ c: 'f-warn', t: T('Hindi masuri ng AI detector ang Facebook videos dahil walang larawang ibinibigay ang Facebook. Mag-upload ng screenshot ng video sa ibaba, o sagutin ang 4 na tanong.', 'The AI detector can’t check Facebook videos because Facebook doesn’t share a preview image. Upload a screenshot of the video below, or answer the 4 questions.') });
     } else if (a.error === 'no_thumbnail') {
-      out.push({ c: 'f-warn', t: T('Hindi makuha ng AI detector ang larawan ng video na ito (baka private, na-delete, o ayaw ibigay ng TikTok ngayon). Subukan ulit mamaya, o gamitin ang 4 na tanong sa ibaba.', 'The AI detector couldn’t get a preview image for this video (it may be private or deleted, or TikTok refused for now). Try again later, or use the 4 questions below.') });
+      out.push({ c: 'f-warn', t: T('Hindi makuha ng AI detector ang larawan ng video na ito (baka private, na-delete, o ayaw ibigay ng TikTok ngayon). Mag-upload ng screenshot ng video sa ibaba, o sagutin ang 4 na tanong.', 'The AI detector couldn’t get a preview image for this video (it may be private or deleted, or TikTok refused for now). Upload a screenshot of the video below, or answer the 4 questions.') });
     } else if (a.error === 'usage_limit' || /limit/i.test(a.message || '')) {
       out.push({ c: 'f-warn', t: T('Naabot na ng AI detector ang limit nito ngayong araw. Subukan ulit bukas, o gamitin ang 4 na tanong sa ibaba.', 'The AI detector has reached its limit for today. Try again tomorrow, or use the 4 questions below.') });
     } else if (d.error || a.error) {
@@ -591,6 +628,7 @@
 
   /* ---------- Wire up ---------- */
   $('urlForm').addEventListener('submit', function (e) { e.preventDefault(); start($('url').value); });
+  $('shotInput').addEventListener('change', function () { if (this.files[0]) checkShot(this.files[0]); this.value = ''; });
   $('rescan').addEventListener('click', function () { renderFlags(metaExtra); toast(T('Na-scan ulit ang caption', 'Caption scanned again')); });
 
   // Shared link: ?url=...&r=yn-u...

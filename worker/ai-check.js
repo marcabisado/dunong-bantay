@@ -25,11 +25,13 @@ export default {
     const origin = request.headers.get('Origin') || '';
     const cors = {
       'Access-Control-Allow-Origin': ALLOWED_ORIGINS.includes(origin) ? origin : ALLOWED_ORIGINS[0],
-      'Access-Control-Allow-Methods': 'GET, OPTIONS',
+      'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
       'Vary': 'Origin'
     };
     if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
     const reqUrl = new URL(request.url);
+    // POST /check-image : a screenshot uploaded by the visitor (JPEG/PNG/WebP, up to 4 MB)
+    if (request.method === 'POST' && reqUrl.pathname === '/check-image') return checkImage(request, env, cors);
     if (request.method !== 'GET' || reqUrl.pathname !== '/check') return json({ ok: false, error: 'not_found' }, 404, cors);
 
     const video = parseVideoUrl(reqUrl.searchParams.get('url') || '');
@@ -132,6 +134,7 @@ async function getMeta(video, diag) {
       const r = await fetchJSON('https://www.tiktok.com/oembed?url=' + encodeURIComponent(t));
       if (r.ok && r.data && r.data.thumbnail_url) return r.data;
       if (r.ok && r.data && r.data.title && !best) best = r.data;
+      if (r.ok && r.data && !r.data.title && r.data.html && !best) best = fromEmbedHtml(r.data.html);
       diag.push('tiktok_oembed_' + r.status + (r.data ? ':keys=' + Object.keys(r.data).slice(0, 6).join(',') : ':notjson=' + (r.text || '').replace(/\s+/g, ' ').slice(0, 50)));
     }
     // Fallback: TikTok's embed page also carries the video's cover image
@@ -142,6 +145,39 @@ async function getMeta(video, diag) {
     return best;
   }
   return null; // Facebook needs an app token for oEmbed
+}
+
+function fromEmbedHtml(h) {
+  const strip = (x) => x.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/\s+/g, ' ').trim();
+  const sec = (h.match(/<section>([\s\S]*?)<\/section>/) || [])[1] || '';
+  const auth = (h.match(/<a[^>]+title=["']@([^"']+)["'][^>]*href=["']([^"']+)["']/) || h.match(/<a[^>]+href=["'](https:\/\/www\.tiktok\.com\/@([^?"']+))[^"']*["']/) || []);
+  const author = auth[1] && !/^https/.test(auth[1]) ? auth[1] : (auth[2] || '');
+  const para = (sec.match(/<p>([\s\S]*?)<\/p>/) || [])[1];
+  const title = strip(para || sec);
+  return title || author ? { title: title.slice(0, 300), author_name: author, author_url: author ? 'https://www.tiktok.com/@' + author : '' } : null;
+}
+
+async function checkImage(request, env, cors) {
+  if (!env.SE_USER || !env.SE_SECRET) return json({ ok: false, ai: { error: 'not_configured' } }, 200, cors);
+  const type = (request.headers.get('Content-Type') || '').split(';')[0].trim();
+  if (!/^image\/(jpeg|png|webp)$/.test(type)) return json({ ok: false, ai: { error: 'bad_type' } }, 400, cors);
+  const buf = await request.arrayBuffer();
+  if (!buf.byteLength || buf.byteLength > 4 * 1024 * 1024) return json({ ok: false, ai: { error: 'too_big' } }, 413, cors);
+  const fd = new FormData();
+  fd.append('media', new Blob([buf], { type }), 'frame.' + type.split('/')[1]);
+  fd.append('models', 'genai');
+  fd.append('api_user', env.SE_USER);
+  fd.append('api_secret', env.SE_SECRET);
+  let d = null, status = 0;
+  try {
+    const r = await fetch('https://api.sightengine.com/1.0/check.json', { method: 'POST', body: fd });
+    status = r.status; d = await r.json();
+  } catch (e) { /* network */ }
+  if (d && d.status === 'success' && d.type && typeof d.type.ai_generated === 'number') {
+    return json({ ok: true, ai: { score: d.type.ai_generated, operations: d.request && d.request.operations } }, 200, cors);
+  }
+  const err = d && d.error ? d.error : {};
+  return json({ ok: false, ai: { error: err.type || ('http_' + status), message: err.message || '' } }, 200, cors);
 }
 
 async function tiktokEmbedCover(id, diag) {

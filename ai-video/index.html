@@ -61,6 +61,12 @@
       </div>
     </div>
     <ul id="flags" class="flags" aria-live="polite"></ul>
+    <div id="shotBox" class="shot hidden">
+      <p class="hint" style="margin:0 0 8px">Hindi makuha ang larawan ng video? I-play ang video, mag-screenshot sa gitna nito (hindi ang cover), at i-upload dito. Ang AI detector ang susuri.</p>
+      <label class="btn" for="shotInput" style="cursor:pointer">📸 Mag-upload ng screenshot ng video</label>
+      <input type="file" id="shotInput" accept="image/*" class="hidden">
+      <span id="shotStatus" class="hint" style="margin-left:8px"></span>
+    </div>
     <h3 style="font-size:17px;margin:16px 0 0;color:var(--navy)">Mga tool para mas masuri</h3>
     <div class="tools" id="tools"></div>
   </section>
