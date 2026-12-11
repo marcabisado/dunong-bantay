@@ -7,17 +7,16 @@ import re, glob
 SITE = "https://bantay.dunong.org"
 OUT = os.path.join(os.path.dirname(__file__), "..")
 TODAY = datetime.date.today().isoformat()
-VER = "2"
+VER = "3"
 
-# Iisang header para sa lahat ng pages (Scam Checker at AI Video Checker, Taglish at English).
-# Ginagamit din ito para palitan ang header ng /ai-video/ pages (tingnan ang sync_ai_video sa ibaba).
+# Iisang header para sa lahat ng pages (Taglish at English).
 NAV = {
-    "fil": dict(home="/", ai="/ai-video/", guides="/gabay/", report="/saan-magreport",
-                scam=("Scam", " Checker"), ai_lbl="AI Video", guides_lbl="Gabay", report_lbl="Mag-report",
-                tag="Totoo ba 'to?", menu="Pangunahing menu", lang_full="English", lang_short="EN", lang_code="en"),
-    "en": dict(home="/en/", ai="/ai-video/en/", guides="/en/guides/", report="/en/report",
-               scam=("Scam", " Checker"), ai_lbl="AI Video", guides_lbl="Guides", report_lbl="Report",
-               tag="Is this real?", menu="Main menu", lang_full="Taglish", lang_short="TL", lang_code="fil"),
+    "fil": dict(home="/", guides="/gabay/", report="/saan-magreport",
+                guides_lbl="Gabay", report_lbl="Mag-report",
+                tag="Gabay laban sa scam", menu="Pangunahing menu", lang_full="English", lang_short="EN", lang_code="en"),
+    "en": dict(home="/en/", guides="/en/guides/", report="/en/report",
+               guides_lbl="Guides", report_lbl="Report",
+               tag="Guides against scams", menu="Main menu", lang_full="Taglish", lang_short="TL", lang_code="fil"),
 }
 
 def header(lang, active, alt_href):
@@ -27,21 +26,19 @@ def header(lang, active, alt_href):
             f'<a class="bh-logo" href="{n["home"]}"><img src="/favicon.svg" alt="" width="30" height="30">'
             f'<span><span class="bh-d">Dunong </span>Bantay<small>{html.escape(n["tag"])}</small></span></a>'
             f'<nav class="bh-nav" aria-label="{n["menu"]}">'
-            f'<a href="{n["home"]}"{cur("scam")}>{n["scam"][0]}<span class="bh-lg">{n["scam"][1]}</span></a>'
-            f'<a class="bh-ai" href="{n["ai"]}"{cur("ai")}>{n["ai_lbl"]}</a>'
-            f'<a class="bh-gb" href="{n["guides"]}"{cur("guides")}>{n["guides_lbl"]}</a>'
-            f'<a class="bh-rep" href="{n["report"]}"{cur("report")}>{n["report_lbl"]}</a>'
+            f'<a href="{n["guides"]}"{cur("guides")}>{n["guides_lbl"]}</a>'
+            f'<a href="{n["report"]}"{cur("report")}>{n["report_lbl"]}</a>'
             f'<a class="bh-lang" id="langSwitch" href="{alt_href}" hreflang="{n["lang_code"]}" lang="{n["lang_code"]}">🌐 '
             f'<span class="bh-langfull">{n["lang_full"]}</span><span class="bh-langshort">{n["lang_short"]}</span></a>'
             f'</nav></div></header>')
 
 FOOT = {
-    "fil": dict(tagline="libreng scam checker para sa bawat Pilipino. Walang sign-up, walang account.",
+    "fil": dict(tagline="libreng gabay laban sa scam para sa bawat Pilipino.",
                 links='<a href="/gabay/">Lahat ng gabay</a> · <a href="/saan-magreport">Saan magre-report</a> · <a href="/tungkol">Tungkol at Privacy</a> · <a href="/en/">English</a>',
-                note="Ang resulta ng checker ay gabay lang, hindi garantiya. Kapag may duda, tumawag sa 1326."),
-    "en": dict(tagline="a free scam checker for every Filipino. No sign-up, no account.",
+                note="Kapag may duda, huwag magbayad at huwag magbigay ng OTP. Tumawag sa 1326."),
+    "en": dict(tagline="free guides against scams for every Filipino.",
                links='<a href="/en/guides/">All guides</a> · <a href="/en/report">Where to report</a> · <a href="/en/about">About and privacy</a> · <a href="/">Taglish</a>',
-               note="The checker's result is a guide, not a guarantee. When in doubt, call 1326."),
+               note="When in doubt, don't pay and don't share your OTP. Call 1326."),
 }
 
 def page(path, title, desc, body, schema=None, extra_head="", lang="fil", alt=None, active=None):
@@ -116,75 +113,23 @@ def guide_cards(exclude=None, limit=None, lang="fil"):
         f'<a class="gcard" href="/gabay/{g["slug"]}"><strong>{html.escape(g["title"].split(":")[0])}</strong><span>{html.escape(g["short"])}</span></a>'
         for g in items) + "</div>"
 
-# AI Video Checker guides (pages live in /ai-video/, made separately)
-AI_GUIDES = {
-    "fil": [("/ai-video/gabay/paano-malaman-kung-ai-ang-video/", "Paano malaman kung AI ang video", "10 senyales na makikita mo mismo sa video, at 3 tanong bago mag-share."),
-            ("/ai-video/gabay/ai-label-sa-youtube-tiktok-facebook/", "Saan makikita ang AI label", "YouTube, TikTok at Facebook, at bakit hindi lahat ng AI video ay may label."),
-            ("/ai-video/gabay/ai-video-scam-at-hoax-sa-pilipinas/", "AI video scams at hoaxes", "Deepfake na endorsement, pekeng ayuda, voice clone at iba pa.")],
-    "en": [("/ai-video/en/guides/how-to-tell-if-a-video-is-ai/", "How to tell if a video is AI", "10 signs you can spot in the video itself, and 3 questions before sharing."),
-           ("/ai-video/en/guides/ai-labels-on-youtube-tiktok-facebook/", "Where to find AI labels", "YouTube, TikTok and Facebook, and why many AI videos have no label."),
-           ("/ai-video/en/guides/ai-video-scams-and-hoaxes-philippines/", "AI video scams and hoaxes", "Deepfake endorsements, fake aid, voice clones and more.")],
-}
-def ai_cards(lang):
-    return '<div class="grid">' + "".join(
-        f'<a class="gcard" href="{u}"><strong>🎥 {html.escape(t)}</strong><span>{html.escape(d)}</span></a>' for u, t, d in AI_GUIDES[lang]) + "</div>"
-
-# ---------- Home / checker ----------
+# ---------- Home (guides hub) ----------
 home_body = """
 <section class="hero">
   <span class="pill">Libre · Walang sign-up</span>
-  <h1>Totoo ba 'to? Suriin muna bago maniwala.</h1>
-  <p>I-paste ang kahina-hinalang text, chat, o link. Sasabihin namin kung mukhang scam, bakit, at ano ang dapat gawin.</p>
+  <h1>Kilalanin ang scam bago ka maloko.</h1>
+  <p>Simpleng gabay sa mga karaniwang scam sa Pilipinas: paano ito gumagana, paano makikilala, at ano ang gagawin.</p>
 </section>
-
-<div class="card">
-  <label class="big" for="msg">Ang mensahe o link</label>
-  <textarea id="msg" placeholder="Halimbawa: GCash: Your account will be suspended. Verify now at…"></textarea>
-  <div class="row">
-    <button class="btn primary" id="checkBtn">🔍 Suriin</button>
-  </div>
-  <div class="row">
-    <button class="btn ghost small" id="pasteBtn" type="button">📋 I-paste</button>
-    <label class="btn ghost small" for="imgInput" style="cursor:pointer">🖼️ Screenshot</label>
-    <input type="file" id="imgInput" accept="image/*" class="hidden">
-  </div>
-  <div id="ocrStatus"></div>
-  <div class="examples" id="examples">Subukan ang halimbawa: </div>
-  <p class="privacy">🔒 <span>Sa phone mo lang sinusuri ang mensahe. Wala kaming sine-save o ipinapadala kahit saan.</span></p>
-</div>
-
-<section class="card result" id="result" aria-live="polite"></section>
-
+""" + guide_cards() + """
 <div class="hotline">
   <div style="font-size:2rem">☎️</div>
   <div><a class="num" href="tel:1326">1326</a><br><span class="note">Anti-scam hotline ng gobyerno (CICC). Libre, 24/7, kasama ang holidays.</span></div>
 </div>
-
-<a class="ai-promo" href="/ai-video/">
-  <span class="ai-emo">🎥</span>
-  <span><strong>Bago: AI ba 'to? AI Video Checker</strong><span>I-paste ang link ng video mula TikTok, YouTube o Facebook at alamin kung AI o totoo. May English version din.</span></span>
-  <span class="ai-go">Suriin ang video ›</span>
-</a>
-
-<h2 style="margin-top:30px">Kilalanin ang karaniwang scam</h2>
-""" + guide_cards(limit=6) + """
-<p><a href="/gabay/">Tingnan lahat ng gabay →</a></p>
-
-<h2 style="margin-top:30px">Paano gumagana ang checker?</h2>
-<p>Hinahanap ng Dunong Bantay ang mga palatandaang madalas makita sa scam sa Pilipinas: paghingi ng OTP o MPIN, pagmamadali, pekeng website na gumagaya sa GCash, bangko o gobyerno, "nanalo ka" na promo, task scam, parcel scam, at iba pa. Tinitingnan din nito ang links — kung naka-shorten, kung ginagaya ang totoong brand, o kung kakaiba ang dulo ng website.</p>
-<p class="note">Walang checker na perpekto. Kahit "Walang nakitang palatandaan" ang resulta, huwag pa ring ibigay ang OTP mo kaninuman.</p>
-
-<script src="/rules.js?v=""" + VER + """"></script>
-<script src="/app.js?v=""" + VER + """"></script>
+<p><a href="/saan-magreport">Saan at paano magre-report ng scam →</a></p>
 """
-page("index", "Dunong Bantay — Scam Checker: Totoo ba 'to?",
-     "Libreng scam checker para sa Pilipino. I-paste ang kahina-hinalang text, chat o link at alamin kung scam ito, bakit, at ano ang gagawin. Walang sign-up.",
-     home_body,
-     schema={"@context": "https://schema.org", "@type": "WebApplication", "name": "Dunong Bantay",
-             "url": SITE + "/", "applicationCategory": "SecurityApplication", "operatingSystem": "Any",
-             "inLanguage": "fil", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "PHP"},
-             "description": "Libreng scam checker para sa Pilipino."},
-     alt="/en/", active="scam")
+page("index", "Dunong Bantay — Gabay Laban sa Scam sa Pilipinas",
+     "Libreng gabay sa Taglish tungkol sa OTP scam, task scam, parcel scam, loan app, investment scam, love scam, pekeng ayuda at iba pa, at kung saan magre-report.",
+     home_body, alt="/en/", active="guides")
 
 # ---------- Guide pages ----------
 for g in GUIDES:
@@ -197,8 +142,8 @@ for g in GUIDES:
 {g['body']}
 </article>
 <div class="cta-box">
-  <p><strong>May natanggap kang ganito?</strong> I-paste sa Dunong Bantay para malaman kung scam.</p>
-  <a class="btn" href="/">🔍 Suriin ang mensahe</a>
+  <p><strong>Nabiktima, o may natanggap kang ganito?</strong> Alamin kung saan magre-report.</p>
+  <a class="btn" href="/saan-magreport">🚨 Saan magre-report</a>
 </div>
 <h2>Iba pang gabay</h2>
 {guide_cards(exclude=g['slug'], limit=4)}
@@ -216,9 +161,7 @@ gi = """
 <section class="hero"><h1>Gabay laban sa scam</h1>
 <p>Simpleng paliwanag ng mga karaniwang scam sa Pilipinas — paano ito gumagana, paano makikilala, at ano ang gagawin.</p></section>
 """ + guide_cards() + """
-<h2 style="margin-top:30px">Gabay tungkol sa AI videos at deepfakes</h2>
-""" + ai_cards("fil") + """
-<div class="cta-box"><p><strong>May kahina-hinalang mensahe?</strong></p><a class="btn" href="/">🔍 Suriin ngayon</a></div>
+<div class="cta-box"><p><strong>Nabiktima ng scam?</strong></p><a class="btn" href="/saan-magreport">🚨 Saan magre-report</a></div>
 """
 page("gabay/index", "Gabay Laban sa Scam sa Pilipinas | Dunong Bantay",
      "Mga gabay sa Taglish tungkol sa OTP scam, task scam, parcel scam, loan app, investment scam, love scam, pekeng ayuda at iba pa.", gi,
@@ -263,7 +206,7 @@ rep = """
 <p>Pagkatapos maloko, may mga account na mag-aalok na "ibabalik ang pera mo" kapalit ng bayad, o magpapanggap na taga-CICC, NBI, o PNP. <strong>Walang bayad ang pag-report sa gobyerno.</strong> Ang anumang humihingi ng bayad para "ma-recover" ang pera mo ay scam din.</p>
 <p class="note">Huling na-update: Disyembre 2026. Kung may nagbago sa contact details, sundin ang nasa official website ng ahensya.</p>
 </article>
-<div class="cta-box"><p><strong>Hindi sigurado kung scam?</strong></p><a class="btn" href="/">🔍 Suriin ang mensahe</a></div>
+<div class="cta-box"><p><strong>Gusto mong makilala ang iba pang scam?</strong></p><a class="btn" href="/gabay/">📖 Basahin ang mga gabay</a></div>
 """
 page("saan-magreport", "Saan Magre-report ng Scam sa Pilipinas (1326 at iba pa) | Dunong Bantay",
      "Saan at paano magre-report ng online scam sa Pilipinas: CICC hotline 1326, eGovPH e-Report, NBI Cybercrime, PNP Anti-Cybercrime Group, SEC, at ang bangko o e-wallet mo.",
@@ -273,85 +216,44 @@ page("saan-magreport", "Saan Magre-report ng Scam sa Pilipinas (1326 at iba pa) 
 about = """
 <article>
 <h1>Tungkol sa Dunong Bantay</h1>
-<p class="lead">Ang Dunong Bantay ay libreng tool para matulungan ang bawat Pilipino — lalo na ang mga lolo, lola, magulang, at bagong gumagamit ng internet — na makilala ang scam bago pa sila maloko.</p>
+<p class="lead">Ang Dunong Bantay ay libreng koleksyon ng gabay para matulungan ang bawat Pilipino, lalo na ang mga lolo, lola, magulang, at bagong gumagamit ng internet, na makilala ang scam bago pa sila maloko.</p>
 <p>Bahagi ito ng <a href="https://dunong.org">Dunong</a>, kasama ang Dunong Basa (reading fluency), Dunong Agapay (libreng tools para sa simbahan at organisasyon), at Balitang Panalo (magandang balita).</p>
 
 <h2>Privacy</h2>
 <ul>
 <li><strong>Walang sign-up at walang account.</strong></li>
-<li><strong>Sa device mo lang sinusuri</strong> ang mensaheng ipini-paste mo. Hindi namin ito sine-save at hindi ipinapadala sa server namin.</li>
-<li>Kapag gumamit ka ng screenshot, binabasa rin ito sa phone mo. Ang dina-download lang mula sa internet ay ang text reader (Tesseract.js) — hindi ina-upload ang litrato mo.</li>
 <li>Puwedeng gumamit ang site ng Google AdSense o analytics na gumagamit ng cookies para magpakita ng ads at sukatin ang bisita. Puwede mong i-manage ang personalized ads sa Google Ad Settings.</li>
 </ul>
 
 <h2>Limitasyon</h2>
-<p>Gabay lang ang resulta, hindi garantiya. Puwedeng may scam na hindi namin mahuli, at puwedeng may totoong mensahe na ma-flag. Kapag may duda, i-verify sa official app o website, o tumawag sa 1326.</p>
+<p>Pangkalahatang gabay ang mga ito. Nagbabago ang paraan ng scammers, kaya kapag may duda, i-verify sa official app o website, o tumawag sa 1326.</p>
 
 <h2>Makipag-ugnayan</h2>
-<p>May bagong scam na nakita mo, o mali sa resulta? Ipaalam sa amin sa pamamagitan ng Dunong page.</p>
+<p>May bagong scam na nakita mo, o may mali sa gabay? Ipaalam sa amin sa pamamagitan ng Dunong page.</p>
 </article>
 """
 page("tungkol", "Tungkol at Privacy | Dunong Bantay",
-     "Tungkol sa Dunong Bantay, ang libreng scam checker ng Dunong. Walang sign-up at sa device mo lang sinusuri ang mensahe.", about,
+     "Tungkol sa Dunong Bantay, ang libreng gabay laban sa scam ng Dunong. Walang sign-up.", about,
      alt="/en/about")
 
 # ====================== ENGLISH PAGES (/en/) ======================
-# ---------- Home / checker (English) ----------
+# ---------- Home (English) ----------
 home_body_en = """
 <section class="hero">
   <span class="pill">Free · No sign-up</span>
-  <h1>Is this real? Check before you believe.</h1>
-  <p>Paste a suspicious text, chat or link. We'll tell you if it looks like a scam, why, and what to do.</p>
+  <h1>Know the scam before it fools you.</h1>
+  <p>Simple guides to common scams in the Philippines: how they work, how to recognize them, and what to do.</p>
 </section>
-
-<div class="card">
-  <label class="big" for="msg">The message or link</label>
-  <textarea id="msg" placeholder="Example: GCash: Your account will be suspended. Verify now at…"></textarea>
-  <div class="row">
-    <button class="btn primary" id="checkBtn">🔍 Check</button>
-  </div>
-  <div class="row">
-    <button class="btn ghost small" id="pasteBtn" type="button">📋 Paste</button>
-    <label class="btn ghost small" for="imgInput" style="cursor:pointer">🖼️ Screenshot</label>
-    <input type="file" id="imgInput" accept="image/*" class="hidden">
-  </div>
-  <div id="ocrStatus"></div>
-  <div class="examples" id="examples">Try an example: </div>
-  <p class="privacy">🔒 <span>The message is checked on your phone only. We don't save it or send it anywhere.</span></p>
-</div>
-
-<section class="card result" id="result" aria-live="polite"></section>
-
+""" + guide_cards(lang="en") + """
 <div class="hotline">
   <div style="font-size:2rem">☎️</div>
   <div><a class="num" href="tel:1326">1326</a><br><span class="note">The government's anti-scam hotline (CICC). Free, 24/7, holidays included.</span></div>
 </div>
-
-<a class="ai-promo" href="/ai-video/en/">
-  <span class="ai-emo">🎥</span>
-  <span><strong>New: Is this AI? AI Video Checker</strong><span>Paste a TikTok, YouTube or Facebook video link and find out if it's AI or real. Also in Taglish.</span></span>
-  <span class="ai-go">Check a video ›</span>
-</a>
-
-<h2 style="margin-top:30px">Know the common scams</h2>
-""" + guide_cards(limit=6, lang="en") + """
-<p><a href="/en/guides/">See all guides →</a></p>
-
-<h2 style="margin-top:30px">How does the checker work?</h2>
-<p>Dunong Bantay looks for the signs often found in scams in the Philippines: requests for your OTP or MPIN, pressure to hurry, fake websites imitating GCash, banks or the government, "you won" promos, task scams, parcel scams and more. It also checks links — whether they're shortened, imitate a real brand, or have an unusual ending.</p>
-<p class="note">No checker is perfect. Even if the result says "No common warning signs found," never give your OTP to anyone.</p>
-
-<script src="/rules.js?v=""" + VER + """"></script>
-<script src="/app.js?v=""" + VER + """"></script>
+<p><a href="/en/report">Where and how to report a scam →</a></p>
 """
-page("en/index", "Dunong Bantay — Scam Checker: Is This Real?",
-     "A free scam checker for Filipinos. Paste a suspicious text, chat or link to find out if it's a scam, why, and what to do. No sign-up.",
-     home_body_en,
-     schema={"@context": "https://schema.org", "@type": "WebApplication", "name": "Dunong Bantay",
-             "url": SITE + "/en/", "applicationCategory": "SecurityApplication", "operatingSystem": "Any",
-             "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "PHP"},
-             "description": "A free scam checker for Filipinos."},
-     lang="en", alt="/", active="scam")
+page("en/index", "Dunong Bantay — Guides Against Scams in the Philippines",
+     "Free guides on OTP scams, task scams, parcel scams, loan apps, investment scams, romance scams, fake aid and more, and where to report them.",
+     home_body_en, lang="en", alt="/", active="guides")
 
 # ---------- Guide pages (English) ----------
 for g in GUIDES:
@@ -365,8 +267,8 @@ for g in GUIDES:
 {e['body']}
 </article>
 <div class="cta-box">
-  <p><strong>Got a message like this?</strong> Paste it into Dunong Bantay to find out if it's a scam.</p>
-  <a class="btn" href="/en/">🔍 Check the message</a>
+  <p><strong>Scammed, or got a message like this?</strong> See where to report it.</p>
+  <a class="btn" href="/en/report">🚨 Where to report</a>
 </div>
 <h2>More guides</h2>
 {guide_cards(exclude=g['slug'], limit=4, lang="en")}
@@ -384,9 +286,7 @@ gi_en = """
 <section class="hero"><h1>Guides against scams</h1>
 <p>Simple explanations of common scams in the Philippines — how they work, how to recognize them, and what to do.</p></section>
 """ + guide_cards(lang="en") + """
-<h2 style="margin-top:30px">Guides on AI videos and deepfakes</h2>
-""" + ai_cards("en") + """
-<div class="cta-box"><p><strong>Got a suspicious message?</strong></p><a class="btn" href="/en/">🔍 Check it now</a></div>
+<div class="cta-box"><p><strong>Been scammed?</strong></p><a class="btn" href="/en/report">🚨 Where to report</a></div>
 """
 page("en/guides/index", "Guides Against Scams in the Philippines | Dunong Bantay",
      "Guides on OTP scams, task scams, parcel scams, loan apps, investment scams, romance scams, fake aid and more.", gi_en,
@@ -431,7 +331,7 @@ rep_en = """
 <p>After you've been scammed, some accounts will offer to "get your money back" for a fee, or pretend to be from the CICC, NBI or PNP. <strong>Reporting to the government is free.</strong> Anyone asking for payment to "recover" your money is also a scammer.</p>
 <p class="note">Last updated: December 2026. If contact details change, follow what is on the agency's official website.</p>
 </article>
-<div class="cta-box"><p><strong>Not sure if it's a scam?</strong></p><a class="btn" href="/en/">🔍 Check the message</a></div>
+<div class="cta-box"><p><strong>Want to recognize other scams?</strong></p><a class="btn" href="/en/guides/">📖 Read the guides</a></div>
 """
 page("en/report", "Where to Report a Scam in the Philippines (1326 and More) | Dunong Bantay",
      "Where and how to report an online scam in the Philippines: CICC hotline 1326, eGovPH e-Report, NBI Cybercrime, PNP Anti-Cybercrime Group, SEC, and your bank or e-wallet.",
@@ -441,57 +341,49 @@ page("en/report", "Where to Report a Scam in the Philippines (1326 and More) | D
 about_en = """
 <article>
 <h1>About Dunong Bantay</h1>
-<p class="lead">Dunong Bantay is a free tool to help every Filipino — especially grandparents, parents and people new to the internet — recognize scams before they get fooled.</p>
+<p class="lead">Dunong Bantay is a free collection of guides to help every Filipino, especially grandparents, parents and people new to the internet, recognize scams before they get fooled.</p>
 <p>It is part of <a href="https://dunong.org">Dunong</a>, together with Dunong Basa (reading fluency), Dunong Agapay (free tools for churches and organizations) and Balitang Panalo (good news).</p>
 
 <h2>Privacy</h2>
 <ul>
 <li><strong>No sign-up and no account.</strong></li>
-<li><strong>Messages are checked only on your device.</strong> We don't save what you paste and don't send it to our server.</li>
-<li>If you use a screenshot, it is also read on your phone. The only thing downloaded from the internet is the text reader (Tesseract.js) — your photo is not uploaded.</li>
 <li>The site may use Google AdSense or analytics, which use cookies to show ads and measure visits. You can manage personalized ads in Google Ad Settings.</li>
 </ul>
 
 <h2>Limits</h2>
-<p>The result is a guide, not a guarantee. Some scams may slip through, and some real messages may be flagged. When in doubt, verify through the official app or website, or call 1326.</p>
+<p>These are general guides. Scammers keep changing their methods, so when in doubt, verify through the official app or website, or call 1326.</p>
 
 <h2>Contact</h2>
-<p>Found a new scam, or a wrong result? Let us know through the Dunong page.</p>
+<p>Found a new scam, or a mistake in a guide? Let us know through the Dunong page.</p>
 </article>
 """
 page("en/about", "About and Privacy | Dunong Bantay",
-     "About Dunong Bantay, Dunong's free scam checker. No sign-up, and messages are checked only on your device.", about_en,
+     "About Dunong Bantay, Dunong's free guides against scams. No sign-up.", about_en,
      lang="en", alt="/tungkol")
 
 # ---------- 404 ----------
 page("404", "Hindi makita ang page | Dunong Bantay", "Hindi makita ang page.",
-     '<section class="hero"><h1>Hindi makita ang page</h1><p>Baka mali ang link. <a href="/">Bumalik sa checker</a> o <a href="/gabay/">tingnan ang mga gabay</a>.</p>'
-     '<p lang="en" style="margin-top:14px"><strong>Page not found.</strong> The link may be wrong. <a href="/en/">Go to the checker</a> or <a href="/en/guides/">see the guides</a>.</p></section>')
+     '<section class="hero"><h1>Hindi makita ang page</h1><p>Baka mali ang link. <a href="/">Bumalik sa home</a> o <a href="/gabay/">tingnan ang mga gabay</a>.</p>'
+     '<p lang="en" style="margin-top:14px"><strong>Page not found.</strong> The link may be wrong. <a href="/en/">Go to the home page</a> or <a href="/en/guides/">see the guides</a>.</p></section>')
 
 # ---------- sitemap, robots, CNAME, manifest, service worker ----------
 urls = ["/", "/gabay/", "/saan-magreport", "/tungkol"] + [f"/gabay/{g['slug']}" for g in GUIDES]
 urls += ["/en/", "/en/guides/", "/en/report", "/en/about"] + [f"/en/guides/{g['slug']}" for g in GUIDES]
-# AI Video Checker (sariling folder at theme sa /ai-video/)
-urls += ["/ai-video/", "/ai-video/gabay/", "/ai-video/gabay/paano-malaman-kung-ai-ang-video/",
-         "/ai-video/gabay/ai-label-sa-youtube-tiktok-facebook/", "/ai-video/gabay/ai-video-scam-at-hoax-sa-pilipinas/",
-         "/ai-video/en/", "/ai-video/en/guides/", "/ai-video/en/guides/how-to-tell-if-a-video-is-ai/",
-         "/ai-video/en/guides/ai-labels-on-youtube-tiktok-facebook/", "/ai-video/en/guides/ai-video-scams-and-hoaxes-philippines/"]
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + \
      "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{TODAY}</lastmod></url>\n" for u in urls) + "</urlset>\n"
 open(os.path.join(OUT, "sitemap.xml"), "w").write(sm)
 open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
 open(os.path.join(OUT, "CNAME"), "w").write("bantay.dunong.org\n")
 manifest = {
-  "name": "Dunong Bantay — Scam Checker", "short_name": "Bantay", "lang": "fil",
+  "name": "Dunong Bantay — Gabay Laban sa Scam", "short_name": "Bantay", "lang": "fil",
   "start_url": "/", "scope": "/", "display": "standalone",
   "background_color": "#fbf7f2", "theme_color": "#d9684f",
-  "description": "Totoo ba 'to? Libreng scam checker para sa Pilipino.",
+  "description": "Libreng gabay laban sa scam para sa Pilipino.",
   "icons": [{"src": "/icon-192.png", "sizes": "192x192", "type": "image/png"},
-            {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}],
-  "share_target": {"action": "/", "method": "GET", "params": {"title": "title", "text": "text", "url": "url"}}
+            {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}]
 }
 open(os.path.join(OUT, "manifest.json"), "w").write(json.dumps(manifest, ensure_ascii=False, indent=2))
-pages = ["/", "/header.css?v=" + VER, "/style.css?v=" + VER, "/rules.js?v=" + VER, "/app.js?v=" + VER, "/favicon.svg", "/saan-magreport", "/gabay/"]
+pages = ["/", "/header.css?v=" + VER, "/style.css?v=" + VER, "/favicon.svg", "/saan-magreport", "/gabay/"]
 sw = f"""const CACHE='bantay-v{VER}';
 const CORE={json.dumps(pages)};
 self.addEventListener('install',e=>{{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))}});
@@ -505,25 +397,4 @@ self.addEventListener('fetch',e=>{{
 """
 open(os.path.join(OUT, "sw.js"), "w").write(sw)
 
-def sync_ai_video():
-    """Ilagay ang iisang header sa lahat ng /ai-video/ pages (may sariling navy theme ang laman nila)."""
-    root = os.path.join(OUT, "ai-video")
-    n = 0
-    for fp in glob.glob(os.path.join(root, "**", "*.html"), recursive=True):
-        doc = open(fp, encoding="utf-8").read()
-        lang = "en" if re.search(r'<html lang="en"', doc) else "fil"
-        other = "fil" if lang == "en" else "en"
-        m = re.search(r'<link rel="alternate" hreflang="%s" href="https://bantay\.dunong\.org([^"]*)"' % other, doc)
-        alt = m.group(1) if m else ("/ai-video/" if lang == "en" else "/ai-video/en/")
-        rel = os.path.relpath(fp, root).replace(os.sep, "/")
-        active = "ai"  # buong /ai-video/ section
-        hdr = header(lang, active, alt)
-        doc, k = re.subn(r'<header class="(?:top|bh)".*?</header>', lambda _m: hdr, doc, count=1, flags=re.S)
-        assert k == 1, fp
-        doc = re.sub(r'<link rel="stylesheet" href="/header\.css[^"]*">\n?', "", doc)
-        doc = re.sub(r'(<link rel="stylesheet" href="[^"]*style\.css">)', '<link rel="stylesheet" href="/header.css?v=' + VER + '">\n\\1', doc, count=1)
-        open(fp, "w", encoding="utf-8").write(doc)
-        n += 1
-    return n
-
-print("built", len(urls), "pages; synced header in", sync_ai_video(), "ai-video pages")
+print("built", len(urls), "pages")

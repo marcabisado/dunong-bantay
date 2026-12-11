@@ -1,5 +1,5 @@
 {
-  "name": "Dunong Bantay — Scam Checker",
+  "name": "Dunong Bantay — Gabay Laban sa Scam",
   "short_name": "Bantay",
   "lang": "fil",
   "start_url": "/",
@@ -7,7 +7,7 @@
   "display": "standalone",
   "background_color": "#fbf7f2",
   "theme_color": "#d9684f",
-  "description": "Totoo ba 'to? Libreng scam checker para sa Pilipino.",
+  "description": "Libreng gabay laban sa scam para sa Pilipino.",
   "icons": [
     {
       "src": "/icon-192.png",
@@ -20,14 +20,5 @@
       "type": "image/png",
       "purpose": "any maskable"
     }
-  ],
-  "share_target": {
-    "action": "/",
-    "method": "GET",
-    "params": {
-      "title": "title",
-      "text": "text",
-      "url": "url"
-    }
-  }
+  ]
 }
