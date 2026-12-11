@@ -330,7 +330,6 @@
     renderFlags(metaExtra);
     $('metaCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
 
-    checkAI(info);
     getMeta(info).then(function (m) {
       if (state.info !== info) return;
       if (m) {
@@ -342,6 +341,7 @@
           : T('Hindi namin makuha ang title ngayon (baka private, na-delete, o mahina ang internet). I-paste na lang ang caption sa kahon sa itaas.', 'We could not get the title right now (the video may be private or deleted, or the connection is slow). Paste the caption in the box above instead.'), metafail: true });
       }
       renderFlags(metaExtra);
+      checkAI(info);
     });
   }
 
@@ -360,9 +360,11 @@
   function checkAI(info) {
     if (!AI_API) return;
     state.det = { loading: true };
+    renderFlags(metaExtra);
+    var extra = info.platform === 'tiktok' && state.thumb ? '&thumb=' + enc(state.thumb) : '';
     var ctrl = window.AbortController ? new AbortController() : null;
     var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 25000);
-    fetch(AI_API + '?url=' + enc(info.url), ctrl ? { signal: ctrl.signal } : {})
+    fetch(AI_API + '?url=' + enc(info.url) + extra, ctrl ? { signal: ctrl.signal } : {})
       .then(function (r) { return r.json(); })
       .then(function (d) {
         clearTimeout(timer);
@@ -398,8 +400,10 @@
       if (sc >= 0.7) out.push({ c: 'f-ai', t: T('🤖 AI detector: ' + pct(sc) + ' ang tsansang gawa ng AI ang frame ng video.', '🤖 AI detector: ' + pct(sc) + ' chance that the video frame is AI-generated.') });
       else if (sc >= 0.4) out.push({ c: 'f-warn', t: T('🤖 AI detector: ' + pct(sc) + ' ang tsansang AI. Hindi tiyak, kaya tingnan ang 4 na tanong sa ibaba.', '🤖 AI detector: ' + pct(sc) + ' chance of AI. Not conclusive, so check the 4 questions below.') });
       else out.push({ c: 'f-ok', t: T('🤖 AI detector: ' + pct(sc) + ' lang ang tsansang AI. Mukhang totoong kuha ang frame ng video.', '🤖 AI detector: only ' + pct(sc) + ' chance of AI. The video frame looks like real footage.') });
-    } else if (a.error === 'no_thumbnail' || (state.info && state.info.platform === 'facebook')) {
+    } else if (state.info && state.info.platform === 'facebook') {
       out.push({ c: 'f-warn', t: T('Hindi masuri ng AI detector ang Facebook videos dahil walang larawang ibinibigay ang Facebook. Gamitin ang 4 na tanong sa ibaba.', 'The AI detector can’t check Facebook videos because Facebook doesn’t share a preview image. Use the 4 questions below.') });
+    } else if (a.error === 'no_thumbnail') {
+      out.push({ c: 'f-warn', t: T('Hindi makuha ng AI detector ang larawan ng video na ito (baka private, na-delete, o ayaw ibigay ng TikTok ngayon). Subukan ulit mamaya, o gamitin ang 4 na tanong sa ibaba.', 'The AI detector couldn’t get a preview image for this video (it may be private or deleted, or TikTok refused for now). Try again later, or use the 4 questions below.') });
     } else if (a.error === 'usage_limit' || /limit/i.test(a.message || '')) {
       out.push({ c: 'f-warn', t: T('Naabot na ng AI detector ang limit nito ngayong araw. Subukan ulit bukas, o gamitin ang 4 na tanong sa ibaba.', 'The AI detector has reached its limit for today. Try again tomorrow, or use the 4 questions below.') });
     } else if (d.error || a.error) {

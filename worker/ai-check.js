@@ -17,7 +17,7 @@
 */
 
 const ALLOWED_ORIGINS = ['https://bantay.dunong.org', 'http://localhost:8000', 'http://127.0.0.1:8000'];
-const CACHE_VERSION = 'v1';
+const CACHE_VERSION = 'v2';
 const DAY = 86400;
 
 export default {
@@ -41,13 +41,15 @@ export default {
     const hit = await cache.match(cacheKey);
     if (hit) {
       const body = await hit.json();
-      return json(Object.assign(body, { cached: true }), 200, cors);
+      const hasScore = body.ai && typeof body.ai.score === 'number';
+      if (hasScore || !reqUrl.searchParams.get('thumb')) return json(Object.assign(body, { cached: true }), 200, cors);
     }
 
     const out = { ok: true, platform: video.platform, id: video.id, title: '', author: '', authorUrl: '', thumb: '', ai: null, ytSynthetic: null };
 
     // 1. Title, channel, thumbnail
-    const meta = await getMeta(video);
+    const diag = [];
+    const meta = await getMeta(video, diag);
     if (meta) {
       out.title = meta.title || '';
       out.author = meta.author_name || '';
@@ -56,6 +58,12 @@ export default {
       if (video.platform === 'tiktok' && !out.id && meta.embed_product_id) out.id = String(meta.embed_product_id);
     }
     if (video.platform === 'youtube') out.thumb = `https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`;
+    if (!out.thumb && video.platform === 'tiktok') {
+      out.thumb = safeThumb(reqUrl.searchParams.get('thumb') || '');
+      if (out.thumb) diag.push('thumb_from_page');
+    }
+    if (!out.id && video.id) out.id = video.id;
+    if (diag.length) out.diag = diag;
 
     // 2. AI-image check of one frame (the thumbnail)
     if (out.thumb && env.SE_USER && env.SE_SECRET) {
@@ -101,13 +109,55 @@ async function fetchJSON(url, ms) {
   }
 }
 
-async function getMeta(video) {
-  let endpoint = null;
-  if (video.platform === 'youtube') endpoint = 'https://www.youtube.com/oembed?format=json&url=' + encodeURIComponent(video.url);
-  else if (video.platform === 'tiktok') endpoint = 'https://www.tiktok.com/oembed?url=' + encodeURIComponent(video.url);
-  if (!endpoint) return null; // Facebook needs an app token for oEmbed
-  const r = await fetchJSON(endpoint);
-  return r.ok && r.data ? r.data : null;
+async function getMeta(video, diag) {
+  if (video.platform === 'youtube') {
+    const r = await fetchJSON('https://www.youtube.com/oembed?format=json&url=' + encodeURIComponent(video.url));
+    if (!(r.ok && r.data)) diag.push('youtube_oembed_' + r.status);
+    return r.ok && r.data ? r.data : null;
+  }
+  if (video.platform === 'tiktok') {
+    const tries = [video.url];
+    // Short links (vt.tiktok.com / vm.tiktok.com / tiktok.com/t/…): find the full video address first
+    if (!video.id) {
+      const full = await resolveRedirect(video.url);
+      if (full) {
+        const v2 = parseVideoUrl(full);
+        if (v2 && v2.id) { video.id = v2.id; tries.unshift(v2.url); }
+        else diag.push('tiktok_short_unresolved');
+      } else diag.push('tiktok_short_no_redirect');
+    }
+    if (video.id) tries.push('https://www.tiktok.com/@tiktok/video/' + video.id);
+    for (const t of tries) {
+      const r = await fetchJSON('https://www.tiktok.com/oembed?url=' + encodeURIComponent(t));
+      if (r.ok && r.data && r.data.thumbnail_url) return r.data;
+      diag.push('tiktok_oembed_' + r.status);
+    }
+    return null;
+  }
+  return null; // Facebook needs an app token for oEmbed
+}
+
+async function resolveRedirect(url) {
+  let cur = url;
+  for (let i = 0; i < 4; i++) {
+    try {
+      const r = await fetch(cur, { redirect: 'manual', headers: { 'User-Agent': 'Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/124 Mobile Safari/537.36' } });
+      const loc = r.headers.get('Location');
+      if (!loc) return i ? cur : null;
+      cur = new URL(loc, cur).toString();
+      if (/\/video\/\d{8,}/.test(cur)) return cur;
+    } catch (e) { return null; }
+  }
+  return cur;
+}
+
+// A preview image sent by the page itself (from the visitor's own TikTok lookup). Only TikTok's image servers are accepted.
+function safeThumb(raw) {
+  try {
+    const u = new URL(raw);
+    if (u.protocol !== 'https:') return '';
+    return /(^|\.)(tiktokcdn\.com|tiktokcdn-us\.com|tiktokcdn-eu\.com|ibyteimg\.com)$/.test(u.hostname) ? u.toString() : '';
+  } catch (e) { return ''; }
 }
 
 async function sightengine(imageUrl, env) {
