@@ -18,29 +18,35 @@ NAV = {
                 tag="Gabay laban sa scam", menu="Pangunahing menu", lang_full="English", lang_short="EN", lang_code="en"),
     "en": dict(home="/en/", guides="/en/guides/", report="/en/report", help="/en/scammed",
                guides_lbl="Guides", report_lbl="Report", help_lbl="Scammed?",
-               tag="Guides against scams", menu="Main menu", lang_full="Taglish", lang_short="TL", lang_code="fil"),
+               tag="Guides against scams", menu="Main menu", lang_full="Tagalog", lang_short="TL", lang_code="fil"),
 }
 
-def header(lang, active, alt_href):
-    n = NAV[lang]
+def header(lang, active, alt_href, self_href="/"):
+    n = dict(NAV[lang], self=self_href)
     cur = lambda k: ' aria-current="page"' if k == active else ''
+    here = "en" if lang == "en" else "tl"
+    en_href = alt_href if lang == "fil" else n["self"]
+    tl_href = alt_href if lang == "en" else n["self"]
+    on = lambda k: ' aria-current="true"' if k == here else ''
     return (f'<header class="bh"><div class="bh-in">'
             f'<a class="bh-logo" href="{n["home"]}"><img src="/favicon.svg" alt="" width="30" height="30">'
             f'<span><span class="bh-d">Dunong </span>Bantay<small>{html.escape(n["tag"])}</small></span></a>'
             f'<nav class="bh-nav" aria-label="{n["menu"]}">'
             f'<a href="{n["guides"]}"{cur("guides")}>{n["guides_lbl"]}</a>'
-            f'<a class="bh-sos" href="{n["help"]}"{cur("help")}>🆘 {n["help_lbl"]}</a>'
+            f'<a class="bh-sos" href="{n["help"]}"{cur("help")}><span class="bh-x" aria-hidden="true">🆘 </span>{n["help_lbl"]}</a>'
             f'<a href="{n["report"]}"{cur("report")}>{n["report_lbl"]}</a>'
-            f'<a class="bh-lang" id="langSwitch" href="{alt_href}" hreflang="{n["lang_code"]}" lang="{n["lang_code"]}">🌐 '
-            f'<span class="bh-langfull">{n["lang_full"]}</span><span class="bh-langshort">{n["lang_short"]}</span></a>'
-            f'</nav></div></header>')
+            f'</nav>'
+            f'<div class="bh-lang" role="group" aria-label="Language / Wika">'
+            f'<a href="{en_href}" hreflang="en" lang="en" data-bl="en"{on("en")}><span class="bh-langfull">English</span><span class="bh-langshort">EN</span></a>'
+            f'<a href="{tl_href}" hreflang="fil" lang="fil" data-bl="tl"{on("tl")}><span class="bh-langfull">Tagalog</span><span class="bh-langshort">TL</span></a>'
+            f'</div></div></header>')
 
 FOOT = {
     "fil": dict(tagline="libreng gabay laban sa scam para sa bawat Pilipino.",
                 links='<a href="/gabay/">Lahat ng gabay</a> · <a href="/na-scam-ako">Na-scam ako, ano\'ng gagawin?</a> · <a href="/saan-magreport">Saan magre-report</a> · <a href="/tungkol">Tungkol at Privacy</a> · <a href="/en/">English</a>',
                 note="Kapag may duda, huwag magbayad at huwag magbigay ng OTP. Tumawag sa 1326."),
     "en": dict(tagline="free guides against scams for every Filipino.",
-               links='<a href="/en/guides/">All guides</a> · <a href="/en/scammed">I got scammed, what now?</a> · <a href="/en/report">Where to report</a> · <a href="/en/about">About and privacy</a> · <a href="/">Taglish</a>',
+               links='<a href="/en/guides/">All guides</a> · <a href="/en/scammed">I got scammed, what now?</a> · <a href="/en/report">Where to report</a> · <a href="/en/about">About and privacy</a> · <a href="/">Tagalog</a>',
                note="When in doubt, don't pay and don't share your OTP. Call 1326."),
 }
 
@@ -79,12 +85,13 @@ def page(path, title, desc, body, schema=None, extra_head="", lang="fil", alt=No
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/icon-192.png">
 <link rel="manifest" href="/manifest.json">
-<link rel="stylesheet" href="/header.css?v={VER}">
+<link rel="stylesheet" href="/header.css?v={VER}b">
 <link rel="stylesheet" href="/style.css?v={VER}">
+<script>/* Iisang English / Tagalog na pili sa buong Dunong Bantay */(function(){{var K='bantay-lang',v;try{{v=localStorage.getItem(K)}}catch(e){{}}var h=document.documentElement.lang==='en'?'en':'tl';if((v==='en'||v==='tl')&&v!==h){{var a=document.querySelector('link[rel=alternate][hreflang='+(v==='en'?'en':'fil')+']');if(a)location.replace(new URL(a.href).pathname+location.hash)}}}})()</script>
 {extra_head}{ld}
 </head>
 <body>
-{header(lang, active, alt or ('/en/' if lang == 'fil' else '/'))}
+{header(lang, active, alt or ('/en/' if lang == 'fil' else '/'), url_of(path))}
 <main class="wrap">
 {body}
 </main>
@@ -100,6 +107,7 @@ def page(path, title, desc, body, schema=None, extra_head="", lang="fil", alt=No
   {f['links']}
   <p style="margin:12px 0 0">{f['note']}</p>
 </div></footer>
+<script>document.querySelectorAll('[data-bl]').forEach(function(a){{a.addEventListener('click',function(e){{try{{localStorage.setItem('bantay-lang',a.dataset.bl)}}catch(x){{}}if(a.hasAttribute('aria-current')){{e.preventDefault();return}}e.preventDefault();location.href=a.href+location.hash}})}})</script>
 </body>
 </html>
 """
