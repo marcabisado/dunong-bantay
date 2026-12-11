@@ -1,0 +1,161 @@
+/*
+  Dunong Bantay — AI Check Worker (Cloudflare Workers)
+
+  Ginagamit ng AI Video Checker (bantay.dunong.org/ai-video/).
+  GET /check?url=<link ng YouTube, TikTok o Facebook video>
+
+  Ginagawa nito:
+  1. Kinukuha ang title, channel at thumbnail ng video (YouTube at TikTok oEmbed).
+  2. Ipinapasuri ang thumbnail (isang frame ng video) sa AI-image detector ng Sightengine.
+  3. (Opsyonal) Binabasa ang "altered or synthetic content" flag ng YouTube kung may YT_API_KEY.
+  4. Tinatandaan ang resulta ng bawat video nang 30 araw, kaya isang check lang kahit ilang tao ang sumuri.
+
+  Secrets na ilalagay sa Cloudflare (Settings → Variables and Secrets):
+    SE_USER      — Sightengine API user
+    SE_SECRET    — Sightengine API secret
+    YT_API_KEY   — (opsyonal) YouTube Data API key
+*/
+
+const ALLOWED_ORIGINS = ['https://bantay.dunong.org', 'http://localhost:8000', 'http://127.0.0.1:8000'];
+const CACHE_VERSION = 'v1';
+const DAY = 86400;
+
+export default {
+  async fetch(request, env, ctx) {
+    const origin = request.headers.get('Origin') || '';
+    const cors = {
+      'Access-Control-Allow-Origin': ALLOWED_ORIGINS.includes(origin) ? origin : ALLOWED_ORIGINS[0],
+      'Access-Control-Allow-Methods': 'GET, OPTIONS',
+      'Vary': 'Origin'
+    };
+    if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors });
+    const reqUrl = new URL(request.url);
+    if (request.method !== 'GET' || reqUrl.pathname !== '/check') return json({ ok: false, error: 'not_found' }, 404, cors);
+
+    const video = parseVideoUrl(reqUrl.searchParams.get('url') || '');
+    if (!video) return json({ ok: false, error: 'unsupported_url' }, 400, cors);
+
+    // Cached result for this video?
+    const cacheKey = new Request(`https://ai-check.cache/${CACHE_VERSION}/${video.platform}/${encodeURIComponent(video.id || video.url)}`);
+    const cache = caches.default;
+    const hit = await cache.match(cacheKey);
+    if (hit) {
+      const body = await hit.json();
+      return json(Object.assign(body, { cached: true }), 200, cors);
+    }
+
+    const out = { ok: true, platform: video.platform, id: video.id, title: '', author: '', authorUrl: '', thumb: '', ai: null, ytSynthetic: null };
+
+    // 1. Title, channel, thumbnail
+    const meta = await getMeta(video);
+    if (meta) {
+      out.title = meta.title || '';
+      out.author = meta.author_name || '';
+      out.authorUrl = meta.author_url || '';
+      out.thumb = meta.thumbnail_url || '';
+      if (video.platform === 'tiktok' && !out.id && meta.embed_product_id) out.id = String(meta.embed_product_id);
+    }
+    if (video.platform === 'youtube') out.thumb = `https://i.ytimg.com/vi/${video.id}/hqdefault.jpg`;
+
+    // 2. AI-image check of one frame (the thumbnail)
+    if (out.thumb && env.SE_USER && env.SE_SECRET) {
+      out.ai = await sightengine(out.thumb, env);
+    } else if (!out.thumb) {
+      out.ai = { error: 'no_thumbnail' };
+    } else {
+      out.ai = { error: 'not_configured' };
+    }
+
+    // 3. YouTube's own disclosure flag (optional)
+    if (video.platform === 'youtube' && env.YT_API_KEY) {
+      out.ytSynthetic = await youtubeSynthetic(video.id, env.YT_API_KEY);
+    }
+
+    out.checkedAt = new Date().toISOString();
+    // Keep good results for 30 days; keep "no result" for 1 hour so a later try can still work.
+    const ttl = out.ai && typeof out.ai.score === 'number' ? 30 * DAY : 3600;
+    ctx.waitUntil(cache.put(cacheKey, new Response(JSON.stringify(out), {
+      headers: { 'Content-Type': 'application/json', 'Cache-Control': `public, max-age=${ttl}` }
+    })));
+    return json(out, 200, cors);
+  }
+};
+
+function json(obj, status, headers) {
+  return new Response(JSON.stringify(obj), { status, headers: Object.assign({ 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' }, headers) });
+}
+
+async function fetchJSON(url, ms) {
+  const ctrl = new AbortController();
+  const t = setTimeout(() => ctrl.abort(), ms || 8000);
+  try {
+    const r = await fetch(url, { signal: ctrl.signal, headers: { 'User-Agent': 'DunongBantay/1.0 (+https://bantay.dunong.org)' } });
+    const text = await r.text();
+    let data = null;
+    try { data = JSON.parse(text); } catch (e) { /* not JSON */ }
+    return { ok: r.ok, status: r.status, data };
+  } catch (e) {
+    return { ok: false, status: 0, data: null };
+  } finally {
+    clearTimeout(t);
+  }
+}
+
+async function getMeta(video) {
+  let endpoint = null;
+  if (video.platform === 'youtube') endpoint = 'https://www.youtube.com/oembed?format=json&url=' + encodeURIComponent(video.url);
+  else if (video.platform === 'tiktok') endpoint = 'https://www.tiktok.com/oembed?url=' + encodeURIComponent(video.url);
+  if (!endpoint) return null; // Facebook needs an app token for oEmbed
+  const r = await fetchJSON(endpoint);
+  return r.ok && r.data ? r.data : null;
+}
+
+async function sightengine(imageUrl, env) {
+  const q = new URLSearchParams({ models: 'genai', url: imageUrl, api_user: env.SE_USER, api_secret: env.SE_SECRET });
+  const r = await fetchJSON('https://api.sightengine.com/1.0/check.json?' + q.toString(), 15000);
+  const d = r.data;
+  if (d && d.status === 'success' && d.type && typeof d.type.ai_generated === 'number') {
+    return { score: d.type.ai_generated, operations: d.request && d.request.operations };
+  }
+  // e.g. usage limit reached, image could not be downloaded
+  const err = d && d.error ? d.error : {};
+  return { error: err.type || ('http_' + r.status), message: err.message || '' };
+}
+
+async function youtubeSynthetic(id, key) {
+  const r = await fetchJSON(`https://www.googleapis.com/youtube/v3/videos?part=status&id=${encodeURIComponent(id)}&key=${encodeURIComponent(key)}`);
+  const item = r.ok && r.data && r.data.items && r.data.items[0];
+  if (!item || !item.status) return null;
+  return item.status.containsSyntheticMedia === true;
+}
+
+// Same link rules as the checker page (ai-video/app.js)
+export function parseVideoUrl(raw) {
+  raw = (raw || '').trim();
+  if (!raw) return null;
+  if (!/^https?:\/\//i.test(raw)) raw = 'https://' + raw;
+  let u;
+  try { u = new URL(raw); } catch (e) { return null; }
+  const host = u.hostname.toLowerCase().replace(/^(www|m|mobile|web|music)\./, '');
+  const parts = u.pathname.split('/').filter(Boolean);
+  const idOk = (id) => /^[\w-]{11}$/.test(id || '');
+  if (host === 'youtu.be') return idOk(parts[0]) ? { platform: 'youtube', id: parts[0], url: 'https://www.youtube.com/watch?v=' + parts[0] } : null;
+  if (/(^|\.)youtube(-nocookie)?\.com$/.test(host)) {
+    const v = u.searchParams.get('v');
+    if (idOk(v)) return { platform: 'youtube', id: v, url: 'https://www.youtube.com/watch?v=' + v };
+    if (['shorts', 'live', 'embed', 'v'].includes(parts[0]) && idOk(parts[1])) return { platform: 'youtube', id: parts[1], url: 'https://www.youtube.com/watch?v=' + parts[1] };
+    return null;
+  }
+  if (/(^|\.)tiktok\.com$/.test(host)) {
+    const m = u.pathname.match(/\/(?:video|v)\/(\d{8,})/);
+    const clean = u.origin + u.pathname;
+    if (m) return { platform: 'tiktok', id: m[1], url: clean };
+    if (/^(vt|vm)\./.test(u.hostname) || parts[0] === 't') return { platform: 'tiktok', id: null, url: clean };
+    return null;
+  }
+  if (/(^|\.)(facebook|fb)\.com$/.test(host) || host === 'fb.watch') {
+    const fid = u.searchParams.get('v') || (u.pathname.match(/\/(?:videos|reel|reels)\/(?:[^/]+\/)?(\d{6,})/) || [])[1] || null;
+    return { platform: 'facebook', id: fid, url: u.origin + u.pathname + (u.searchParams.get('v') ? '?v=' + u.searchParams.get('v') : '') };
+  }
+  return null;
+}

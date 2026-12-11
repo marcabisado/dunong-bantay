@@ -5,6 +5,8 @@
 
   var EN = (document.documentElement.lang || '').toLowerCase().indexOf('en') === 0;
   var T = function (fil, en) { return EN ? en : fil; };
+  // Automatic AI check (Cloudflare Worker: worker/ai-check.js). Empty = off.
+  var AI_API = 'https://ai-check.dunong.org/check';
   var SHARE_BASE = EN ? 'https://bantay.dunong.org/ai-video/en/' : 'https://bantay.dunong.org/ai-video/';
   var GUIDE_SCAM = EN ? 'guides/ai-video-scams-and-hoaxes-philippines/' : 'gabay/ai-video-scam-at-hoax-sa-pilipinas/';
   var $ = function (id) { return document.getElementById(id); };
@@ -296,7 +298,8 @@
 
   function renderFlags(extra) {
     state.scan = scanText(state.title, $('caption').value, state.author);
-    var all = (extra || []).concat(state.scan.flags);
+    var df = detFlag();
+    var all = [].concat(df || [], extra || [], state.scan.flags);
     $('flags').innerHTML = all.map(function (f) { return '<li class="' + f.c + '">' + f.t + '</li>'; }).join('');
     renderTools();
     if (state.shown) renderResult();
@@ -327,24 +330,82 @@
     renderFlags(metaExtra);
     $('metaCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
 
+    checkAI(info);
     getMeta(info).then(function (m) {
       if (state.info !== info) return;
       if (m) {
-        state.title = m.title || '';
-        state.author = m.author_name || '';
-        state.authorUrl = m.author_url || '';
-        if (m.thumbnail_url && !state.thumb) state.thumb = m.thumbnail_url;
-        if (info.platform === 'tiktok' && !info.id && m.embed_product_id) { info.id = String(m.embed_product_id); renderPlayer(); }
-        $('mTitle').textContent = state.title || T('(walang title)', '(no title)');
-        $('mAuthor').innerHTML = state.author ? (state.authorUrl ? '<a href="' + esc(state.authorUrl) + '" target="_blank" rel="noopener">' + esc(state.author) + '</a>' : esc(state.author)) : '—';
-      } else {
+        applyMeta(info, m);
+      } else if (!state.title) {
         $('mTitle').textContent = T('Hindi makuha. I-paste na lang ang caption sa ibaba.', 'Not available. Paste the caption below instead.');
         metaExtra.push({ c: 'f-warn', t: info.platform === 'facebook'
           ? T('Hindi ibinibigay ng Facebook ang caption sa ibang website. Kopyahin ang caption ng post at i-paste sa kahon sa itaas para ma-scan namin.', 'Facebook does not share captions with other websites. Copy the post’s caption and paste it in the box above so we can scan it.')
-          : T('Hindi namin makuha ang title ngayon (baka private, na-delete, o mahina ang internet). I-paste na lang ang caption sa kahon sa itaas.', 'We could not get the title right now (the video may be private or deleted, or the connection is slow). Paste the caption in the box above instead.') });
+          : T('Hindi namin makuha ang title ngayon (baka private, na-delete, o mahina ang internet). I-paste na lang ang caption sa kahon sa itaas.', 'We could not get the title right now (the video may be private or deleted, or the connection is slow). Paste the caption in the box above instead.'), metafail: true });
       }
       renderFlags(metaExtra);
     });
+  }
+
+  function applyMeta(info, m) {
+    if (m.title) state.title = m.title;
+    if (m.author_name) state.author = m.author_name;
+    if (m.author_url) state.authorUrl = m.author_url;
+    if (m.thumbnail_url && !state.thumb) state.thumb = m.thumbnail_url;
+    if (info.platform === 'tiktok' && !info.id && m.embed_product_id) { info.id = String(m.embed_product_id); renderPlayer(); }
+    $('mTitle').textContent = state.title || T('(walang title)', '(no title)');
+    $('mAuthor').innerHTML = state.author ? (state.authorUrl ? '<a href="' + esc(state.authorUrl) + '" target="_blank" rel="noopener">' + esc(state.author) + '</a>' : esc(state.author)) : '—';
+    if (state.title) metaExtra = metaExtra.filter(function (f) { return !f.metafail; });
+  }
+
+  /* ---------- Automatic AI check (one frame of the video) ---------- */
+  function checkAI(info) {
+    if (!AI_API) return;
+    state.det = { loading: true };
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 25000);
+    fetch(AI_API + '?url=' + enc(info.url), ctrl ? { signal: ctrl.signal } : {})
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        clearTimeout(timer);
+        if (state.info !== info) return;
+        state.det = d || { error: 'offline' };
+        if (d && d.ok) {
+          if (d.thumb && !state.thumb) state.thumb = d.thumb;
+          if (d.title) applyMeta(info, { title: d.title, author_name: d.author, author_url: d.authorUrl, embed_product_id: d.platform === 'tiktok' ? d.id : null });
+        }
+        renderFlags(metaExtra);
+      })
+      .catch(function () {
+        clearTimeout(timer);
+        if (state.info !== info) return;
+        state.det = { error: 'offline' };
+        renderFlags(metaExtra);
+      });
+  }
+
+  function usedDetNow() { return !!(state.det && state.det.ai && typeof state.det.ai.score === 'number'); }
+  function pct(x) { return Math.round(x * 100) + '%'; }
+
+  // The detector's verdict as a flag line for Step 2
+  function detFlag() {
+    var d = state.det;
+    if (!d) return null;
+    if (d.loading) return { c: 'f-warn', t: T('🔍 Sinusuri ng AI detector ang isang frame ng video…', '🔍 The AI detector is checking a frame of the video…') };
+    var out = [];
+    if (d.ytSynthetic === true) out.push({ c: 'f-ai', t: T('Minarkahan mismo ng YouTube ang video na “altered or synthetic content” (gawa o binago ng AI).', 'YouTube itself marks this video as “altered or synthetic content” (made or changed with AI).') });
+    var a = d.ai || {};
+    if (typeof a.score === 'number') {
+      var sc = a.score;
+      if (sc >= 0.7) out.push({ c: 'f-ai', t: T('🤖 AI detector: ' + pct(sc) + ' ang tsansang gawa ng AI ang frame ng video.', '🤖 AI detector: ' + pct(sc) + ' chance that the video frame is AI-generated.') });
+      else if (sc >= 0.4) out.push({ c: 'f-warn', t: T('🤖 AI detector: ' + pct(sc) + ' ang tsansang AI. Hindi tiyak, kaya tingnan ang 4 na tanong sa ibaba.', '🤖 AI detector: ' + pct(sc) + ' chance of AI. Not conclusive, so check the 4 questions below.') });
+      else out.push({ c: 'f-ok', t: T('🤖 AI detector: ' + pct(sc) + ' lang ang tsansang AI. Mukhang totoong kuha ang frame ng video.', '🤖 AI detector: only ' + pct(sc) + ' chance of AI. The video frame looks like real footage.') });
+    } else if (a.error === 'no_thumbnail' || (state.info && state.info.platform === 'facebook')) {
+      out.push({ c: 'f-warn', t: T('Hindi masuri ng AI detector ang Facebook videos dahil walang larawang ibinibigay ang Facebook. Gamitin ang 4 na tanong sa ibaba.', 'The AI detector can’t check Facebook videos because Facebook doesn’t share a preview image. Use the 4 questions below.') });
+    } else if (a.error === 'usage_limit' || /limit/i.test(a.message || '')) {
+      out.push({ c: 'f-warn', t: T('Naabot na ng AI detector ang limit nito ngayong araw. Subukan ulit bukas, o gamitin ang 4 na tanong sa ibaba.', 'The AI detector has reached its limit for today. Try again tomorrow, or use the 4 questions below.') });
+    } else if (d.error || a.error) {
+      out.push({ c: 'f-warn', t: T('Hindi magamit ang AI detector ngayon. Gamitin ang 4 na tanong sa ibaba.', 'The AI detector isn’t available right now. Use the 4 questions below.') });
+    }
+    return out;
   }
 
   /* ---------- Rendering: questions ---------- */
@@ -379,7 +440,17 @@
   /* ---------- Verdict ---------- */
   function compute() {
     var scan = state.scan || { ai: 0, flags: [], scam: false };
-    var ai = scan.ai, real = 0, why = [], decisive = {}, answered = 0;
+    var ai = scan.ai, real = 0, why = [], decisive = {}, answered = 0, usedDet = false;
+    var d = state.det || {};
+    if (d.ytSynthetic === true) { decisive.ai = true; why.push(T('Minarkahan ng YouTube na “altered or synthetic content.”', 'YouTube marks it as “altered or synthetic content.”')); }
+    if (d.ai && typeof d.ai.score === 'number') {
+      var sc = d.ai.score; usedDet = true;
+      if (sc >= 0.9) { ai += 6; why.push(T('AI detector: ' + pct(sc) + ' ang tsansang gawa ng AI ang frame ng video.', 'AI detector: ' + pct(sc) + ' chance the video frame is AI-generated.')); }
+      else if (sc >= 0.7) { ai += 4; why.push(T('AI detector: ' + pct(sc) + ' ang tsansang gawa ng AI ang frame ng video.', 'AI detector: ' + pct(sc) + ' chance the video frame is AI-generated.')); }
+      else if (sc >= 0.4) { ai += 2; why.push(T('AI detector: ' + pct(sc) + ' ang tsansang AI (hindi tiyak).', 'AI detector: ' + pct(sc) + ' chance of AI (not conclusive).')); }
+      else if (sc >= 0.15) { real += 1; }
+      else { real += 4; why.push(T('AI detector: ' + pct(sc) + ' lang ang tsansang AI; mukhang totoong kuha ang frame ng video.', 'AI detector: only ' + pct(sc) + ' chance of AI; the video frame looks like real footage.')); }
+    }
     scan.flags.forEach(function (f) { if (f.c === 'f-ai') why.push(f.t.replace(/<[^>]+>/g, '').replace(/\s*(?:Basahin ang gabay|Read the guide)\.?$/, '')); });
     QS.forEach(function (q) {
       var a = state.answers[q.id];
@@ -398,7 +469,8 @@
     else if (ai >= 2.5 && real >= 3) { r = 'mixed'; }
     else { r = 'unk'; }
     summary = summary || SUMMARY[r];
-    if (!why.length) why.push(answered ? T('Walang malinaw na senyales sa mga isinagot.', 'No clear signs in the answers so far.') : T('Walang malinaw na senyales sa title, caption o channel ng video.', 'No clear signs in the video’s title, caption or channel.'));
+    if (usedDet && !decisive.ai) summary += T(' Isang frame lang ng video ang sinuri ng AI detector, kaya posibilidad ito at hindi patunay.', ' The AI detector checked one frame of the video, so this is a probability, not proof.');
+    if (!why.length) why.push(state.det && state.det.loading ? T('Hinihintay pa ang AI detector…', 'Waiting for the AI detector…') : answered ? T('Walang malinaw na senyales sa mga isinagot.', 'No clear signs in the answers so far.') : T('Walang malinaw na senyales sa title, caption o channel ng video.', 'No clear signs in the video’s title, caption or channel.'));
     var todo = TODO[r].slice();
     if (scan.scam && r !== 'real') todo.push(T('Mukhang may kinalaman sa pera o produkto ang video. Huwag magbigay ng pera, OTP o personal info dahil lang sa video.', 'The video seems to involve money or a product. Never give money, OTPs or personal info just because of a video.'));
     return { r: r, summary: summary, why: why, todo: todo, answered: answered, ai: ai, real: real };
@@ -414,7 +486,7 @@
     $('rIcon').textContent = R.icon;
     $('rLabel').textContent = R.label;
     $('meter').innerHTML = ORDER.map(function (k) { return '<span class="' + (k === v.r ? 'on' : '') + '" title="' + RATINGS[k].label + '"></span>'; }).join('');
-    $('rSummary').textContent = v.summary + (v.answered ? T(' (Batay sa link at ' + v.answered + ' sa ' + QS.length + ' tanong.)', ' (Based on the link and ' + v.answered + ' of ' + QS.length + ' questions.)') : T(' (Batay sa link lang. Sagutin ang 4 na tanong sa ibaba para mas sigurado.)', ' (Based on the link only. Answer the 4 questions below to be more certain.)'));
+    $('rSummary').textContent = v.summary + (v.answered ? T(' (Batay sa link at ' + v.answered + ' sa ' + QS.length + ' tanong.)', ' (Based on the link and ' + v.answered + ' of ' + QS.length + ' questions.)') : T(' (Batay sa link' + (usedDetNow() ? ' at AI detector' : '') + '. Puwede pang sagutin ang 4 na tanong sa ibaba.)', ' (Based on the link' + (usedDetNow() ? ' and the AI detector' : '') + '. You can still answer the 4 questions below.)'));
     $('rWhy').innerHTML = v.why.map(function (w) { return '<li>' + esc(w) + '</li>'; }).join('');
     $('rDo').innerHTML = v.todo.map(function (w) { return '<li>' + esc(w) + '</li>'; }).join('');
     card.classList.remove('hidden');
