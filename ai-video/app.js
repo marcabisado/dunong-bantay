@@ -58,7 +58,7 @@
   var QS = [
     { id: 'label', g: 'q', kind: 'ai',
       t: 'May AI label ba sa video, sa ilalim nito, o sa description?',
-      s: 'Hal. “Altered or synthetic content” (YouTube), “AI-generated” o “Creator labeled as AI-generated” (TikTok), “AI info” (Facebook; puwede ring nasa ⋯ menu ng post).',
+      s: 'Hal. “Made with AI” o “Altered or synthetic content” (YouTube), “AI-generated” o “Creator labeled as AI-generated” (TikTok), “AI info” (Facebook; puwede ring nasa ⋯ menu ng post).',
       y: { ai: 10, decisive: 'ai' }, yWhy: 'May AI label mula sa platform o sa gumawa.' },
     { id: 'mark', g: 'q', kind: 'ai',
       t: 'May watermark ba ng AI app, o sulok na tila binura?',
@@ -111,7 +111,7 @@
     GROUPS = [{ id: 'q', title: '' }];
     var QEN = {
       label: ['Is there an AI label on the video, below it, or in the description?',
-        'E.g. “Altered or synthetic content” (YouTube), “AI-generated” or “Creator labeled as AI-generated” (TikTok), “AI info” (Facebook; it may also be in the post’s ⋯ menu).',
+        'E.g. “Made with AI” or “Altered or synthetic content” (YouTube), “AI-generated” or “Creator labeled as AI-generated” (TikTok), “AI info” (Facebook; it may also be in the post’s ⋯ menu).',
         'The platform or the creator labeled it as AI.'],
       mark: ['Is there an AI app watermark, or a corner that looks erased?',
         'E.g. a logo or the words “Sora”, “Veo”, “Kling”, “Meta AI”, Gemini’s sparkle icon, or a blurry patch along the edge of the video.',
@@ -429,14 +429,14 @@
     if (!d) return null;
     if (d.loading) return { c: 'f-warn', t: T('🔍 Sinusuri ng AI detector ang isang frame ng video…', '🔍 The AI detector is checking a frame of the video…') };
     var out = [];
-    if (d.ytSynthetic === true) out.push({ c: 'f-ai', t: T('Minarkahan mismo ng YouTube ang video na “altered or synthetic content” (gawa o binago ng AI).', 'YouTube itself marks this video as “altered or synthetic content” (made or changed with AI).') });
+    if (d.ytSynthetic === true) out.push({ c: 'f-ai', t: T('May AI label ang video sa YouTube mismo (“Made with AI” / “Altered or synthetic content”).', 'YouTube itself labels this video as AI (“Made with AI” / “Altered or synthetic content”).') });
     var a = d.ai || {};
     if (typeof a.score === 'number') {
       var sc = a.score;
       if (d.viaShot) out.push({ c: 'f-ok', t: T('📸 Sinuri ng AI detector ang screenshot mo.', '📸 The AI detector checked your screenshot.') });
       if (sc >= 0.7) out.push({ c: 'f-ai', t: T('🤖 AI detector: ' + pct(sc) + ' ang tsansang gawa ng AI ang frame ng video.', '🤖 AI detector: ' + pct(sc) + ' chance that the video frame is AI-generated.') });
       else if (sc >= 0.4) out.push({ c: 'f-warn', t: T('🤖 AI detector: ' + pct(sc) + ' ang tsansang AI. Hindi tiyak, kaya tingnan ang 4 na tanong sa ibaba.', '🤖 AI detector: ' + pct(sc) + ' chance of AI. Not conclusive, so check the 4 questions below.') });
-      else out.push({ c: 'f-ok', t: T('🤖 AI detector: ' + pct(sc) + ' lang ang tsansang AI. Mukhang totoong kuha ang frame ng video.', '🤖 AI detector: only ' + pct(sc) + ' chance of AI. The video frame looks like real footage.') });
+      else out.push({ c: 'f-warn', t: T('🤖 AI detector: walang nakitang senyales ng AI sa isang frame ng video (' + pct(sc) + '). Isang frame lang ito, kaya hindi pa patunay na totoo ang video. Tingnan kung may AI label ang video.', '🤖 AI detector: no signs of AI in one frame of the video (' + pct(sc) + '). It is only one frame, so it does not prove the video is real. Check whether the video has an AI label.') });
     } else if (state.info && state.info.platform === 'facebook') {
       out.push({ c: 'f-warn', t: T('Hindi masuri ng AI detector ang Facebook videos dahil walang larawang ibinibigay ang Facebook. Mag-upload ng screenshot ng video sa ibaba, o sagutin ang 4 na tanong.', 'The AI detector can’t check Facebook videos because Facebook doesn’t share a preview image. Upload a screenshot of the video below, or answer the 4 questions.') });
     } else if (a.error === 'no_thumbnail') {
@@ -483,14 +483,13 @@
     var scan = state.scan || { ai: 0, flags: [], scam: false };
     var ai = scan.ai, real = 0, why = [], decisive = {}, answered = 0, usedDet = false;
     var d = state.det || {};
-    if (d.ytSynthetic === true) { decisive.ai = true; why.push(T('Minarkahan ng YouTube na “altered or synthetic content.”', 'YouTube marks it as “altered or synthetic content.”')); }
+    if (d.ytSynthetic === true) { decisive.ai = true; why.push(T('May AI label ang video sa YouTube mismo (“Made with AI”).', 'YouTube itself labels the video as AI (“Made with AI”).')); }
     if (d.ai && typeof d.ai.score === 'number') {
       var sc = d.ai.score; usedDet = true;
       if (sc >= 0.9) { ai += 6; why.push(T('AI detector: ' + pct(sc) + ' ang tsansang gawa ng AI ang frame ng video.', 'AI detector: ' + pct(sc) + ' chance the video frame is AI-generated.')); }
       else if (sc >= 0.7) { ai += 4; why.push(T('AI detector: ' + pct(sc) + ' ang tsansang gawa ng AI ang frame ng video.', 'AI detector: ' + pct(sc) + ' chance the video frame is AI-generated.')); }
       else if (sc >= 0.4) { ai += 2; why.push(T('AI detector: ' + pct(sc) + ' ang tsansang AI (hindi tiyak).', 'AI detector: ' + pct(sc) + ' chance of AI (not conclusive).')); }
-      else if (sc >= 0.15) { real += 1; }
-      else { real += 4; why.push(T('AI detector: ' + pct(sc) + ' lang ang tsansang AI; mukhang totoong kuha ang frame ng video.', 'AI detector: only ' + pct(sc) + ' chance of AI; the video frame looks like real footage.')); }
+      else if (sc < 0.15) { real += 1; why.push(T('AI detector: walang nakitang senyales ng AI sa isang frame ng video (' + pct(sc) + '). Hindi ito sapat na patunay na totoo ang video.', 'AI detector: no signs of AI in one frame of the video (' + pct(sc) + '). That alone does not prove the video is real.')); }
     }
     scan.flags.forEach(function (f) { if (f.c === 'f-ai') why.push(f.t.replace(/<[^>]+>/g, '').replace(/\s*(?:Basahin ang gabay|Read the guide)\.?$/, '')); });
     QS.forEach(function (q) {

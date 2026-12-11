@@ -17,8 +17,8 @@
 */
 
 const ALLOWED_ORIGINS = ['https://bantay.dunong.org', 'http://localhost:8000', 'http://127.0.0.1:8000'];
-const CACHE_VERSION = 'v5';
-const WORKER_VERSION = '2026-12-11f';
+const CACHE_VERSION = 'v6';
+const WORKER_VERSION = '2026-12-11g';
 const DAY = 86400;
 
 export default {
@@ -83,6 +83,13 @@ export default {
     // 3. YouTube's own disclosure flag (optional)
     if (video.platform === 'youtube' && env.YT_API_KEY) {
       out.ytSynthetic = await youtubeSynthetic(video.id, env.YT_API_KEY);
+    }
+
+    // 3b. YouTube's AI label as shown on the video's own page ("Made with AI" / "Altered or synthetic content")
+    if (video.platform === 'youtube' && out.ytSynthetic !== true) {
+      const lab = await youtubePageLabel(video.id, diag);
+      if (lab) { out.ytSynthetic = true; out.ytLabel = lab; }
+      if (diag.length) out.diag = diag;
     }
 
     out.checkedAt = new Date().toISOString();
@@ -245,6 +252,21 @@ async function youtubeSynthetic(id, key) {
   const item = r.ok && r.data && r.data.items && r.data.items[0];
   if (!item || !item.status) return null;
   return item.status.containsSyntheticMedia === true;
+}
+
+async function youtubePageLabel(id, diag) {
+  try {
+    const r = await fetch('https://www.youtube.com/watch?v=' + id + '&hl=en&gl=US', { headers: {
+      'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36',
+      'Accept-Language': 'en-US,en', 'Cookie': 'CONSENT=YES+1; SOCS=CAI' } });
+    const html = await r.text();
+    const start = html.indexOf('ytInitialData');
+    if (start < 0) { diag.push('yt_page_' + r.status + ':no_data'); return ''; }
+    const data = html.slice(start);   // the video's own data, not YouTube's general scripts
+    const m = data.match(/Made with AI|Altered or synthetic content|Sounds? or visuals were (?:significantly edited|altered)[^"]{0,40}generated/i);
+    if (!m) diag.push('yt_page_ok:no_label');
+    return m ? m[0].slice(0, 60) : '';
+  } catch (e) { diag.push('yt_page_error'); return ''; }
 }
 
 // Same link rules as the checker page (ai-video/app.js)
