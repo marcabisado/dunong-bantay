@@ -17,7 +17,7 @@
 */
 
 const ALLOWED_ORIGINS = ['https://bantay.dunong.org', 'http://localhost:8000', 'http://127.0.0.1:8000'];
-const CACHE_VERSION = 'v2';
+const CACHE_VERSION = 'v3';
 const DAY = 86400;
 
 export default {
@@ -101,9 +101,9 @@ async function fetchJSON(url, ms) {
     const text = await r.text();
     let data = null;
     try { data = JSON.parse(text); } catch (e) { /* not JSON */ }
-    return { ok: r.ok, status: r.status, data };
+    return { ok: r.ok, status: r.status, data, text: data ? '' : text.slice(0, 80) };
   } catch (e) {
-    return { ok: false, status: 0, data: null };
+    return { ok: false, status: 0, data: null, text: '' };
   } finally {
     clearTimeout(t);
   }
@@ -127,14 +127,39 @@ async function getMeta(video, diag) {
       } else diag.push('tiktok_short_no_redirect');
     }
     if (video.id) tries.push('https://www.tiktok.com/@tiktok/video/' + video.id);
+    let best = null;
     for (const t of tries) {
       const r = await fetchJSON('https://www.tiktok.com/oembed?url=' + encodeURIComponent(t));
       if (r.ok && r.data && r.data.thumbnail_url) return r.data;
-      diag.push('tiktok_oembed_' + r.status);
+      if (r.ok && r.data && r.data.title && !best) best = r.data;
+      diag.push('tiktok_oembed_' + r.status + (r.data ? ':keys=' + Object.keys(r.data).slice(0, 6).join(',') : ':notjson=' + (r.text || '').replace(/\s+/g, ' ').slice(0, 50)));
     }
-    return null;
+    // Fallback: TikTok's embed page also carries the video's cover image
+    if (video.id) {
+      const cover = await tiktokEmbedCover(video.id, diag);
+      if (cover) return Object.assign({}, best || {}, { thumbnail_url: cover, embed_product_id: video.id });
+    }
+    return best;
   }
   return null; // Facebook needs an app token for oEmbed
+}
+
+async function tiktokEmbedCover(id, diag) {
+  try {
+    const r = await fetch('https://www.tiktok.com/embed/v2/' + id + '?lang=en', { headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36', 'Accept-Language': 'en' } });
+    const html = await r.text();
+    const pats = [/<meta[^>]+property=["']og:image["'][^>]+content=["']([^"']+)["']/i,
+                  /"(?:originCover|cover|dynamicCover)"\s*:\s*"(https:[^"]+)"/];
+    for (const re of pats) {
+      const m = html.match(re);
+      if (m) {
+        const u = m[1].replace(/\\u002F/g, '/').replace(/\\\//g, '/').replace(/&amp;/g, '&');
+        if (safeThumb(u)) { diag.push('cover_from_embed'); return u; }
+      }
+    }
+    diag.push('tiktok_embed_' + r.status + ':nocover');
+  } catch (e) { diag.push('tiktok_embed_error'); }
+  return '';
 }
 
 async function resolveRedirect(url) {
