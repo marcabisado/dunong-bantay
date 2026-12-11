@@ -1,0 +1,90 @@
+:root{
+  --brand:#d9684f; --brand-dark:#b04e38; --brand-soft:#fbe7e1;
+  --ink:#2b2521; --muted:#6b625b; --bg:#fbf7f2; --card:#fff; --line:#eadfd5;
+  --red:#c0392b; --red-soft:#fdecea; --yellow:#b7791f; --yellow-soft:#fff5dc; --green:#2e7d4f; --green-soft:#e7f5ec;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6;font-size:17px}
+a{color:var(--brand-dark)}
+img{max-width:100%}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+header.site{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;height:58px;gap:12px}
+.logo{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink);font-weight:800;font-size:1.1rem}
+.logo img{width:30px;height:30px}
+.logo span small{display:block;font-weight:500;font-size:.72rem;color:var(--muted);margin-top:-4px}
+nav.top a{text-decoration:none;color:var(--ink);font-weight:600;font-size:.95rem;margin-left:14px}
+nav.top a:hover{color:var(--brand-dark)}
+.hero{padding:26px 0 8px}
+.hero h1{font-size:1.85rem;line-height:1.2;margin:0 0 6px}
+.hero p{margin:0;color:var(--muted)}
+.pill{display:inline-block;background:var(--brand-soft);color:var(--brand-dark);font-weight:700;font-size:.8rem;padding:4px 10px;border-radius:99px;margin-bottom:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin:16px 0}
+label.big{font-weight:700;display:block;margin-bottom:8px}
+textarea{width:100%;min-height:150px;font:inherit;font-size:16px;padding:12px;border:2px solid var(--line);border-radius:12px;resize:vertical;background:#fffdfb}
+textarea:focus{outline:none;border-color:var(--brand)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.btn{appearance:none;border:0;border-radius:12px;padding:13px 18px;font:inherit;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.btn.primary{background:var(--brand);color:#fff;flex:1;justify-content:center;font-size:1.05rem}
+.btn.primary:hover{background:var(--brand-dark)}
+.btn.ghost{background:#f3ece5;color:var(--ink)}
+.btn.ghost:hover{background:#eadfd5}
+.btn.small{padding:9px 13px;font-size:.92rem}
+.examples{margin-top:14px;font-size:.9rem;color:var(--muted)}
+.examples button{appearance:none;border:1px solid var(--line);background:#fff;border-radius:99px;padding:5px 11px;margin:4px 4px 0 0;font:inherit;font-size:.85rem;cursor:pointer;color:var(--ink)}
+.examples button:hover{border-color:var(--brand)}
+.privacy{font-size:.86rem;color:var(--muted);margin:10px 0 0;display:flex;gap:6px}
+#ocrStatus{font-size:.9rem;color:var(--muted);margin-top:8px}
+.result{display:none;scroll-margin-top:70px}
+.result.show{display:block;animation:pop .25s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.verdict{border-radius:var(--radius);padding:18px;display:flex;gap:14px;align-items:flex-start}
+.verdict .dot{font-size:2.2rem;line-height:1}
+.verdict h2{margin:0;font-size:1.4rem}
+.verdict p{margin:4px 0 0}
+.verdict.red{background:var(--red-soft);border:2px solid var(--red)} .verdict.red h2{color:var(--red)}
+.verdict.yellow{background:var(--yellow-soft);border:2px solid #e0a100} .verdict.yellow h2{color:var(--yellow)}
+.verdict.green{background:var(--green-soft);border:2px solid var(--green)} .verdict.green h2{color:var(--green)}
+.result h3{font-size:1.05rem;margin:20px 0 8px}
+ul.reasons,ul.todo{margin:0;padding-left:0;list-style:none}
+ul.reasons li,ul.todo li{padding:9px 0 9px 30px;position:relative;border-bottom:1px dashed var(--line)}
+ul.reasons li:before{content:"⚠️";position:absolute;left:0;top:8px}
+ul.todo li:before{content:"✅";position:absolute;left:0;top:8px}
+ul.reasons li:last-child,ul.todo li:last-child{border-bottom:0}
+.links-table{width:100%;border-collapse:collapse;font-size:.93rem}
+.links-table td{padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top;word-break:break-all}
+.tag{display:inline-block;font-size:.78rem;font-weight:700;padding:2px 8px;border-radius:99px;white-space:nowrap}
+.tag.bad{background:var(--red-soft);color:var(--red)} .tag.ok{background:var(--green-soft);color:var(--green)} .tag.unk{background:#f1ede8;color:var(--muted)}
+.guide-cta{background:var(--brand-soft);border-radius:12px;padding:14px;margin-top:16px}
+.guide-cta a{font-weight:700}
+.note{font-size:.9rem;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.gcard{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;text-decoration:none;color:var(--ink)}
+.gcard:hover{border-color:var(--brand)}
+.gcard strong{display:block;margin-bottom:3px}
+.gcard span{font-size:.88rem;color:var(--muted)}
+.hotline{display:flex;align-items:center;gap:14px;background:var(--card);border:2px solid var(--brand);border-radius:var(--radius);padding:16px;margin:16px 0}
+.hotline .num{font-size:2rem;font-weight:900;color:var(--brand-dark);text-decoration:none}
+article h1{font-size:1.75rem;line-height:1.25;margin:22px 0 8px}
+article h2{font-size:1.25rem;margin:28px 0 8px}
+article .lead{font-size:1.08rem;color:#463d37}
+.example-msg{background:#eef2f6;border-radius:16px 16px 16px 4px;padding:12px 14px;margin:10px 0;font-size:.95rem;max-width:520px;position:relative}
+.example-msg:after{content:"Halimbawa lang";position:absolute;right:10px;bottom:-18px;font-size:.7rem;color:var(--muted)}
+.example-msg + *{margin-top:24px}
+.crumbs{font-size:.85rem;color:var(--muted);margin-top:16px}
+.crumbs a{color:var(--muted)}
+.cta-box{background:var(--ink);color:#fff;border-radius:var(--radius);padding:18px;margin:26px 0}
+.cta-box p{margin:0 0 10px}
+.cta-box .btn{background:var(--brand);color:#fff}
+footer.site{margin-top:40px;background:#efe6dc;padding:26px 0;font-size:.9rem;color:var(--muted)}
+footer.site a{color:var(--ink)}
+footer.site .strands{display:flex;flex-wrap:wrap;gap:8px 18px;margin:8px 0 14px}
+.hidden{display:none!important}
+@media (max-width:520px){
+  body{font-size:16px}
+  .hero h1{font-size:1.55rem}
+  nav.top a.opt{display:none}
+}
+@media print{header.site,footer.site,.cta-box{display:none}}
