@@ -44,7 +44,7 @@ def page(path, title, desc, body, schema=None, extra_head=""):
   <div class="strands">
     <a href="https://dunong.org">Dunong</a>
     <a href="https://basa.dunong.org">Dunong Basa</a>
-    <a href="https://lingkod.dunong.org">Dunong Lingkod</a>
+    <a href="https://agapay.dunong.org/">Dunong Agapay</a>
     <a href="https://balita.dunong.org">Balitang Panalo</a>
   </div>
   <a href="/gabay/">Lahat ng gabay</a> · <a href="/saan-magreport">Saan magre-report</a> · <a href="/tungkol">Tungkol at Privacy</a>
@@ -203,7 +203,7 @@ about = """
 <article>
 <h1>Tungkol sa Dunong Bantay</h1>
 <p class="lead">Ang Dunong Bantay ay libreng tool para matulungan ang bawat Pilipino — lalo na ang mga lolo, lola, magulang, at bagong gumagamit ng internet — na makilala ang scam bago pa sila maloko.</p>
-<p>Bahagi ito ng <a href="https://dunong.org">Dunong</a>, kasama ang Dunong Basa (reading fluency), Dunong Lingkod (libreng tools para sa simbahan at organisasyon), at Balitang Panalo (magandang balita).</p>
+<p>Bahagi ito ng <a href="https://dunong.org">Dunong</a>, kasama ang Dunong Basa (reading fluency), Dunong Agapay (libreng tools para sa simbahan at organisasyon), at Balitang Panalo (magandang balita).</p>
 
 <h2>Privacy</h2>
 <ul>
