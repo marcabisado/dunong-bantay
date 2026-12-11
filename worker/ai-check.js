@@ -17,7 +17,7 @@
 */
 
 const ALLOWED_ORIGINS = ['https://bantay.dunong.org', 'http://localhost:8000', 'http://127.0.0.1:8000'];
-const CACHE_VERSION = 'v3';
+const CACHE_VERSION = 'v4';
 const DAY = 86400;
 
 export default {
