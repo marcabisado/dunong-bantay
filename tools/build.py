@@ -91,6 +91,7 @@ def page(path, title, desc, body, schema=None, extra_head="", lang="fil", alt=No
     <a href="https://dunong.org">Dunong</a>
     <a href="https://basa.dunong.org">Dunong Basa</a>
     <a href="https://agapay.dunong.org/">Dunong Agapay</a>
+    <a href="https://laro.dunong.org/">Dunong Laro</a>
     <a href="https://balita.dunong.org">Balitang Panalo</a>
   </div>
   {f['links']}
