@@ -19,7 +19,7 @@
     unk:      { label: 'HINDI PA MATIYAK',  icon: '❔', color: '#6c757d' },
     real:     { label: 'MALAMANG TOTOO',    icon: '✅', color: '#2b8a3e' }
   };
-  var ORDER = ['ai', 'likelyai', 'ctx', 'mixed', 'unk', 'real'];
+  var ORDER = ['ai', 'likelyai', 'mixed', 'unk', 'real'];
 
   var SUMMARY = {
     ai: 'May malinaw na palatandaan na gawa o binago ng AI ang video na ito. Huwag itong i-share bilang totoong pangyayari.',
@@ -43,7 +43,7 @@
     mixed: ['Huwag munang i-share.',
          'Basahin ang mismong news report imbes na ang viral video.',
          'Kapag tungkol sa pera, kalusugan o emergency, sundin lang ang opisyal na abiso.'],
-    unk: ['Sagutin pa ang ibang tanong sa checklist.',
+    unk: ['Sagutin ang 4 na mabilis na tanong sa ibaba.',
          'Gamitin ang Google Lens at Google News sa Hakbang 2.',
          'Kapag hindi sigurado, huwag munang i-share.'],
     real: ['Puwede itong i-share, pero isama ang source (news report o opisyal na page).',
@@ -51,74 +51,26 @@
   };
 
   /* ---------- Checklist ---------- */
-  var GROUPS = [
-    { id: 'p', title: 'Sa platform at sa nag-post' },
-    { id: 'v', title: 'Sa mismong video' },
-    { id: 'o', title: 'Sa labas ng video' }
-  ];
+  var GROUPS = [{ id: 'q', title: '' }];
   var QS = [
-    { id: 'label', g: 'p', kind: 'ai',
+    { id: 'label', g: 'q', kind: 'ai',
       t: 'May AI label ba sa video, sa ilalim nito, o sa description?',
-      s: 'Hal. “Altered or synthetic content” (YouTube), “Creator labeled as AI-generated” o “AI-generated” (TikTok), “AI info” (Facebook; puwede ring nasa ⋯ menu ng post).',
+      s: 'Hal. “Altered or synthetic content” (YouTube), “AI-generated” o “Creator labeled as AI-generated” (TikTok), “AI info” (Facebook; puwede ring nasa ⋯ menu ng post).',
       y: { ai: 10, decisive: 'ai' }, yWhy: 'May AI label mula sa platform o sa gumawa.' },
-    { id: 'acct', g: 'p', kind: 'ai',
-      t: 'Bago lang ba ang account, o puro ganitong viral videos ang laman ng page?',
-      s: 'Silipin ang profile: kailan ginawa, at puro ba nakakagulat na videos na walang malinaw na source?',
-      y: { ai: 2 }, u: { ai: 0.3 }, yWhy: 'Bago o puro viral content ang account na nag-post.' },
-    { id: 'trusted', g: 'p', kind: 'real',
-      t: 'Kilala at mapagkakatiwalaan ba ang nag-post?',
-      s: 'Hal. opisyal na page ng news outlet o ahensya ng gobyerno (may verified badge), o ang mismong tao o grupo sa video. Mag-ingat sa pekeng pages na kapangalan.',
-      y: { real: 2 }, n: { ai: 0.5 }, yWhy: 'Kilala at mapagkakatiwalaan ang nag-post.', nWhy: 'Hindi kilala ang nag-post.' },
-
-    { id: 'mark', g: 'v', kind: 'ai',
-      t: 'May watermark ba ng AI app, o may sulok na tila binura o pinalabo?',
-      s: 'Hal. logo o salitang “Sora”, “Veo”, “Kling”, “Meta AI”, sparkle icon ng Gemini, o malabong patch sa gilid kung saan karaniwang nakalagay ang watermark.',
+    { id: 'mark', g: 'q', kind: 'ai',
+      t: 'May watermark ba ng AI app, o sulok na tila binura?',
+      s: 'Hal. logo o salitang “Sora”, “Veo”, “Kling”, “Meta AI”, sparkle icon ng Gemini, o malabong patch sa gilid ng video.',
       y: { ai: 8, decisive: 'ai' }, u: { ai: 0.5 }, yWhy: 'May watermark ng AI app, o tila binura ang watermark.' },
-    { id: 'hands', g: 'v', kind: 'ai',
-      t: 'Kakaiba ba ang mga kamay o daliri?',
-      s: 'Sobra o kulang ang daliri, nagsasanib ang mga kamay, o kakaiba ang paghawak sa mga bagay.',
-      y: { ai: 2.5 }, u: { ai: 0.5 }, yWhy: 'Kakaiba ang mga kamay o daliri.' },
-    { id: 'text', g: 'v', kind: 'ai',
-      t: 'Magulo o walang saysay ba ang mga sulat sa background?',
-      s: 'Signage, plate number, jersey, label ng produkto o text sa screen na mukhang letra pero hindi mabasa, o nag-iiba-iba.',
-      y: { ai: 2.5 }, u: { ai: 0.5 }, yWhy: 'Hindi mabasa o nag-iiba ang mga sulat sa background.' },
-    { id: 'morph', g: 'v', kind: 'ai',
-      t: 'May tao o bagay ba na biglang nagbabago, nawawala, o nagsasanib?',
-      s: 'Hal. biglang nag-iba ang mukha o damit, may sumulpot o nawalang tao, o nagsasanib ang dalawang bagay.',
-      y: { ai: 3 }, u: { ai: 0.5 }, yWhy: 'May biglang nagbabago, nawawala o nagsasanib sa loob ng video.' },
-    { id: 'skin', g: 'v', kind: 'ai',
-      t: 'Sobrang kinis ba, parang plastic o “glowing” ang itsura?',
-      s: 'Walang pores o kulubot ang balat, sobrang perpekto ang ilaw, o parang drawing na makatotohanan.',
-      y: { ai: 1.5 }, u: { ai: 0.3 }, yWhy: 'Sobrang kinis o parang plastic ang itsura.' },
-    { id: 'lips', g: 'v', kind: 'ai',
-      t: 'Hindi ba tugma ang bibig sa sinasabi, o parang robot ang boses?',
-      s: 'Mahalaga ito sa videos ng kilalang tao na “nag-eendorse” o “nagsasalita.” Pakinggan din kung kakaiba ang punto, hinga o emosyon.',
-      y: { ai: 2.5 }, u: { ai: 0.5 }, yWhy: 'Hindi tugma ang bibig sa salita, o kakaiba ang boses.' },
-    { id: 'physics', g: 'v', kind: 'ai',
-      t: 'Mali ba ang galaw ng mga bagay?',
-      s: 'Tubig, apoy, usok, buhok, hayop o sasakyan na gumagalaw nang hindi natural, lumulutang, o tumatagos sa isa\'t isa.',
-      y: { ai: 2 }, u: { ai: 0.4 }, yWhy: 'Hindi natural ang galaw ng mga bagay.' },
-    { id: 'short', g: 'v', kind: 'ai',
-      t: 'Maikli lang ba (mga 5–10 segundo), o pinagdugtong-dugtong na maiikling clips?',
-      s: 'Maraming AI video tools ang gumagawa lang ng maiikling clips, kaya madalas silang pinagdudugtong.',
-      y: { ai: 1 }, yWhy: 'Maikli o pinagdugtong-dugtong na clips.' },
-
-    { id: 'news', g: 'o', kind: 'real',
-      t: 'May mapagkakatiwalaang news outlet ba na nag-report ng parehong pangyayari?',
-      s: 'Gamitin ang “Hanapin sa Google News” sa Hakbang 2. Kapag malaking pangyayari pero walang kahit isang news report, magduda.',
-      y: { real: 3 }, n: { ai: 1 }, yWhy: 'May news report tungkol sa parehong pangyayari.', nWhy: 'Walang news report tungkol sa pangyayari.' },
-    { id: 'angles', g: 'o', kind: 'real',
-      t: 'May iba bang video o litrato ng parehong pangyayari mula sa ibang tao o anggulo?',
-      s: 'Ang totoong pangyayari ay madalas may iba pang kumuha. Ang AI video ay kadalasang iisa lang ang bersyon.',
-      y: { real: 3 }, n: { ai: 0.5 }, yWhy: 'May ibang video o litrato ng parehong pangyayari.', nWhy: 'Walang ibang video o litrato ng pangyayari.' },
-    { id: 'old', g: 'o', kind: 'ai',
-      t: 'Lumabas ba sa reverse search na luma na ang video, o galing sa ibang lugar kaysa sinasabi?',
-      s: 'Gamitin ang Google Lens sa Hakbang 2. Karaniwang hoax: lumang video ng baha, sunog o aksidente na sinasabing “ngayon lang” o “dito sa atin.”',
-      y: { decisive: 'ctx' }, yWhy: 'Luma na ang video, o galing sa ibang lugar kaysa sinasabi ng caption.' },
-    { id: 'fc', g: 'o', kind: 'ai',
-      t: 'May fact-check na bang nagsabing AI o peke ang video na ito?',
-      s: 'Gamitin ang “Fact Check Explorer” sa Hakbang 2, o tingnan ang fact-check pages ng VERA Files, Rappler at AFP Fact Check.',
-      y: { ai: 10, decisive: 'ai' }, yWhy: 'May fact-checker na nagsabing AI o peke ito.' }
+    { id: 'signs', g: 'q', kind: 'ai',
+      t: 'May kakaibang detalye ba sa video?',
+      s: 'Hal. sobra o kulang na daliri, sulat sa background na hindi mabasa, mukha o bagay na biglang nagbabago o nawawala, o bibig na hindi tugma sa salita.',
+      y: { ai: 4 }, u: { ai: 1 }, n: { real: 1 },
+      yWhy: 'May kakaibang detalye sa video (daliri, sulat, galaw o bibig).', nWhy: 'Walang napansing kakaibang detalye sa video.' },
+    { id: 'news', g: 'q', kind: 'real',
+      t: 'May news outlet ba na nag-report ng parehong pangyayari?',
+      s: 'Pindutin ang “Hanapin sa Google News” sa itaas. Kapag malaking pangyayari pero walang kahit isang news report, magduda.',
+      y: { real: 4 }, n: { ai: 1.5 },
+      yWhy: 'May news report tungkol sa parehong pangyayari.', nWhy: 'Walang news report tungkol sa pangyayari.' }
   ];
 
 
@@ -147,63 +99,26 @@
       mixed: ['Hold off on sharing.',
            'Read the actual news report instead of the viral video.',
            'For anything about money, health or emergencies, follow official advisories only.'],
-      unk: ['Answer more of the checklist.',
+      unk: ['Answer the 4 quick questions below.',
            'Use Google Lens and Google News in Step 2.',
            'When in doubt, do not share.'],
       real: ['You can share it, but include the source (a news report or official page).',
            'Make sure the date and place in the caption are right.']
     };
-    GROUPS = [
-      { id: 'p', title: 'The platform and the poster' },
-      { id: 'v', title: 'The video itself' },
-      { id: 'o', title: 'Outside the video' }
-    ];
+    GROUPS = [{ id: 'q', title: '' }];
     var QEN = {
       label: ['Is there an AI label on the video, below it, or in the description?',
-        'E.g. “Altered or synthetic content” (YouTube), “Creator labeled as AI-generated” or “AI-generated” (TikTok), “AI info” (Facebook; it may also be in the post’s ⋯ menu).',
+        'E.g. “Altered or synthetic content” (YouTube), “AI-generated” or “Creator labeled as AI-generated” (TikTok), “AI info” (Facebook; it may also be in the post’s ⋯ menu).',
         'The platform or the creator labeled it as AI.'],
-      acct: ['Is the account new, or full of similar viral videos?',
-        'Open the profile: when was it created, and is it all shocking videos with no clear source?',
-        'The account that posted it is new or full of viral content.'],
-      trusted: ['Is the poster well known and trustworthy?',
-        'E.g. the official page of a news outlet or government agency (with a verified badge), or the person or group in the video. Watch out for fake look-alike pages.',
-        'The poster is well known and trustworthy.', 'The poster is not well known.'],
-      mark: ['Is there an AI app watermark, or a corner that looks erased or blurred?',
-        'E.g. a logo or the words “Sora”, “Veo”, “Kling”, “Meta AI”, Gemini’s sparkle icon, or a blurry patch where a watermark usually sits.',
+      mark: ['Is there an AI app watermark, or a corner that looks erased?',
+        'E.g. a logo or the words “Sora”, “Veo”, “Kling”, “Meta AI”, Gemini’s sparkle icon, or a blurry patch along the edge of the video.',
         'There is an AI app watermark, or the watermark seems to have been erased.'],
-      hands: ['Do the hands or fingers look strange?',
-        'Too many or too few fingers, hands melting together, or objects held in odd ways.',
-        'The hands or fingers look strange.'],
-      text: ['Is the writing in the background garbled or meaningless?',
-        'Signs, plate numbers, jerseys, product labels or on-screen text that look like letters but cannot be read, or keep changing.',
-        'Background text is unreadable or keeps changing.'],
-      morph: ['Do people or objects suddenly change, disappear, or merge?',
-        'E.g. a face or shirt changes, someone pops in or vanishes, or two objects blend into one.',
-        'Things suddenly change, vanish or merge within the video.'],
-      skin: ['Does it look too smooth, plastic-like or “glowing”?',
-        'Skin with no pores or wrinkles, lighting that is too perfect, or a look like a realistic drawing.',
-        'It looks too smooth or plastic-like.'],
-      lips: ['Do the lips not match the words, or does the voice sound robotic?',
-        'This matters most for videos of famous people “endorsing” or “speaking.” Also listen for an odd accent, breathing or emotion.',
-        'The lips do not match the words, or the voice sounds off.'],
-      physics: ['Do things move in a way that is physically wrong?',
-        'Water, fire, smoke, hair, animals or vehicles moving unnaturally, floating, or passing through each other.',
-        'Objects move unnaturally.'],
-      short: ['Is it very short (about 5–10 seconds), or stitched together from short clips?',
-        'Many AI video tools only make short clips, so they are often stitched together.',
-        'Very short, or stitched together from short clips.'],
-      news: ['Has a trustworthy news outlet reported the same event?',
-        'Use “Search Google News” in Step 2. If it is a big event but there is not a single news report, be suspicious.',
-        'News outlets reported the same event.', 'No news reports about the event.'],
-      angles: ['Are there other videos or photos of the same event from other people or angles?',
-        'Real events are usually filmed by more than one person. AI videos usually exist in only one version.',
-        'Other videos or photos of the same event exist.', 'No other videos or photos of the event.'],
-      old: ['Did a reverse search show the video is old, or from a different place than claimed?',
-        'Use Google Lens in Step 2. A common hoax: an old flood, fire or accident video claimed to be “happening now” or “here.”',
-        'The video is old, or from a different place than the caption says.'],
-      fc: ['Has a fact-check already said this video is AI or fake?',
-        'Use “Fact Check Explorer” in Step 2, or check the fact-check pages of VERA Files, Rappler and AFP Fact Check.',
-        'A fact-checker said it is AI or fake.']
+      signs: ['Does anything in the video look off?',
+        'E.g. extra or missing fingers, background text that can’t be read, faces or objects that suddenly change or vanish, or lips that don’t match the words.',
+        'Something in the video looks off (fingers, text, movement or lips).', 'Nothing in the video looked off.'],
+      news: ['Has a news outlet reported the same event?',
+        'Tap “Search Google News” above. If it is a big event but there is not a single news report, be suspicious.',
+        'News outlets reported the same event.', 'No news reports about the event.']
     };
     QS.forEach(function (q) {
       var e = QEN[q.id]; if (!e) return;
@@ -249,19 +164,20 @@
       out.ai += 2;
       out.flags.push({ c: 'f-warn', t: T('May “AI” sa pangalan ng channel o page (“' + author + '”).', 'The channel or page name contains “AI” (“' + author + '”).') });
     }
+    if (rc) out.ai += 1;
     if (rc) out.flags.push({ c: 'f-warn', t: T('Idinidiin ng caption na totoo ito (“' + rc.trim() + '”). Hindi ito patunay. Karaniwan itong ginagamit sa viral hoaxes.', 'The caption insists it is real (“' + rc.trim() + '”). That is not proof; viral hoaxes often say this.') });
     var cb = firstMatch(CLICKBAIT, text);
     if (cb) out.flags.push({ c: 'f-warn', t: T('Clickbait na salita sa caption (“' + cb.trim() + '”). Hindi ito patunay na AI, pero dahilan para mag-ingat.', 'Clickbait wording in the caption (“' + cb.trim() + '”). Not proof of AI, but a reason to be careful.') });
     var sc = firstMatch(SCAM, text);
     if (sc) {
-      out.scam = true;
+      out.scam = true; out.ai += 1;
       out.flags.push({ c: 'f-ai', t: T('May kinalaman sa pera, produkto o ayuda ang caption (“' + sc.trim() + '”). Ang deepfake ng kilalang tao na nag-eendorse ay karaniwang scam.', 'The caption is about money, a product or aid (“' + sc.trim() + '”). Deepfakes of famous people endorsing things are a common scam.') + ' <a href="' + GUIDE_SCAM + '">' + T('Basahin ang gabay', 'Read the guide') + '</a>.' });
     }
     if (author && NEWS_ORGS.test(author)) {
       out.flags.push({ c: 'f-ok', t: T('Mukhang news outlet ang nag-post (“' + author + '”). Tingnan kung opisyal na account ito at hindi pekeng page na kapangalan.', 'It looks like a news outlet posted this (“' + author + '”). Check that it is the official account and not a fake look-alike page.') });
     }
     if (!out.flags.length && (title || caption)) {
-      out.flags.push({ c: 'f-ok', t: T('Walang nakitang AI na salita o clickbait sa title o caption. Hindi pa ito patunay na totoo ang video, kaya ituloy ang checklist.', 'No AI words or clickbait found in the title or caption. That does not prove the video is real, so continue with the checklist.') });
+      out.flags.push({ c: 'f-ok', t: T('Walang nakitang AI na salita o clickbait sa title o caption. Hindi pa ito patunay na totoo ang video. Sagutin ang 4 na tanong sa ibaba para mas sigurado.', 'No AI words or clickbait found in the title or caption. That does not prove the video is real. Answer the 4 questions below to be more certain.') });
     }
     return out;
   }
@@ -396,7 +312,7 @@
       $('urlErr').classList.remove('hidden');
       return;
     }
-    state = { info: info, title: '', author: '', authorUrl: '', thumb: '', scan: null, answers: presetAnswers || {}, shown: false };
+    state = { info: info, title: '', author: '', authorUrl: '', thumb: '', scan: null, answers: presetAnswers || {}, shown: true };
     $('caption').value = '';
     $('mPlatform').textContent = PLATFORM_NAME[info.platform] + (info.short ? (info.platform === 'youtube' ? ' Shorts' : '') : '');
     $('mTitle').textContent = T('Kinukuha...', 'Loading...');
@@ -404,7 +320,6 @@
     if (info.platform === 'youtube') state.thumb = 'https://i.ytimg.com/vi/' + info.id + '/hqdefault.jpg';
     $('metaCard').classList.remove('hidden');
     $('qCard').classList.remove('hidden');
-    $('resultCard').classList.add('hidden');
     renderQuestions();
     renderPlayer();
     metaExtra = [];
@@ -436,7 +351,7 @@
   function renderQuestions() {
     var html = '';
     GROUPS.forEach(function (g) {
-      html += '<div class="qgroup"><h3>' + g.title + '</h3>';
+      html += '<div class="qgroup">' + (g.title ? '<h3>' + g.title + '</h3>' : '');
       QS.filter(function (q) { return q.g === g.id; }).forEach(function (q) {
         var a = state.answers[q.id];
         html += '<div class="q" id="q-' + q.id + '"><p>' + q.t + '</p><small>' + q.s + '</small>' +
@@ -476,14 +391,14 @@
       if (a === 'n' && q.nWhy) why.push(q.nWhy);
     });
     var r, summary;
-    if (decisive.ai) { r = real >= 5 ? 'mixed' : 'ai'; summary = real >= 5 ? SUMMARY.mixedLabel : SUMMARY.ai; }
+    if (decisive.ai) { r = real >= 4 ? 'mixed' : 'ai'; summary = real >= 4 ? SUMMARY.mixedLabel : SUMMARY.ai; }
     else if (decisive.ctx) { r = 'ctx'; }
     else if (ai >= 4 && real < 3) { r = 'likelyai'; }
-    else if (real >= 5 && ai < 2) { r = 'real'; }
+    else if (real >= 4 && ai < 2) { r = 'real'; }
     else if (ai >= 2.5 && real >= 3) { r = 'mixed'; }
     else { r = 'unk'; }
     summary = summary || SUMMARY[r];
-    if (!why.length) why.push(answered ? T('Walang malinaw na senyales sa mga isinagot.', 'No clear signs in the answers so far.') : T('Wala pang sagot sa checklist.', 'No checklist answers yet.'));
+    if (!why.length) why.push(answered ? T('Walang malinaw na senyales sa mga isinagot.', 'No clear signs in the answers so far.') : T('Walang malinaw na senyales sa title, caption o channel ng video.', 'No clear signs in the video’s title, caption or channel.'));
     var todo = TODO[r].slice();
     if (scan.scam && r !== 'real') todo.push(T('Mukhang may kinalaman sa pera o produkto ang video. Huwag magbigay ng pera, OTP o personal info dahil lang sa video.', 'The video seems to involve money or a product. Never give money, OTPs or personal info just because of a video.'));
     return { r: r, summary: summary, why: why, todo: todo, answered: answered, ai: ai, real: real };
@@ -499,7 +414,7 @@
     $('rIcon').textContent = R.icon;
     $('rLabel').textContent = R.label;
     $('meter').innerHTML = ORDER.map(function (k) { return '<span class="' + (k === v.r ? 'on' : '') + '" title="' + RATINGS[k].label + '"></span>'; }).join('');
-    $('rSummary').textContent = v.summary + T(' (Batay sa ' + v.answered + ' sa ' + QS.length + ' tanong.)', ' (Based on ' + v.answered + ' of ' + QS.length + ' questions.)');
+    $('rSummary').textContent = v.summary + (v.answered ? T(' (Batay sa link at ' + v.answered + ' sa ' + QS.length + ' tanong.)', ' (Based on the link and ' + v.answered + ' of ' + QS.length + ' questions.)') : T(' (Batay sa link lang. Sagutin ang 4 na tanong sa ibaba para mas sigurado.)', ' (Based on the link only. Answer the 4 questions below to be more certain.)'));
     $('rWhy').innerHTML = v.why.map(function (w) { return '<li>' + esc(w) + '</li>'; }).join('');
     $('rDo').innerHTML = v.todo.map(function (w) { return '<li>' + esc(w) + '</li>'; }).join('');
     card.classList.remove('hidden');
@@ -601,10 +516,6 @@
   /* ---------- Wire up ---------- */
   $('urlForm').addEventListener('submit', function (e) { e.preventDefault(); start($('url').value); });
   $('rescan').addEventListener('click', function () { renderFlags(metaExtra); toast(T('Na-scan ulit ang caption', 'Caption scanned again')); });
-  $('showResult').addEventListener('click', function () {
-    state.shown = true; renderResult();
-    $('resultCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
-  });
 
   // Shared link: ?url=...&r=yn-u...
   try {
@@ -614,10 +525,6 @@
       var code = (p.get('r') || '').slice(0, QS.length), pre = {};
       for (var i = 0; i < code.length; i++) if ('ynu'.indexOf(code[i]) > -1) pre[QS[i].id] = code[i];
       start(su, pre);
-      if (code.replace(/-/g, '')) {
-        state.shown = true;
-        setTimeout(function () { renderResult(); }, 50);
-      }
     }
   } catch (e) { /* ignore */ }
 

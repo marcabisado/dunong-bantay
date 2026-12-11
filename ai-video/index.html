@@ -28,7 +28,7 @@
 <section class="hero"><div class="in">
   <small>AI VIDEO CHECKER</small>
   <h1>AI ba 'to? Suriin ang video bago i-share.</h1>
-  <p>I-paste ang link mula YouTube, TikTok o Facebook. Titingnan namin ang title, channel at caption, tapos sasagutin mo ang ilang mabilis na tanong tungkol sa nakikita mo. Sa dulo, may rating ka na puwedeng i-share.</p>
+  <p>I-paste ang link mula YouTube, TikTok o Facebook. Titingnan namin agad ang title, channel at caption at bibigyan ka ng rating. Puwede mo pa itong gawing mas sigurado sa 4 na mabilis na tanong.</p>
 </div></section>
 
 <main class="wrap">
@@ -65,16 +65,9 @@
     <div class="tools" id="tools"></div>
   </section>
 
-  <section id="qCard" class="card hidden" aria-labelledby="h3">
-    <span class="step">Hakbang 3</span>
-    <h2 id="h3">Panoorin ang video at sagutin ito</h2>
-    <p class="hint" style="margin-top:0">Hindi kailangang sagutin lahat. Kapag hindi ka sigurado, piliin ang “Di sigurado.” Mas marami kang sagot, mas malinaw ang rating.</p>
-    <div id="questions"></div>
-    <div class="actions"><button type="button" id="showResult">Tingnan ang rating ›</button></div>
-  </section>
 
   <section id="resultCard" class="card result hidden" aria-labelledby="h4" aria-live="polite">
-    <span class="step">Resulta</span>
+    <span class="step">Hakbang 3</span>
     <h2 id="h4">Fact-check ng video</h2>
     <div class="claim"><b>Claim</b><span id="rClaim"></span></div>
     <div class="rating"><div class="badge" id="rIcon" aria-hidden="true"></div><div><div class="lbl">Rating</div><div class="val" id="rLabel"></div></div></div>
@@ -92,6 +85,12 @@
       <button type="button" class="ghost" id="again">↺ Ibang video</button>
     </div>
     <p class="disclaimer">Ang rating ay batay sa mga sagot sa checklist at sa makikitang info sa link. Hindi nito sinusuri ang bawat frame ng video, kaya puwede pa itong magkamali. Kapag mahalaga ang usapin (pera, kalusugan, eleksyon, emergency), maghanap ng report mula sa mapagkakatiwalaang news outlet o fact-checker.</p>
+  </section>
+  <section id="qCard" class="card hidden" aria-labelledby="h3">
+    <span class="step">Opsyonal</span>
+    <h2 id="h3">Gawing mas sigurado ang rating</h2>
+    <p class="hint" style="margin-top:0">Panoorin ang video at sagutin ang kahit ilan. Nagbabago agad ang rating sa itaas habang sumasagot ka.</p>
+    <div id="questions"></div>
   </section>
 
   <section class="card" aria-labelledby="hg">

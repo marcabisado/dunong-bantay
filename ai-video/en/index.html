@@ -27,7 +27,7 @@
 <section class="hero"><div class="in">
   <small>AI VIDEO CHECKER</small>
   <h1>Is this AI? Check the video before you share.</h1>
-  <p>Paste a link from YouTube, TikTok or Facebook. We look at the title, channel and caption, then you answer a few quick questions about what you see. At the end you get a rating you can share.</p>
+  <p>Paste a link from YouTube, TikTok or Facebook. We check the title, channel and caption right away and give you a rating. You can make it more certain with 4 quick questions.</p>
 </div></section>
 
 <main class="wrap">
@@ -64,16 +64,9 @@
     <div class="tools" id="tools"></div>
   </section>
 
-  <section id="qCard" class="card hidden" aria-labelledby="h3">
-    <span class="step">Step 3</span>
-    <h2 id="h3">Watch the video and answer these</h2>
-    <p class="hint" style="margin-top:0">You don’t have to answer everything. If you’re unsure, choose “Not sure.” The more you answer, the clearer the rating.</p>
-    <div id="questions"></div>
-    <div class="actions"><button type="button" id="showResult">See the rating ›</button></div>
-  </section>
 
   <section id="resultCard" class="card result hidden" aria-labelledby="h4" aria-live="polite">
-    <span class="step">Result</span>
+    <span class="step">Step 3</span>
     <h2 id="h4">Video fact-check</h2>
     <div class="claim"><b>Claim</b><span id="rClaim"></span></div>
     <div class="rating"><div class="badge" id="rIcon" aria-hidden="true"></div><div><div class="lbl">Rating</div><div class="val" id="rLabel"></div></div></div>
@@ -91,6 +84,12 @@
       <button type="button" class="ghost" id="again">↺ Another video</button>
     </div>
     <p class="disclaimer">The rating is based on your checklist answers and on what the link reveals. It does not analyze every frame of the video, so it can still be wrong. When the stakes are high (money, health, elections, emergencies), look for a report from a trustworthy news outlet or fact-checker.</p>
+  </section>
+  <section id="qCard" class="card hidden" aria-labelledby="h3">
+    <span class="step">Optional</span>
+    <h2 id="h3">Make the rating more certain</h2>
+    <p class="hint" style="margin-top:0">Watch the video and answer any of these. The rating above updates as you answer.</p>
+    <div id="questions"></div>
   </section>
 
   <section class="card" aria-labelledby="hg">
