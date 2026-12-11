@@ -401,7 +401,7 @@
       URL.revokeObjectURL(url);
       c.toBlob(function (blob) {
         fetch(AI_IMG_API, { method: 'POST', headers: { 'Content-Type': 'image/jpeg' }, body: blob })
-          .then(function (r) { return r.json(); })
+          .then(function (r) { return r.json().catch(function () { return { ai: { error: 'http_' + r.status } }; }); })
           .then(function (d) {
             if (state.info !== info) return;
             if (d && d.ai && typeof d.ai.score === 'number') {
@@ -410,11 +410,11 @@
             } else {
               st.textContent = (d && d.ai && /limit/i.test((d.ai.error || '') + (d.ai.message || '')))
                 ? T('Naabot na ng AI detector ang limit ngayong araw.', 'The AI detector has reached today’s limit.')
-                : T('Hindi masuri ang screenshot ngayon. Subukan ulit.', 'Couldn’t check the screenshot right now. Please try again.');
+                : T('Hindi masuri ang screenshot ngayon. Subukan ulit.', 'Couldn’t check the screenshot right now. Please try again.') + ' (' + ((d && (d.ai && (d.ai.error + (d.ai.message ? ': ' + d.ai.message : '')) || d.error)) || 'unknown') + ')';
             }
             renderFlags(metaExtra);
           })
-          .catch(function () { st.textContent = T('Hindi masuri ang screenshot ngayon. Subukan ulit.', 'Couldn’t check the screenshot right now. Please try again.'); });
+          .catch(function (e) { st.textContent = T('Hindi masuri ang screenshot ngayon. Subukan ulit.', 'Couldn’t check the screenshot right now. Please try again.') + ' (network: ' + ((e && e.message) || 'blocked') + ')'; });
       }, 'image/jpeg', 0.88);
     };
     img.onerror = function () { st.textContent = T('Hindi mabasa ang larawan.', 'Couldn’t read that image.'); };

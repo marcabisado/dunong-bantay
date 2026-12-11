@@ -18,6 +18,7 @@
 
 const ALLOWED_ORIGINS = ['https://bantay.dunong.org', 'http://localhost:8000', 'http://127.0.0.1:8000'];
 const CACHE_VERSION = 'v4';
+const WORKER_VERSION = '2026-12-11e';
 const DAY = 86400;
 
 export default {
@@ -32,6 +33,7 @@ export default {
     const reqUrl = new URL(request.url);
     // POST /check-image : a screenshot uploaded by the visitor (JPEG/PNG/WebP, up to 4 MB)
     if (request.method === 'POST' && reqUrl.pathname === '/check-image') return checkImage(request, env, cors);
+    if (reqUrl.pathname === '/version') return json({ ok: true, version: WORKER_VERSION, screenshot: true, configured: !!(env.SE_USER && env.SE_SECRET) }, 200, cors);
     if (request.method !== 'GET' || reqUrl.pathname !== '/check') return json({ ok: false, error: 'not_found' }, 404, cors);
 
     const video = parseVideoUrl(reqUrl.searchParams.get('url') || '');
@@ -44,10 +46,10 @@ export default {
     if (hit) {
       const body = await hit.json();
       const hasScore = body.ai && typeof body.ai.score === 'number';
-      if (hasScore || !reqUrl.searchParams.get('thumb')) return json(Object.assign(body, { cached: true }), 200, cors);
+      if (hasScore || !reqUrl.searchParams.get('thumb')) return json(Object.assign(body, { cached: true, version: WORKER_VERSION }), 200, cors);
     }
 
-    const out = { ok: true, platform: video.platform, id: video.id, title: '', author: '', authorUrl: '', thumb: '', ai: null, ytSynthetic: null };
+    const out = { ok: true, version: WORKER_VERSION, platform: video.platform, id: video.id, title: '', author: '', authorUrl: '', thumb: '', ai: null, ytSynthetic: null };
 
     // 1. Title, channel, thumbnail
     const diag = [];
@@ -174,10 +176,10 @@ async function checkImage(request, env, cors) {
     status = r.status; d = await r.json();
   } catch (e) { /* network */ }
   if (d && d.status === 'success' && d.type && typeof d.type.ai_generated === 'number') {
-    return json({ ok: true, ai: { score: d.type.ai_generated, operations: d.request && d.request.operations } }, 200, cors);
+    return json({ ok: true, version: WORKER_VERSION, ai: { score: d.type.ai_generated, operations: d.request && d.request.operations } }, 200, cors);
   }
   const err = d && d.error ? d.error : {};
-  return json({ ok: false, ai: { error: err.type || ('http_' + status), message: err.message || '' } }, 200, cors);
+  return json({ ok: false, version: WORKER_VERSION, ai: { error: err.type || ('http_' + status), message: err.message || '' } }, 200, cors);
 }
 
 async function tiktokEmbedCover(id, diag) {
