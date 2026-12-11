@@ -80,3 +80,57 @@ footer.site .strands{display:flex;flex-wrap:wrap;gap:8px 18px;margin:8px 0 14px}
   .hero h1{font-size:1.55rem}
 }
 @media print{footer.site,.cta-box{display:none}}
+/* SOS link card (home, report page) */
+.sos{display:block;background:var(--red-soft);border:2px solid var(--red);border-radius:var(--radius);padding:14px 16px;margin:16px 0;text-decoration:none;color:var(--ink)}
+.sos strong{display:block;color:var(--red);font-size:1.08rem}
+.sos span{font-size:.93rem;color:#5a3a33}
+.sos:hover{background:#fbdcd7}
+/* Directory */
+.jump{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px}
+.jump a{font-size:.85rem;background:#f3ece5;border-radius:99px;padding:5px 11px;text-decoration:none;color:var(--ink)}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.dcard{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;scroll-margin-top:72px}
+.dcard h3{margin:0 0 4px;font-size:1.08rem}
+.dcard .what{margin:0 0 8px;font-size:.92rem;color:var(--muted)}
+ul.contacts{list-style:none;margin:0;padding:0}
+ul.contacts li{padding:5px 0;border-top:1px dashed var(--line);font-size:.95rem;word-break:break-word}
+ul.contacts.tight li{border:0;padding:3px 0;font-size:.9rem}
+ul.contacts a.tel{font-weight:700;white-space:nowrap}
+h2[id]{scroll-margin-top:72px}
+.hotline.small{padding:10px 14px;margin:14px 0}
+.hotline.small .num{font-size:1.5rem}
+/* Na-scam ako */
+.helpme .first{background:var(--yellow-soft);border:2px solid #e0a100;border-radius:var(--radius);padding:4px 18px 8px;margin:18px 0}
+.helpme .first h2{margin:12px 0 6px;font-size:1.1rem}
+.helpme .first ol{margin:0;padding-left:22px}
+.helpme .first li{margin:4px 0}
+.helpme h2.pick{font-size:1.15rem;margin-top:26px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{appearance:none;font:inherit;font-size:.95rem;text-align:left;background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px 13px;cursor:pointer;color:var(--ink);flex:1 1 260px;line-height:1.3}
+.chip:hover{border-color:var(--brand)}
+.chip[aria-pressed=true]{border-color:var(--brand);background:var(--brand-soft);font-weight:700}
+.chip.all{flex:0 0 auto;background:#f3ece5;border-color:#f3ece5;font-size:.88rem}
+.chip.all[aria-pressed=true]{background:var(--brand-soft);border-color:var(--brand)}
+.sit{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--brand);border-radius:12px;padding:6px 16px 10px;margin:16px 0;scroll-margin-top:72px}
+.sit h2{font-size:1.2rem;margin:14px 0 2px}
+.sit > .note{margin:0 0 4px}
+.sit h3{font-size:1rem;margin:16px 0 4px}
+.sit h3.now{color:var(--red)}
+ol.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+ol.steps > li{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px dashed var(--line)}
+ol.steps > li:last-child{border-bottom:0}
+ol.steps .chk{width:22px;height:22px;margin:3px 0 0;flex:none;accent-color:var(--green);cursor:pointer}
+ol.steps li.done > div{opacity:.55}
+ol.steps ul.sub{margin:6px 0 0;padding-left:18px;font-size:.93rem}
+ol.steps ul.sub li{margin:3px 0}
+.toolbar{position:sticky;bottom:0;background:#fffdfb;border:1px solid var(--line);border-radius:12px;padding:6px 10px;margin:12px 0;display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:nowrap;box-shadow:0 -2px 10px rgba(0,0,0,.05)}
+.toolbar[hidden]{display:none}
+#prog{font-weight:700;font-size:.93rem}
+.tb-btns{display:flex;gap:6px;flex:none}
+.tb-btns .btn{padding:7px 10px;font-size:.85rem}
+.honest{background:#f3ece5;border-radius:12px;padding:12px 14px;font-size:.95rem}
+@media print{
+  .bh,.chips,.toolbar,.helpme h2.pick,.cta-box,.sos,.jump,.crumbs{display:none!important}
+  .sit{break-inside:avoid;border-left-width:3px}
+  body{background:#fff;font-size:12pt}
+}

@@ -15,3 +15,7 @@
 @media (max-width:430px){.bh-in{padding:0 12px}.bh-d,.bh-logo small,.bh-langfull{display:none}}
 @media (min-width:431px){.bh-langshort{display:none}}
 @media print{.bh{display:none}}
+.bh-nav a.bh-sos{background:#fdecea;color:#c0392b}
+.bh-nav a.bh-sos[aria-current=page]{background:#c0392b;color:#fff}
+@media (max-width:400px){.bh-nav a{padding:6px 6px;font-size:.84rem}.bh-nav{gap:2px}}
+@media (max-width:400px){.bh-logo > span{display:none}.bh-in{padding:0 10px}}

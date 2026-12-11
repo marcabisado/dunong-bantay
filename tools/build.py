@@ -2,20 +2,22 @@ import json, os, html, datetime, sys
 sys.path.insert(0, os.path.dirname(__file__))
 from guides import GUIDES
 from guides_en import GUIDES_EN
+import help as helpdata
+import directory
 import re, glob
 
 SITE = "https://bantay.dunong.org"
 OUT = os.path.join(os.path.dirname(__file__), "..")
 TODAY = datetime.date.today().isoformat()
-VER = "3"
+VER = "4"
 
 # Iisang header para sa lahat ng pages (Taglish at English).
 NAV = {
-    "fil": dict(home="/", guides="/gabay/", report="/saan-magreport",
-                guides_lbl="Gabay", report_lbl="Mag-report",
+    "fil": dict(home="/", guides="/gabay/", report="/saan-magreport", help="/na-scam-ako",
+                guides_lbl="Gabay", report_lbl="Mag-report", help_lbl="Na-scam?",
                 tag="Gabay laban sa scam", menu="Pangunahing menu", lang_full="English", lang_short="EN", lang_code="en"),
-    "en": dict(home="/en/", guides="/en/guides/", report="/en/report",
-               guides_lbl="Guides", report_lbl="Report",
+    "en": dict(home="/en/", guides="/en/guides/", report="/en/report", help="/en/scammed",
+               guides_lbl="Guides", report_lbl="Report", help_lbl="Scammed?",
                tag="Guides against scams", menu="Main menu", lang_full="Taglish", lang_short="TL", lang_code="fil"),
 }
 
@@ -27,6 +29,7 @@ def header(lang, active, alt_href):
             f'<span><span class="bh-d">Dunong </span>Bantay<small>{html.escape(n["tag"])}</small></span></a>'
             f'<nav class="bh-nav" aria-label="{n["menu"]}">'
             f'<a href="{n["guides"]}"{cur("guides")}>{n["guides_lbl"]}</a>'
+            f'<a class="bh-sos" href="{n["help"]}"{cur("help")}>🆘 {n["help_lbl"]}</a>'
             f'<a href="{n["report"]}"{cur("report")}>{n["report_lbl"]}</a>'
             f'<a class="bh-lang" id="langSwitch" href="{alt_href}" hreflang="{n["lang_code"]}" lang="{n["lang_code"]}">🌐 '
             f'<span class="bh-langfull">{n["lang_full"]}</span><span class="bh-langshort">{n["lang_short"]}</span></a>'
@@ -34,10 +37,10 @@ def header(lang, active, alt_href):
 
 FOOT = {
     "fil": dict(tagline="libreng gabay laban sa scam para sa bawat Pilipino.",
-                links='<a href="/gabay/">Lahat ng gabay</a> · <a href="/saan-magreport">Saan magre-report</a> · <a href="/tungkol">Tungkol at Privacy</a> · <a href="/en/">English</a>',
+                links='<a href="/gabay/">Lahat ng gabay</a> · <a href="/na-scam-ako">Na-scam ako, ano\'ng gagawin?</a> · <a href="/saan-magreport">Saan magre-report</a> · <a href="/tungkol">Tungkol at Privacy</a> · <a href="/en/">English</a>',
                 note="Kapag may duda, huwag magbayad at huwag magbigay ng OTP. Tumawag sa 1326."),
     "en": dict(tagline="free guides against scams for every Filipino.",
-               links='<a href="/en/guides/">All guides</a> · <a href="/en/report">Where to report</a> · <a href="/en/about">About and privacy</a> · <a href="/">Taglish</a>',
+               links='<a href="/en/guides/">All guides</a> · <a href="/en/scammed">I got scammed, what now?</a> · <a href="/en/report">Where to report</a> · <a href="/en/about">About and privacy</a> · <a href="/">Taglish</a>',
                note="When in doubt, don't pay and don't share your OTP. Call 1326."),
 }
 
@@ -121,6 +124,7 @@ home_body = """
   <h1>Kilalanin ang scam bago ka maloko.</h1>
   <p>Simpleng gabay sa mga karaniwang scam sa Pilipinas: paano ito gumagana, paano makikilala, at ano ang gagawin.</p>
 </section>
+<a class="sos" href="/na-scam-ako"><strong>🆘 Na-scam ka? Alamin ang gagawin ngayon</strong><span>Piliin ang nangyari at sundin ang mga hakbang, isa-isa →</span></a>
 """ + guide_cards() + """
 <div class="hotline">
   <div style="font-size:2rem">☎️</div>
@@ -143,8 +147,8 @@ for g in GUIDES:
 {g['body']}
 </article>
 <div class="cta-box">
-  <p><strong>Nabiktima, o may natanggap kang ganito?</strong> Alamin kung saan magre-report.</p>
-  <a class="btn" href="/saan-magreport">🚨 Saan magre-report</a>
+  <p><strong>Nabiktima, o may natanggap kang ganito?</strong> Alamin ang gagawin at kung saan magre-report.</p>
+  <a class="btn" href="/na-scam-ako">🆘 Na-scam ako, ano'ng gagawin?</a> <a class="btn" href="/saan-magreport">🚨 Saan magre-report</a>
 </div>
 <h2>Iba pang gabay</h2>
 {guide_cards(exclude=g['slug'], limit=4)}
@@ -169,48 +173,9 @@ page("gabay/index", "Gabay Laban sa Scam sa Pilipinas | Dunong Bantay",
      alt="/en/guides/", active="guides")
 
 # ---------- Where to report ----------
-rep = """
-<div class="crumbs"><a href="/">Dunong Bantay</a> › Saan magre-report</div>
-<article>
-<h1>Saan Magre-report ng Scam sa Pilipinas</h1>
-<p class="lead">Mas mabilis kumilos, mas malaki ang tsansang mapigilan ang pinsala. Narito ang official na mga paraan para mag-report.</p>
-
-<div class="hotline">
-  <div style="font-size:2rem">☎️</div>
-  <div><a class="num" href="tel:1326">1326</a><br><strong>CICC Inter-Agency Response Center</strong><br>
-  <span class="note">Ang national anti-scam hotline. Toll-free, 24/7, kasama ang weekends at holidays. Para sa text scam, phishing, investment scam, love scam, hacked account, online selling, at iba pa.</span></div>
-</div>
-
-<h2>1. Kung nawalan ka ng pera o nakuha ang account mo</h2>
-<ul>
-<li><strong>Bangko o e-wallet muna.</strong> Buksan ang Help Center ng GCash, Maya, o app ng bangko mo, o tawagan ang hotline na nakalista sa likod ng card o sa official website nila. Ipa-lock ang account at i-report ang transaksyon.</li>
-<li><strong>Tumawag sa 1326</strong> para ma-coordinate sa bangko, e-wallet, at law enforcement.</li>
-</ul>
-
-<h2>2. Iba pang official na paraan</h2>
-<ul>
-<li><strong>eGovPH app</strong> — may e-Report feature para mag-submit ng scam report at screenshots.</li>
-<li><strong>NBI Cybercrime Division</strong> — Taft Avenue, Manila. Email: <a href="mailto:ccd@nbi.gov.ph">ccd@nbi.gov.ph</a>. Hotline ng NBI: (02) 8523-8231.</li>
-<li><strong>PNP Anti-Cybercrime Group</strong> — Camp Crame, Quezon City, o sa regional at local na police station ninyo. Tingnan ang official website nila sa <em>acg.pnp.gov.ph</em> at ang verified Facebook page nila.</li>
-<li><strong>SEC</strong> — para sa investment scam at abusadong lending o loan app.</li>
-</ul>
-
-<h2>3. Ihanda ang ebidensya</h2>
-<ul>
-<li>Screenshots ng text o chat, kasama ang number o account ng nagpadala.</li>
-<li>Reference numbers at screenshots ng bawat bayad o transfer.</li>
-<li>Link ng website o profile ng scammer.</li>
-<li>Petsa at oras ng mga nangyari.</li>
-</ul>
-
-<h2>Mag-ingat sa "recovery scam"</h2>
-<p>Pagkatapos maloko, may mga account na mag-aalok na "ibabalik ang pera mo" kapalit ng bayad, o magpapanggap na taga-CICC, NBI, o PNP. <strong>Walang bayad ang pag-report sa gobyerno.</strong> Ang anumang humihingi ng bayad para "ma-recover" ang pera mo ay scam din.</p>
-<p class="note">Huling na-update: Disyembre 2026. Kung may nagbago sa contact details, sundin ang nasa official website ng ahensya.</p>
-</article>
-<div class="cta-box"><p><strong>Gusto mong makilala ang iba pang scam?</strong></p><a class="btn" href="/gabay/">📖 Basahin ang mga gabay</a></div>
-"""
+rep = directory.build("fil")
 page("saan-magreport", "Saan Magre-report ng Scam sa Pilipinas (1326 at iba pa) | Dunong Bantay",
-     "Saan at paano magre-report ng online scam sa Pilipinas: CICC hotline 1326, eGovPH e-Report, NBI Cybercrime, PNP Anti-Cybercrime Group, SEC, at ang bangko o e-wallet mo.",
+     "Lahat ng official na hotline para mag-report ng scam sa Pilipinas: CICC 1326, GCash, Maya, bangko, BSP, PNP Anti-Cybercrime Group, NBI, SEC, NPC, DTI, at text spam ng Globe at Smart.",
      rep, alt="/en/report", active="report")
 
 # ---------- About + privacy ----------
@@ -245,6 +210,7 @@ home_body_en = """
   <h1>Know the scam before it fools you.</h1>
   <p>Simple guides to common scams in the Philippines: how they work, how to recognize them, and what to do.</p>
 </section>
+<a class="sos" href="/en/scammed"><strong>🆘 Got scammed? See what to do now</strong><span>Pick what happened and follow the steps, one at a time →</span></a>
 """ + guide_cards(lang="en") + """
 <div class="hotline">
   <div style="font-size:2rem">☎️</div>
@@ -268,8 +234,8 @@ for g in GUIDES:
 {e['body']}
 </article>
 <div class="cta-box">
-  <p><strong>Scammed, or got a message like this?</strong> See where to report it.</p>
-  <a class="btn" href="/en/report">🚨 Where to report</a>
+  <p><strong>Scammed, or got a message like this?</strong> See what to do and where to report it.</p>
+  <a class="btn" href="/en/scammed">🆘 I got scammed, what now?</a> <a class="btn" href="/en/report">🚨 Where to report</a>
 </div>
 <h2>More guides</h2>
 {guide_cards(exclude=g['slug'], limit=4, lang="en")}
@@ -294,48 +260,9 @@ page("en/guides/index", "Guides Against Scams in the Philippines | Dunong Bantay
      lang="en", alt="/gabay/", active="guides")
 
 # ---------- Where to report (English) ----------
-rep_en = """
-<div class="crumbs"><a href="/en/">Dunong Bantay</a> › Where to report</div>
-<article>
-<h1>Where to Report a Scam in the Philippines</h1>
-<p class="lead">The faster you act, the better the chance of limiting the damage. Here are the official ways to report.</p>
-
-<div class="hotline">
-  <div style="font-size:2rem">☎️</div>
-  <div><a class="num" href="tel:1326">1326</a><br><strong>CICC Inter-Agency Response Center</strong><br>
-  <span class="note">The national anti-scam hotline. Toll-free, 24/7, weekends and holidays included. For text scams, phishing, investment scams, romance scams, hacked accounts, online selling and more.</span></div>
-</div>
-
-<h2>1. If you lost money or your account was taken</h2>
-<ul>
-<li><strong>Your bank or e-wallet first.</strong> Open the Help Center in GCash, Maya or your bank's app, or call the hotline printed on the back of your card or on their official website. Have the account locked and report the transaction.</li>
-<li><strong>Call 1326</strong> so they can coordinate with the bank, e-wallet and law enforcement.</li>
-</ul>
-
-<h2>2. Other official ways</h2>
-<ul>
-<li><strong>eGovPH app</strong> — has an e-Report feature for submitting scam reports and screenshots.</li>
-<li><strong>NBI Cybercrime Division</strong> — Taft Avenue, Manila. Email: <a href="mailto:ccd@nbi.gov.ph">ccd@nbi.gov.ph</a>. NBI hotline: (02) 8523-8231.</li>
-<li><strong>PNP Anti-Cybercrime Group</strong> — Camp Crame, Quezon City, or your regional and local police station. See their official website at <em>acg.pnp.gov.ph</em> and their verified Facebook page.</li>
-<li><strong>SEC</strong> — for investment scams and abusive lending or loan apps.</li>
-</ul>
-
-<h2>3. Prepare your evidence</h2>
-<ul>
-<li>Screenshots of the texts or chats, including the sender's number or account.</li>
-<li>Reference numbers and screenshots of every payment or transfer.</li>
-<li>The link to the scammer's website or profile.</li>
-<li>The dates and times of what happened.</li>
-</ul>
-
-<h2>Beware of "recovery scams"</h2>
-<p>After you've been scammed, some accounts will offer to "get your money back" for a fee, or pretend to be from the CICC, NBI or PNP. <strong>Reporting to the government is free.</strong> Anyone asking for payment to "recover" your money is also a scammer.</p>
-<p class="note">Last updated: December 2026. If contact details change, follow what is on the agency's official website.</p>
-</article>
-<div class="cta-box"><p><strong>Want to recognize other scams?</strong></p><a class="btn" href="/en/guides/">📖 Read the guides</a></div>
-"""
+rep_en = directory.build("en")
 page("en/report", "Where to Report a Scam in the Philippines (1326 and More) | Dunong Bantay",
-     "Where and how to report an online scam in the Philippines: CICC hotline 1326, eGovPH e-Report, NBI Cybercrime, PNP Anti-Cybercrime Group, SEC, and your bank or e-wallet.",
+     "Every official hotline for reporting a scam in the Philippines: CICC 1326, GCash, Maya, banks, BSP, PNP Anti-Cybercrime Group, NBI, SEC, NPC, DTI, and Globe and Smart text spam reporting.",
      rep_en, lang="en", alt="/saan-magreport", active="report")
 
 # ---------- About + privacy (English) ----------
@@ -362,14 +289,111 @@ page("en/about", "About and Privacy | Dunong Bantay",
      "About Dunong Bantay, Dunong's free guides against scams. No sign-up.", about_en,
      lang="en", alt="/tungkol")
 
+
+# ---------- "Na-scam ako" step-by-step help (both languages) ----------
+def help_body(lang):
+    T = helpdata.TEXT[lang]
+    sits = helpdata.SITUATIONS
+    def steps(items, sid, part):
+        return '<ol class="steps">' + "".join(
+            f'<li><input type="checkbox" class="chk" id="c-{sid}-{part}{i}" data-k="{sid}-{part}{i}" aria-label="{T["now_h"] if part == "n" else T["today_h"]} {i+1}"><div>{x}</div></li>'
+            for i, x in enumerate(items)) + '</ol>'
+    chips = "".join(f'<button type="button" class="chip" data-id="{x["id"]}" aria-pressed="false"><span aria-hidden="true">{x["icon"]}</span> {html.escape(x[lang]["label"])}</button>' for x in sits)
+    secs = "".join(
+        f'<section class="sit" id="{x["id"]}"><h2><span aria-hidden="true">{x["icon"]}</span> {html.escape(x[lang]["label"])}</h2>'
+        f'<p class="note">{html.escape(x[lang]["hint"])}</p>'
+        f'<h3 class="now">⏱️ {T["now_h"]}</h3>{steps(x[lang]["now"], x["id"], "n")}'
+        f'<h3>📅 {T["today_h"]}</h3>{steps(x[lang]["today"], x["id"], "t")}</section>'
+        for x in sits)
+    first = "".join(f"<li>{x}</li>" for x in T["first"])
+    evid = "".join(f"<li>{x}</li>" for x in T["evid"])
+    home = "/" if lang == "fil" else "/en/"
+    return f"""
+<div class="crumbs"><a href="{home}">Dunong Bantay</a> › {T['crumb']}</div>
+<article class="helpme">
+<h1>{T['h1']}</h1>
+<p class="lead">{T['lead']}</p>
+<div class="first"><h2>✋ {T['first_h']}</h2><ol>{first}</ol></div>
+<div class="hotline small"><div style="font-size:1.6rem">☎️</div><div><a class="num" href="tel:1326">1326</a> <span class="note">CICC · 24/7</span></div></div>
+<h2 id="pili" class="pick">{T['pick']}</h2>
+<div class="chips" role="group" aria-labelledby="pili">{chips}<button type="button" class="chip all" id="showAll">{T['showall']}</button></div>
+<noscript><p class="note">{T['noscript']}</p></noscript>
+<div id="sits">{secs}</div>
+<div class="toolbar" id="toolbar" hidden><span id="prog" aria-live="polite"></span><span class="tb-btns"><button type="button" class="btn ghost small" id="resetBtn">{T['reset']}</button><button type="button" class="btn ghost small" id="printBtn">{T['print']}</button></span></div>
+<p class="honest">{T['honest']}</p>
+<h2>📂 {T['evid_h']}</h2>
+<ul>{evid}</ul>
+<h2>⚠️ {T['recov_h']}</h2>
+<p>{T['recov']}</p>
+<h2>🤝 {T['family_h']}</h2>
+<p>{T['family']}</p>
+<p class="note">{T['updated']}</p>
+</article>
+<div class="cta-box"><p><strong>{T['dir_cta']}</strong></p><a class="btn" href="{T['report']}">🚨 {T['dir_cta']}</a></div>
+<script>
+(function(){{
+  var PROG={json.dumps(T['progress'])}, KEY='bantay-help-v1', store={{}};
+  try{{store=JSON.parse(localStorage.getItem(KEY)||'{{}}')||{{}}}}catch(e){{store={{}}}}
+  function save(){{try{{localStorage.setItem(KEY,JSON.stringify(store))}}catch(e){{}}}}
+  var chips=[].slice.call(document.querySelectorAll('.chip[data-id]')),
+      secs=[].slice.call(document.querySelectorAll('.sit')),
+      tb=document.getElementById('toolbar'), prog=document.getElementById('prog'),
+      sel={{}}, all=false;
+  function render(){{
+    var any=all||Object.keys(sel).length>0;
+    secs.forEach(function(s){{s.hidden=!(all||sel[s.id])}});
+    chips.forEach(function(c){{c.setAttribute('aria-pressed',sel[c.dataset.id]?'true':'false')}});
+    document.getElementById('showAll').setAttribute('aria-pressed',all?'true':'false');
+    tb.hidden=!any; count();
+  }}
+  function count(){{
+    var b=[].slice.call(document.querySelectorAll('.sit:not([hidden]) .chk')), d=b.filter(function(x){{return x.checked}}).length;
+    prog.textContent=PROG.replace('{{d}}',d).replace('{{t}}',b.length);
+  }}
+  function pick(id,scroll){{
+    all=false; sel[id]=true; render();
+    if(scroll){{var el=document.getElementById(id); if(el) el.scrollIntoView({{behavior:'smooth',block:'start'}})}}
+  }}
+  chips.forEach(function(c){{c.addEventListener('click',function(){{
+    var id=c.dataset.id; all=false;
+    if(sel[id]){{delete sel[id]; render()}} else pick(id,true);
+  }})}});
+  document.getElementById('showAll').addEventListener('click',function(){{all=!all; sel={{}}; render()}});
+  document.querySelectorAll('a[data-go]').forEach(function(a){{a.addEventListener('click',function(e){{e.preventDefault(); pick(a.dataset.go,true)}})}});
+  document.querySelectorAll('.chk').forEach(function(b){{
+    b.checked=!!store[b.dataset.k];
+    b.closest('li').classList.toggle('done',b.checked);
+    b.addEventListener('change',function(){{
+      if(b.checked) store[b.dataset.k]=1; else delete store[b.dataset.k];
+      b.closest('li').classList.toggle('done',b.checked); save(); count();
+    }});
+  }});
+  document.getElementById('resetBtn').addEventListener('click',function(){{
+    store={{}}; save(); document.querySelectorAll('.chk').forEach(function(b){{b.checked=false; b.closest('li').classList.remove('done')}}); count();
+  }});
+  document.getElementById('printBtn').addEventListener('click',function(){{window.print()}});
+  var h=location.hash.slice(1);
+  if(h&&document.getElementById(h)&&document.getElementById(h).classList.contains('sit')) pick(h,true); else render();
+}})();
+</script>
+"""
+
+for _lang in ("fil", "en"):
+    _T = helpdata.TEXT[_lang]
+    _faq = {"@context": "https://schema.org", "@type": "HowTo", "name": _T["h1"], "description": _T["desc"],
+            "inLanguage": _lang,
+            "step": [{"@type": "HowToStep", "name": x[_lang]["label"],
+                      "text": re.sub(r"<[^>]+>", "", " ".join(x[_lang]["now"]))} for x in helpdata.SITUATIONS]}
+    page(_T["path"], _T["title"], _T["desc"], help_body(_lang), schema=_faq, lang=_lang, alt=_T["alt"], active="help")
+
 # ---------- 404 ----------
 page("404", "Hindi makita ang page | Dunong Bantay", "Hindi makita ang page.",
      '<section class="hero"><h1>Hindi makita ang page</h1><p>Baka mali ang link. <a href="/">Bumalik sa home</a> o <a href="/gabay/">tingnan ang mga gabay</a>.</p>'
      '<p lang="en" style="margin-top:14px"><strong>Page not found.</strong> The link may be wrong. <a href="/en/">Go to the home page</a> or <a href="/en/guides/">see the guides</a>.</p></section>')
 
 # ---------- sitemap, robots, CNAME, manifest, service worker ----------
-urls = ["/", "/gabay/", "/saan-magreport", "/tungkol"] + [f"/gabay/{g['slug']}" for g in GUIDES]
-urls += ["/en/", "/en/guides/", "/en/report", "/en/about"] + [f"/en/guides/{g['slug']}" for g in GUIDES]
+urls = ["/", "/gabay/", "/na-scam-ako", "/saan-magreport", "/tungkol"] + [f"/gabay/{g['slug']}" for g in GUIDES]
+urls += ["/en/", "/en/guides/", "/en/scammed", "/en/report", "/en/about"] + [f"/en/guides/{g['slug']}" for g in GUIDES]
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + \
      "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{TODAY}</lastmod></url>\n" for u in urls) + "</urlset>\n"
 open(os.path.join(OUT, "sitemap.xml"), "w").write(sm)
@@ -384,7 +408,7 @@ manifest = {
             {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}]
 }
 open(os.path.join(OUT, "manifest.json"), "w").write(json.dumps(manifest, ensure_ascii=False, indent=2))
-pages = ["/", "/header.css?v=" + VER, "/style.css?v=" + VER, "/favicon.svg", "/saan-magreport", "/gabay/"]
+pages = ["/", "/header.css?v=" + VER, "/style.css?v=" + VER, "/favicon.svg", "/na-scam-ako", "/saan-magreport", "/en/scammed", "/en/report", "/gabay/"]
 sw = f"""const CACHE='bantay-v{VER}';
 const CORE={json.dumps(pages)};
 self.addEventListener('install',e=>{{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))}});
