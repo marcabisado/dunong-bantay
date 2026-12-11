@@ -10,13 +10,6 @@ body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",
 a{color:var(--brand-dark)}
 img{max-width:100%}
 .wrap{max-width:760px;margin:0 auto;padding:0 18px}
-header.site{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
-header.site .wrap{display:flex;align-items:center;justify-content:space-between;height:58px;gap:12px}
-.logo{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink);font-weight:800;font-size:1.1rem}
-.logo img{width:30px;height:30px}
-.logo span small{display:block;font-weight:500;font-size:.72rem;color:var(--muted);margin-top:-4px}
-nav.top a{text-decoration:none;color:var(--ink);font-weight:600;font-size:.95rem;margin-left:14px}
-nav.top a:hover{color:var(--brand-dark)}
 .hero{padding:26px 0 8px}
 .hero h1{font-size:1.85rem;line-height:1.2;margin:0 0 6px}
 .hero p{margin:0;color:var(--muted)}
@@ -85,12 +78,9 @@ footer.site .strands{display:flex;flex-wrap:wrap;gap:8px 18px;margin:8px 0 14px}
 @media (max-width:520px){
   body{font-size:16px}
   .hero h1{font-size:1.55rem}
-  nav.top a.opt{display:none}
 }
-@media print{header.site,footer.site,.cta-box{display:none}}
-/* link papunta sa AI Video Checker (may sariling navy theme sa /ai-video/) */
-nav.top a.ai-link{background:#14386c;color:#fff;padding:5px 11px;border-radius:99px}
-nav.top a.ai-link:hover{background:#0d2a52;color:#fff}
+@media print{footer.site,.cta-box{display:none}}
+/* card papunta sa AI Video Checker (may sariling navy theme sa /ai-video/) */
 .ai-promo{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:#14386c;color:#fff;text-decoration:none;border-radius:var(--radius);padding:16px 18px;margin:16px 0}
 .ai-promo:hover{background:#0d2a52}
 .ai-promo .ai-emo{font-size:2rem}
@@ -98,8 +88,3 @@ nav.top a.ai-link:hover{background:#0d2a52;color:#fff}
 .ai-promo strong{display:block;font-size:1.05rem}
 .ai-promo strong+span{display:block;color:#d6e0f2;font-size:.92rem;margin-top:2px}
 .ai-promo .ai-go{background:#f2a93b;color:#0d2a52;font-weight:700;padding:8px 14px;border-radius:99px;white-space:nowrap}
-nav.top{display:flex;align-items:center;flex-wrap:nowrap}
-nav.top a{white-space:nowrap}
-@media(max-width:600px){nav.top a{margin-left:10px;font-size:.9rem}}
-@media(max-width:430px){nav.top a.gb{display:none}}
-@media(max-width:430px){nav.top .lg{display:none}.logo span{white-space:nowrap}}

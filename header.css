@@ -1,0 +1,21 @@
+/* Dunong Bantay — iisang header para sa lahat ng pages (Scam Checker at AI Video Checker, Taglish at English).
+   Ginagawa ng tools/build.py ang HTML nito sa bawat page. */
+.bh{background:#fff;border-bottom:1px solid #eadfd5;position:sticky;top:0;z-index:20;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;line-height:1.3}
+.bh-in{max-width:900px;margin:0 auto;padding:0 16px;height:60px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.bh-logo{display:flex;align-items:center;gap:9px;text-decoration:none;color:#2b2521;font-weight:800;font-size:1.08rem;white-space:nowrap;flex:none}
+.bh-logo img{width:30px;height:30px;display:block}
+.bh-logo small{display:block;font-weight:500;font-size:.72rem;color:#6b625b}
+.bh-nav{display:flex;align-items:center;gap:4px;flex-wrap:nowrap}
+.bh-nav a{text-decoration:none;color:#2b2521;font-weight:600;font-size:.93rem;padding:6px 10px;border-radius:99px;white-space:nowrap}
+.bh-nav a:hover{background:#f4ece4}
+.bh-nav a[aria-current=page]{background:#fbe7e1;color:#b04e38}
+.bh-nav a.bh-ai{background:#14386c;color:#fff}
+.bh-nav a.bh-ai:hover{background:#0d2a52}
+.bh-nav a.bh-ai[aria-current=page]{background:#14386c;color:#fff;box-shadow:inset 0 0 0 2px #f2a93b}
+.bh-nav a.bh-lang{border:1px solid #d8ccc0;color:#6b625b;font-weight:600}
+.bh-nav a:focus-visible,.bh-logo:focus-visible{outline:3px solid #f2a93b;outline-offset:2px}
+@media (max-width:720px){.bh-rep{display:none}}
+@media (max-width:600px){.bh-gb{display:none}.bh-nav a{padding:6px 8px;font-size:.88rem}}
+@media (max-width:430px){.bh-in{padding:0 12px}.bh-d,.bh-logo small,.bh-lg,.bh-langfull{display:none}}
+@media (min-width:431px){.bh-langshort{display:none}}
+@media print{.bh{display:none}}

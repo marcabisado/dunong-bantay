@@ -1,0 +1,267 @@
+# English versions of the Dunong Bantay guides. Same slugs as guides.py,
+# served at /en/guides/<slug>. Examples stay as real Filipino scam messages look.
+
+GUIDES_EN = {
+"otp-mpin-scam": dict(
+title="OTP and MPIN Scams: Why You Should Never Share the Code",
+short="Fake texts from GCash, Maya or a bank asking for your code.",
+desc="How to spot fake texts or calls asking for your GCash, Maya or bank OTP or MPIN, and what to do if you already gave it.",
+body="""
+<p class="lead">An OTP (one-time PIN) is like the key to your house. Once you give it away, a scammer can get into your account and move your money within minutes.</p>
+<h2>How scammers do it</h2>
+<p>They send a text, email or chat that looks like it came from GCash, Maya or your bank. It says something is wrong with your account — "suspended," "unauthorized login," or "your points are about to expire." It comes with a link to a fake website that looks like the real one. If you log in there, they get your number, MPIN and OTP.</p>
+<p>Others call pretending to be "from the bank" or "from GCash." They are friendly, talk fast, and say "I'll just need you to read me the code so we can verify you."</p>
+<h2>How to tell it's a scam</h2>
+<ul>
+<li><strong>It asks for your OTP or MPIN.</strong> No real bank or e-wallet will ever ask for it — by text, call or chat.</li>
+<li><strong>There's a link in the text.</strong> Look at the website: the real ones are <em>gcash.com</em>, <em>maya.ph</em>, <em>bdo.com.ph</em>. <em>gcash-verify.xyz</em> or <em>bdo-secure-login.top</em> are fake.</li>
+<li><strong>It rushes you.</strong> "Within 24 hours," "right now" — so you don't stop to think.</li>
+<li><strong>The greeting is generic.</strong> "Dear customer" instead of your name.</li>
+</ul>
+<h2>What to do</h2>
+<ul>
+<li>Don't click the link. To check your account, <strong>open the official app yourself</strong>.</li>
+<li>An OTP is only for the app or website that <strong>you</strong> opened. If anyone else asks for it, it's a scam.</li>
+<li>Block and report the sender.</li>
+</ul>
+<h2>If you already gave the code</h2>
+<ul>
+<li>Report it right away through your app's Help Center (GCash, Maya or your bank) so the account can be locked.</li>
+<li>Change your MPIN and password.</li>
+<li>Call <strong>1326</strong>, the government's 24/7 anti-scam hotline.</li>
+<li>Screenshot the text, the sender's number and the transactions as evidence.</li>
+</ul>
+"""),
+
+"task-job-scam": dict(
+title="Task Scams: \"Just Like and Follow, and You'll Earn\"",
+short="Online \"jobs\" that pay you to like, follow or review.",
+desc="How task scams and fake online jobs work in the Philippines — likes, follows, reviews, a Telegram \"mentor\" — and how to avoid them.",
+body="""
+<p class="lead">This is one of the most widespread scams today. It looks like an easy side job — just like, follow or review — but the real goal is to take your savings.</p>
+<h2>How it works</h2>
+<ol>
+<li><strong>The bait.</strong> You get a text or chat: "Hiring! Part-time, ₱500–₱3,000 a day."</li>
+<li><strong>The move.</strong> You're sent to Telegram or WhatsApp to talk with an "HR" person or "mentor."</li>
+<li><strong>The trust.</strong> You're given small tasks and <em>actually paid</em> ₱100–₱300. This is how they win you over.</li>
+<li><strong>The trap.</strong> For a "VIP task," or to withdraw what you earned, you must deposit money first. The more you deposit, the more they ask for.</li>
+<li><strong>The end.</strong> You can't withdraw anything. Suddenly they block you.</li>
+</ol>
+<h2>How to tell it's a scam</h2>
+<ul>
+<li>No interview, no contract, but high pay.</li>
+<li>You have to pay or deposit to "earn." <strong>No real job makes you pay.</strong></li>
+<li>Everything happens on Telegram or WhatsApp, and the "company" name keeps changing.</li>
+<li>There's a "group chat" full of people showing their earnings — most are accomplices or bots.</li>
+</ul>
+<h2>What to do</h2>
+<ul>
+<li>Stop replying. Block and report the account.</li>
+<li>If you already deposited, <strong>don't add more</strong>, even if they say "just one last deposit." Adding more won't bring it back.</li>
+<li>Watch out for "recovery agents" offering to get your money back for a fee — that's a scam too.</li>
+<li>Report it to <strong>1326</strong> with screenshots of the chats and transfers.</li>
+</ul>
+"""),
+
+"parcel-delivery-scam": dict(
+title="Parcel Scams: \"Your Package Is On Hold\"",
+short="Fake courier texts asking you to pay a delivery or customs fee.",
+desc="How to spot fake texts from PHLPost, LBC, J&T and other couriers about a parcel on hold and a small \"fee.\"",
+body="""
+<p class="lead">Almost all of us are waiting for an order, so it's easy to believe a text saying "your parcel is on hold." The fee is tiny — ₱25 or ₱45 — but what they're really after is your card or e-wallet details.</p>
+<h2>How to tell it's a scam</h2>
+<ul>
+<li>There's no tracking number, or it doesn't match your order.</li>
+<li>The link is shortened (bit.ly, tinyurl) or the website looks odd.</li>
+<li>You're asked to pay through a link in the text. Real couriers don't collect a "redelivery fee" this way.</li>
+<li>You're asked to enter your card number, CVV or GCash login.</li>
+</ul>
+<h2>What to do</h2>
+<ul>
+<li>Don't click the link. Check your order in Shopee, Lazada, TikTok Shop or the courier's official app.</li>
+<li>If customs fees are really due, the courier will tell you through its official channels — not from a random number.</li>
+<li>Block and report the number.</li>
+</ul>
+<h2>If you already entered your card or account details</h2>
+<ul>
+<li>Call your bank right away to block the card.</li>
+<li>Change your e-wallet password and MPIN.</li>
+<li>Report it to <strong>1326</strong>.</li>
+</ul>
+"""),
+
+"online-selling-scam": dict(
+title="Online Selling Scams: Bogus Sellers and Fake Payments",
+short="Bogus sellers, fake payment screenshots and \"I overpaid.\"",
+desc="How to avoid online selling scams on Facebook Marketplace and elsewhere — bogus sellers, fake proof of payment and the overpayment trick.",
+body="""
+<p class="lead">Online selling scams are among the most common complaints received by the PNP Anti-Cybercrime Group. You can be victimized as a buyer or as a seller.</p>
+<h2>If you're the buyer</h2>
+<ul>
+<li><strong>Too cheap.</strong> A brand-new iPhone at half price? Probably bogus.</li>
+<li><strong>Full payment first.</strong> They want payment right away and refuse COD or meet-ups.</li>
+<li><strong>New account.</strong> The page or profile was just created, has no real reviews, and comments are turned off.</li>
+<li><strong>Rushing you.</strong> "Lots of people are asking, last stock."</li>
+</ul>
+<p>COD, meet-ups in public places, or buying inside Shopee or Lazada, where there's buyer protection, are safer.</p>
+<h2>If you're the seller</h2>
+<ul>
+<li><strong>Fake payment screenshots.</strong> Screenshots are easy to edit. Don't send the item until you see the money arrive in your own app.</li>
+<li><strong>"I overpaid."</strong> The buyer says they sent too much and asks for the change back. No money actually came in — you're the one who loses.</li>
+<li><strong>Fake couriers or "agents."</strong> They ask you to click a link to "receive" the payment. That's phishing.</li>
+</ul>
+<h2>If you've been scammed</h2>
+<ul>
+<li>Screenshot the conversation, the profile and the payment.</li>
+<li>Report the account on Facebook or the platform you used.</li>
+<li>Report it to the e-wallet or bank you paid through, and to <strong>1326</strong> or the PNP Anti-Cybercrime Group.</li>
+</ul>
+"""),
+
+"loan-app-scam": dict(
+title="Loan App Scams and Harassment: Know Your Rights",
+short="Fake loans with a \"processing fee,\" and lending apps that threaten you.",
+desc="How to spot fake online lending apps and advance-fee loan scams, and what to do when you're harassed or shamed to your contacts.",
+body="""
+<p class="lead">There are two kinds of problems here: the <strong>fake loan</strong> that never gives you money, and the <strong>abusive lending app</strong> that threatens and harasses you.</p>
+<h2>Fake loans (advance-fee scams)</h2>
+<ul>
+<li>You're "approved" instantly even though you gave almost no information.</li>
+<li>You must first pay a "processing fee," "insurance" or "release fee" before you get the loan.</li>
+<li>After you pay, there's another fee — until no loan ever arrives.</li>
+</ul>
+<p><strong>Remember:</strong> legitimate lenders deduct fees from the loan itself; they don't make you pay in advance.</p>
+<h2>Abusive lending apps</h2>
+<ul>
+<li>They ask for access to your contacts, photos and files.</li>
+<li>When you're late, they text or call your family, boss and friends to shame you.</li>
+<li>They threaten jail or "estafa." Not paying a debt is not simply a crime that gets you jailed right away.</li>
+</ul>
+<p>This kind of harassment and shaming is illegal and can be reported.</p>
+<h2>What to do</h2>
+<ul>
+<li>Before borrowing, check that the lending company is registered with the SEC.</li>
+<li>Don't let the app see your contacts and photos.</li>
+<li>If you're being harassed: screenshot every threat, the numbers and the app's name, and report them to the SEC, the National Privacy Commission or <strong>1326</strong>.</li>
+<li>Warn your family early so they don't panic if someone texts them.</li>
+</ul>
+"""),
+
+"investment-scam": dict(
+title="Investment Scams: \"Double Your Money, No Risk\"",
+short="Doubling, paluwagan, crypto or trading with \"guaranteed\" profits.",
+desc="How to spot investment scams, Ponzi and pyramid schemes in the Philippines — doubling, crypto, forex, \"guaranteed returns\" — before you put in your savings.",
+body="""
+<p class="lead">Investment scams often spread through people you know — family, church mates or friends who say they "really earned." That's why you need to look at the offer itself, not just who is offering it.</p>
+<h2>How to tell it's a scam</h2>
+<ul>
+<li><strong>Profit is "guaranteed."</strong> No real investment is "guaranteed" with "no risk."</li>
+<li><strong>Returns are huge and fast.</strong> 10% a week, 30% a day, "double in 15 days." Banks pay only a few percent a year.</li>
+<li><strong>You have to recruit.</strong> If the money comes from inviting others, it's a pyramid.</li>
+<li><strong>It's unclear where the profit comes from.</strong> "Crypto trading bot," "forex," "mining" — but nobody can explain it clearly.</li>
+<li><strong>Early members got paid.</strong> In a Ponzi, early members are paid with new members' money. It collapses when new money slows down.</li>
+</ul>
+<h2>What to do</h2>
+<ul>
+<li>Check whether the company has an SEC license to offer investments. SEC registration as a corporation alone is not enough.</li>
+<li>Don't put in money you can't afford to lose.</li>
+<li>If you're already in and can't withdraw, don't add more.</li>
+<li>Report it to the SEC and <strong>1326</strong>.</li>
+</ul>
+"""),
+
+"prize-promo-scam": dict(
+title="Fake Promos: \"Congratulations, You Won!\"",
+short="Fake raffles or promos that make you pay before you get the prize.",
+desc="How to spot fake \"you won\" texts or chats — fake raffles, promos and giveaways — that ask for a processing fee or personal information.",
+body="""
+<p class="lead">If you didn't join, you didn't win. It's that simple. But "you won" sounds so good that many people still fall for it.</p>
+<h2>How to tell it's a scam</h2>
+<ul>
+<li>You supposedly won a raffle or promo you never joined.</li>
+<li>You must first pay a "processing fee," "tax" or "delivery fee" to get the prize.</li>
+<li>You're asked to click a link or send your ID and a selfie.</li>
+<li>There's a "DTI Permit No." to make it look legitimate — these are easy to fake.</li>
+<li>It comes from a personal number or a new page, not the company's official account.</li>
+</ul>
+<h2>What to do</h2>
+<ul>
+<li>Don't pay and don't send your ID.</li>
+<li>If you want to be sure, check the company's official page or app — not the link in the text.</li>
+<li>Block and report.</li>
+</ul>
+"""),
+
+"love-scam": dict(
+title="Romance Scams: When \"My Love\" Starts Asking for Money",
+short="An online relationship that ends in requests for money or a \"customs fee.\"",
+desc="How to spot love or romance scams — a foreign soldier, engineer or seaman, a gift held at customs — and how to protect yourself or a family member.",
+body="""
+<p class="lead">Romance scammers are patient. They're sweet for weeks or months before asking for money, which makes it hard to say no once they do.</p>
+<h2>The usual story</h2>
+<ul>
+<li>A foreign soldier, oil-rig engineer, seaman or doctor in a faraway country.</li>
+<li>Quick to say "I love you," and soon planning a wedding or a trip to the Philippines.</li>
+<li>Never able to video call — the camera is always broken or the signal is weak.</li>
+<li>A sudden emergency: hospitalized, money frozen, or a gift stuck at customs that you have to pay for.</li>
+</ul>
+<h2>What to do</h2>
+<ul>
+<li>Don't send money to someone you've never met in person.</li>
+<li>Reverse image search their photos — they are often stolen from someone else.</li>
+<li>No customs office will call you to pay for someone else's gift through a personal GCash account.</li>
+<li>Talk to family or friends. Romance scammers often say "don't tell anyone" — that's a big red flag.</li>
+</ul>
+<h2>If a family member is the victim</h2>
+<p>Stay calm. They feel ashamed and hurt, and they'll listen better if they aren't blamed. Help them screenshot the conversations and report to <strong>1326</strong>.</p>
+"""),
+
+"hacked-account-scam": dict(
+title="Hacked Accounts: \"Can I Borrow Some Money?\" and \"Is This You in the Video?\"",
+short="A friend suddenly borrowing, a \"new number,\" or an \"is this you?\" link.",
+desc="How to tell if the Facebook or Messenger account of a friend asking to borrow money has been hacked, and how to avoid \"is this you in the video\" links.",
+body="""
+<p class="lead">We're easier to fool when the message comes from someone we know. That's why scammers use the hacked accounts of your friends, family or church mates.</p>
+<h2>Common forms</h2>
+<ul>
+<li><strong>"Can I borrow?"</strong> Suddenly asking for money or load because of an emergency, to be sent to a different GCash number.</li>
+<li><strong>"This is my new number."</strong> Someone claiming to be a friend who changed numbers.</li>
+<li><strong>"Is this you in the video?"</strong> With a link. If you log in there, you're the next one hacked.</li>
+<li><strong>"Please vote for me."</strong> A link to a fake login page.</li>
+</ul>
+<h2>How to verify</h2>
+<ul>
+<li>Call the person on the <strong>old number</strong> you know, or talk in person.</li>
+<li>Ask something only they would know.</li>
+<li>If the name on the GCash account is different, don't send.</li>
+</ul>
+<h2>Protect your own account</h2>
+<ul>
+<li>Turn on two-factor authentication on Facebook.</li>
+<li>Never log in through a link sent in a chat.</li>
+<li>Don't keep photos of your ID in Messenger chats — a hacker can use them.</li>
+<li>If you're hacked, warn your friends right away from another account or by text.</li>
+</ul>
+"""),
+
+"fake-ayuda-scam": dict(
+title="Fake Aid (Ayuda): Links Pretending to Be DSWD and Others",
+short="Fake links for ayuda, cash assistance or government subsidies.",
+desc="How to spot fake ayuda and cash-assistance links pretending to be DSWD, DOLE, SSS or other agencies, and where to find the real information.",
+body="""
+<p class="lead">Whenever there's news about new government aid (ayuda), fake links follow right behind. Their goal: your personal information, your ID, and sometimes your e-wallet.</p>
+<h2>How to tell it's a scam</h2>
+<ul>
+<li><strong>The website doesn't end in .gov.ph.</strong> Official government websites end in <em>.gov.ph</em> (for example <em>dswd.gov.ph</em>). <em>dswd-ayuda.online</em> is fake.</li>
+<li><strong>You're asked to register through a link in a text or chat.</strong> Real aid is usually announced on the official pages of the agency and your LGU.</li>
+<li><strong>It asks for your MPIN, OTP or a payment.</strong> Applying for aid is free.</li>
+<li><strong>It spreads in group chats</strong> with "share with 10 friends to get approved." The government has no such requirement.</li>
+</ul>
+<h2>What to do</h2>
+<ul>
+<li>Ask your barangay, municipal or city hall whether there is real aid and how to apply.</li>
+<li>Check the agency's official Facebook page — look for the verified badge.</li>
+<li>Don't share the link in group chats. Report it as a scam.</li>
+</ul>
+"""),
+}

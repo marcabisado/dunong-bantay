@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dunong Bantay — Scam Checker: Is This Real?</title>
+<meta name="description" content="A free scam checker for Filipinos. Paste a suspicious text, chat or link to find out if it&#x27;s a scam, why, and what to do. No sign-up.">
+<link rel="canonical" href="https://bantay.dunong.org/en/">
+<link rel="alternate" hreflang="fil" href="https://bantay.dunong.org/">
+<link rel="alternate" hreflang="en" href="https://bantay.dunong.org/en/">
+<link rel="alternate" hreflang="x-default" href="https://bantay.dunong.org/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dunong Bantay">
+<meta property="og:title" content="Dunong Bantay — Scam Checker: Is This Real?">
+<meta property="og:description" content="A free scam checker for Filipinos. Paste a suspicious text, chat or link to find out if it&#x27;s a scam, why, and what to do. No sign-up.">
+<meta property="og:url" content="https://bantay.dunong.org/en/">
+<meta property="og:image" content="https://bantay.dunong.org/og.png">
+<meta property="og:locale" content="en_PH">
+<meta name="theme-color" content="#d9684f">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<link rel="manifest" href="/manifest.json">
+<link rel="stylesheet" href="/header.css?v=2">
+<link rel="stylesheet" href="/style.css?v=2">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Dunong Bantay", "url": "https://bantay.dunong.org/en/", "applicationCategory": "SecurityApplication", "operatingSystem": "Any", "inLanguage": "en", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "PHP"}, "description": "A free scam checker for Filipinos."}</script>
+</head>
+<body>
+<header class="bh"><div class="bh-in"><a class="bh-logo" href="/en/"><img src="/favicon.svg" alt="" width="30" height="30"><span><span class="bh-d">Dunong </span>Bantay<small>Is this real?</small></span></a><nav class="bh-nav" aria-label="Main menu"><a href="/en/" aria-current="page">Scam<span class="bh-lg"> Checker</span></a><a class="bh-ai" href="/ai-video/en/">AI Video</a><a class="bh-gb" href="/en/guides/">Guides</a><a class="bh-rep" href="/en/report">Report</a><a class="bh-lang" id="langSwitch" href="/" hreflang="fil" lang="fil">🌐 <span class="bh-langfull">Taglish</span><span class="bh-langshort">TL</span></a></nav></div></header>
+<main class="wrap">
+
+<section class="hero">
+  <span class="pill">Free · No sign-up</span>
+  <h1>Is this real? Check before you believe.</h1>
+  <p>Paste a suspicious text, chat or link. We'll tell you if it looks like a scam, why, and what to do.</p>
+</section>
+
+<div class="card">
+  <label class="big" for="msg">The message or link</label>
+  <textarea id="msg" placeholder="Example: GCash: Your account will be suspended. Verify now at…"></textarea>
+  <div class="row">
+    <button class="btn primary" id="checkBtn">🔍 Check</button>
+  </div>
+  <div class="row">
+    <button class="btn ghost small" id="pasteBtn" type="button">📋 Paste</button>
+    <label class="btn ghost small" for="imgInput" style="cursor:pointer">🖼️ Screenshot</label>
+    <input type="file" id="imgInput" accept="image/*" class="hidden">
+  </div>
+  <div id="ocrStatus"></div>
+  <div class="examples" id="examples">Try an example: </div>
+  <p class="privacy">🔒 <span>The message is checked on your phone only. We don't save it or send it anywhere.</span></p>
+</div>
+
+<section class="card result" id="result" aria-live="polite"></section>
+
+<div class="hotline">
+  <div style="font-size:2rem">☎️</div>
+  <div><a class="num" href="tel:1326">1326</a><br><span class="note">The government's anti-scam hotline (CICC). Free, 24/7, holidays included.</span></div>
+</div>
+
+<a class="ai-promo" href="/ai-video/en/">
+  <span class="ai-emo">🎥</span>
+  <span><strong>New: Is this AI? AI Video Checker</strong><span>Paste a TikTok, YouTube or Facebook video link and find out if it's AI or real. Also in Taglish.</span></span>
+  <span class="ai-go">Check a video ›</span>
+</a>
+
+<h2 style="margin-top:30px">Know the common scams</h2>
+<div class="grid"><a class="gcard" href="/en/guides/otp-mpin-scam"><strong>OTP and MPIN Scams</strong><span>Fake texts from GCash, Maya or a bank asking for your code.</span></a><a class="gcard" href="/en/guides/task-job-scam"><strong>Task Scams</strong><span>Online &quot;jobs&quot; that pay you to like, follow or review.</span></a><a class="gcard" href="/en/guides/parcel-delivery-scam"><strong>Parcel Scams</strong><span>Fake courier texts asking you to pay a delivery or customs fee.</span></a><a class="gcard" href="/en/guides/online-selling-scam"><strong>Online Selling Scams</strong><span>Bogus sellers, fake payment screenshots and &quot;I overpaid.&quot;</span></a><a class="gcard" href="/en/guides/loan-app-scam"><strong>Loan App Scams and Harassment</strong><span>Fake loans with a &quot;processing fee,&quot; and lending apps that threaten you.</span></a><a class="gcard" href="/en/guides/investment-scam"><strong>Investment Scams</strong><span>Doubling, paluwagan, crypto or trading with &quot;guaranteed&quot; profits.</span></a></div>
+<p><a href="/en/guides/">See all guides →</a></p>
+
+<h2 style="margin-top:30px">How does the checker work?</h2>
+<p>Dunong Bantay looks for the signs often found in scams in the Philippines: requests for your OTP or MPIN, pressure to hurry, fake websites imitating GCash, banks or the government, "you won" promos, task scams, parcel scams and more. It also checks links — whether they're shortened, imitate a real brand, or have an unusual ending.</p>
+<p class="note">No checker is perfect. Even if the result says "No common warning signs found," never give your OTP to anyone.</p>
+
+<script src="/rules.js?v=2"></script>
+<script src="/app.js?v=2"></script>
+
+</main>
+<footer class="site"><div class="wrap">
+  <strong>Dunong Bantay</strong> — a free scam checker for every Filipino. No sign-up, no account.
+  <div class="strands">
+    <a href="https://dunong.org">Dunong</a>
+    <a href="https://basa.dunong.org">Dunong Basa</a>
+    <a href="https://agapay.dunong.org/">Dunong Agapay</a>
+    <a href="https://balita.dunong.org">Balitang Panalo</a>
+  </div>
+  <a href="/en/guides/">All guides</a> · <a href="/en/report">Where to report</a> · <a href="/en/about">About and privacy</a> · <a href="/">Taglish</a>
+  <p style="margin:12px 0 0">The checker's result is a guide, not a guarantee. When in doubt, call 1326.</p>
+</div></footer>
+</body>
+</html>
