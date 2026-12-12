@@ -105,6 +105,7 @@ def page(path, title, desc, body, schema=None, extra_head="", lang="fil", alt=No
 </div></footer>
 {FAMILY}
 <script>document.querySelectorAll('[data-bl]').forEach(function(a){{a.addEventListener('click',function(e){{try{{localStorage.setItem('bantay-lang',a.dataset.bl)}}catch(x){{}}if(a.hasAttribute('aria-current')){{e.preventDefault();return}}e.preventDefault();location.href=a.href+location.hash}})}})</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "1165dacf41e048e7ae121510588b7a25"}}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
 """
