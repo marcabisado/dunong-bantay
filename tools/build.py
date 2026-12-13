@@ -9,7 +9,7 @@ import re, glob
 SITE = "https://bantay.dunong.org"
 OUT = os.path.join(os.path.dirname(__file__), "..")
 TODAY = datetime.date.today().isoformat()
-VER = "7"
+VER = "8"
 
 # Iisang header para sa lahat ng pages (Taglish at English).
 NAV = {
@@ -29,7 +29,7 @@ def header(lang, active, alt_href, self_href="/"):
     tl_href = alt_href if lang == "en" else n["self"]
     on = lambda k: ' aria-current="true"' if k == here else ''
     return (f'<header class="bh"><div class="bh-in">'
-            f'<a class="bh-logo" href="{n["home"]}"><img src="/favicon.svg" alt="" width="30" height="30">'
+            f'<a class="bh-logo" href="{n["home"]}"><img src="/favicon.svg?v=dl" alt="" width="30" height="30">'
             f'<span><span class="bh-d">Dunong </span>Bantay<small>{html.escape(n["tag"])}</small></span></a>'
             f'<nav class="bh-nav" aria-label="{n["menu"]}">'
             f'<a href="{n["guides"]}"{cur("guides")}>{n["guides_lbl"]}</a>'
@@ -85,8 +85,8 @@ def page(path, title, desc, body, schema=None, extra_head="", lang="fil", alt=No
 <meta property="og:image" content="{SITE}/og.png">
 <meta property="og:locale" content="{'en_PH' if lang == 'en' else 'fil_PH'}">
 <meta name="theme-color" content="#d9684f">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/icon-192.png">
+<link rel="icon" href="/favicon.svg?v=dl" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icon-192.png?v=dl">
 <link rel="manifest" href="/manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&display=swap">
 <link rel="stylesheet" href="/header.css?v={VER}b">
