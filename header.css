@@ -33,3 +33,5 @@
 @media (max-width:480px){.bh-logo > span{display:none}.bh-in{padding:0 10px;gap:6px}}
 @media (max-width:340px){.bh-nav a{padding:5px 4px;font-size:.76rem}.bh-lang a{padding:4px 6px}}
 @media (max-width:620px){.bh-d,.bh-logo small{display:none}}
+/* Dunong family headings: Outfit, the same as dunong.org, Agapay, Laro and Asenso */
+.bh-logo,h1,h2,h3{font-family:Outfit,system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}

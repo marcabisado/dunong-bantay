@@ -9,7 +9,7 @@ import re, glob
 SITE = "https://bantay.dunong.org"
 OUT = os.path.join(os.path.dirname(__file__), "..")
 TODAY = datetime.date.today().isoformat()
-VER = "4"
+VER = "7"
 
 # Iisang header para sa lahat ng pages (Taglish at English).
 NAV = {
@@ -37,8 +37,8 @@ def header(lang, active, alt_href, self_href="/"):
             f'<a href="{n["report"]}"{cur("report")}>{n["report_lbl"]}</a>'
             f'</nav>'
             f'<div class="bh-lang" role="group" aria-label="Language / Wika">'
-            f'<a href="{en_href}" hreflang="en" lang="en" data-bl="en"{on("en")}><span class="bh-langfull">English</span><span class="bh-langshort">EN</span></a>'
             f'<a href="{tl_href}" hreflang="fil" lang="fil" data-bl="tl"{on("tl")}><span class="bh-langfull">Tagalog</span><span class="bh-langshort">TL</span></a>'
+            f'<a href="{en_href}" hreflang="en" lang="en" data-bl="en"{on("en")}><span class="bh-langfull">English</span><span class="bh-langshort">EN</span></a>'
             f'</div></div></header>')
 
 FOOT = {
@@ -88,6 +88,7 @@ def page(path, title, desc, body, schema=None, extra_head="", lang="fil", alt=No
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/icon-192.png">
 <link rel="manifest" href="/manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&display=swap">
 <link rel="stylesheet" href="/header.css?v={VER}b">
 <link rel="stylesheet" href="/style.css?v={VER}">
 <script>/* Iisang English / Tagalog na pili sa buong Dunong Bantay */(function(){{var K='bantay-lang',v;try{{v=localStorage.getItem(K)}}catch(e){{}}var h=document.documentElement.lang==='en'?'en':'tl';if((v==='en'||v==='tl')&&v!==h){{var a=document.querySelector('link[rel=alternate][hreflang='+(v==='en'?'en':'fil')+']');if(a)location.replace(new URL(a.href).pathname+location.hash)}}}})()</script>
@@ -428,4 +429,7 @@ self.addEventListener('fetch',e=>{{
 """
 open(os.path.join(OUT, "sw.js"), "w").write(sw)
 
+# Dunong bar (lamp + strand name) at the top of every page with the Dunong strip
+import dunong_bar
+dunong_bar.apply_all(OUT, "bantay")
 print("built", len(urls), "pages")
