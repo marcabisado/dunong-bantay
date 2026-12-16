@@ -90,6 +90,64 @@ body="""
 </ul>
 """),
 
+"holiday-13th-month-scam": dict(
+title="Holiday and 13th Month Pay Scams: Stay Safe This Christmas",
+short="Fake HR, sellers, deliveries and promos around Christmas and 13th month pay.",
+desc="Christmas and 13th month pay season is also peak scam season. Learn the signs of fake sellers, fake deliveries, fake payroll and fake promo messages, and what to do if you were scammed.",
+body="""
+<p class="lead">December brings 13th month pay, Christmas shopping and parcels on the way, which makes it scammers' favorite season too. Your 13th month pay comes from your employer and must be paid on or before <strong>December 24</strong>, according to DOLE. You never need to click a link, pay a fee or give an OTP to receive it.</p>
+<h2>The CICC's "12 Scams of Christmas"</h2>
+<p>On Dec 11, 2026, the CICC listed 12 scams that are common at Christmas:</p>
+<ol>
+<li>Fake online shopping</li>
+<li>Fake online sellers</li>
+<li>Fake products</li>
+<li>Fake delivery</li>
+<li>Man-in-the-middle attacks (someone slips into your conversation with a seller or your bank)</li>
+<li>Love scams</li>
+<li>Investment scams</li>
+<li>Charity scams (fake donation drives)</li>
+<li>Impersonation (pretending to be a friend, boss, HR or a bank)</li>
+<li>Job scams</li>
+<li>Loan scams</li>
+<li>Travel scams (fake bookings and staycation deals)</li>
+</ol>
+<p>The PNP says online selling scams are the most reported in 2026, followed by investment scams and travel and booking scams.</p>
+<h2>How to tell it's a scam</h2>
+<ul>
+<li><strong>There's a link to "claim" your 13th month pay or bonus.</strong> Your 13th month pay comes straight from your employer, the same way you usually get paid.</li>
+<li><strong>You're asked to change your payroll bank account.</strong> Microsoft Philippines says this is one of the most common holiday scams: someone poses as HR or a coworker so your salary goes to the scammer's account.</li>
+<li><strong>It rushes you.</strong> "Today only," "until 5 PM," "last slot."</li>
+<li><strong>The price is too low or the prize too big.</strong> A Christmas sale that's far too cheap, or "you won" a contest you never joined.</li>
+<li><strong>You're asked to pay outside the app.</strong> They send you to GCash or a bank transfer instead of the Shopee, Lazada or TikTok Shop checkout.</li>
+<li><strong>It asks for your OTP, MPIN, password or card details.</strong> No real HR, bank or courier will ask for these.</li>
+</ul>
+<p>Note: scam messages now have good grammar because scammers use AI too. Checking the spelling is no longer enough.</p>
+<h2>What to do</h2>
+<ul>
+<li><strong>Don't click the link.</strong> If it's about your salary, ask HR or your boss the way you usually reach them, not through the number or link in the message.</li>
+<li><strong>Buy and pay only inside the app.</strong> Don't agree to "just send it by GCash, it's cheaper."</li>
+<li><strong>Check the seller or booking site before you pay.</strong> Read reviews, see how old the page is, and wait if you have doubts.</li>
+<li><strong>For charity, give only through known, official pages.</strong> You can also ask the church or organization directly.</li>
+<li><strong>Block and report the number or account.</strong></li>
+</ul>
+<h2>If you were already scammed</h2>
+<ul>
+<li><strong>Call your bank or e-wallet right away</strong> to block the card or account.</li>
+<li><strong>Change the password and MPIN</strong> of your email, e-wallet and bank app.</li>
+<li><strong>Save the evidence:</strong> screenshots, receipts, account names and numbers, and messages.</li>
+<li><strong>Report to 1326</strong>, the CICC anti-scam hotline, or to the PNP Anti-Cybercrime Group.</li>
+<li><strong>Tell your family and coworkers</strong> so they don't fall for it too.</li>
+</ul>
+<h2>Sources</h2>
+<ul>
+<li><a href="https://www.gmanetwork.com/news/topstories/nation/1012286/explainer-what-are-the-12-scams-of-istmas/story/" rel="noopener">CICC: 12 Scams of Christmas</a> (GMA News, Dec 11, 2026)</li>
+<li><a href="https://tribune.net.ph/2026/11/30/pnp-warns-public-against-online-scams-ahead-of-christmas" rel="noopener">PNP warns against online scams ahead of Christmas</a> (Daily Tribune, Nov 30, 2026)</li>
+<li><a href="https://tribune.net.ph/2026/12/08/microsoft-issues-payroll-scam-alert-ahead-of-13th-month-pay" rel="noopener">Microsoft payroll scam alert</a> (Daily Tribune, Dec 8, 2026)</li>
+<li><a href="https://tribune.net.ph/2026/11/09/dole-reminds-employers-of-deadline-for-13th-month-pay" rel="noopener">DOLE 13th month pay deadline, Labor Advisory No. 21, s. 2026</a> (Daily Tribune, Nov 9, 2026)</li>
+</ul>
+"""),
+
 "online-selling-scam": dict(
 title="Online Selling Scams: Bogus Sellers and Fake Payments",
 short="Bogus sellers, fake payment screenshots and \"I overpaid.\"",

@@ -97,6 +97,66 @@ body="""
 """),
 
 dict(
+slug="holiday-13th-month-scam",
+title="Holiday at 13th Month Pay Scams: Ingat ngayong Pasko",
+short="Pekeng HR, seller, delivery at promo ngayong Pasko at 13th month pay.",
+desc="Pasko at 13th month pay, peak din ng scams. Alamin ang palatandaan ng fake sellers, fake delivery, fake payroll at fake promo messages, at ano ang gagawin kung nabiktima.",
+example="HR Payroll: Para ma-release ang 13th month pay mo bago Dec 24, i-update ang bank details mo dito: bit.ly/13thpay-ph. Hanggang 5 PM lang ngayon.",
+body="""
+<p class="lead">Ngayong Disyembre, may 13th month pay, may Christmas shopping, at may hinihintay na parcels, kaya ito rin ang paboritong panahon ng scammers. Ang 13th month pay mo ay galing sa employer mo at dapat maibigay on or before <strong>December 24</strong>, ayon sa DOLE. Hindi mo kailangang mag-click ng link, magbayad ng fee, o magbigay ng OTP para makuha ito.</p>
+<h2>Ang "12 Scams of Christmas" ayon sa CICC</h2>
+<p>Noong Dec 11, 2026, naglabas ang CICC ng listahan ng 12 scams na madalas ngayong Pasko:</p>
+<ol>
+<li>Fake online shopping</li>
+<li>Fake online sellers</li>
+<li>Fake products</li>
+<li>Fake delivery</li>
+<li>Man-in-the-middle attacks (may sumisingit sa usapan ninyo ng seller o ng bangko)</li>
+<li>Love scams</li>
+<li>Investment scams</li>
+<li>Charity scams (pekeng donation drives)</li>
+<li>Impersonation (nagpapanggap na kakilala, boss, HR o bangko)</li>
+<li>Job scams</li>
+<li>Loan scams</li>
+<li>Travel scams (pekeng booking at staycation deals)</li>
+</ol>
+<p>Ayon naman sa PNP, online selling scams ang pinakamarami ngayong 2026, sinundan ng investment scams at travel at booking scams.</p>
+<h2>Paano malalaman na scam</h2>
+<ul>
+<li><strong>May link para "i-claim" ang 13th month pay o bonus.</strong> Ang 13th month pay ay diretso mula sa employer mo, sa karaniwang paraan ng sweldo ninyo.</li>
+<li><strong>Pinapapalitan ang bank account mo para sa payroll.</strong> Ayon sa Microsoft Philippines, isa ito sa pinakakaraniwang holiday scams: nagpapanggap na HR o katrabaho para mapunta ang sweldo sa account ng scammer.</li>
+<li><strong>Nagmamadali.</strong> "Ngayon lang," "hanggang 5 PM," "last slot na."</li>
+<li><strong>Sobrang baba ng presyo o sobrang laki ng premyo.</strong> Christmas sale na sobrang mura, o "nanalo ka" kahit hindi ka sumali.</li>
+<li><strong>Sa labas ng app pinapabayad.</strong> Pinapadiretso ka sa GCash o bank transfer imbes na sa checkout ng Shopee, Lazada o TikTok Shop.</li>
+<li><strong>Hinihingi ang OTP, MPIN, password o card details.</strong> Walang totoong HR, bangko o courier na hihingi nito.</li>
+</ul>
+<p>Tandaan: maayos na ang grammar ng scams ngayon dahil gumagamit na rin sila ng AI. Hindi na sapat na tingnan lang ang spelling.</p>
+<h2>Ano ang dapat gawin</h2>
+<ul>
+<li><strong>Huwag i-click ang link.</strong> Kung tungkol sa sweldo, tanungin ang HR o boss mo sa paraang alam mo na, hindi sa number o link na nasa message.</li>
+<li><strong>Bumili at magbayad sa loob lang ng app.</strong> Huwag pumayag na "sa GCash na lang, para mas mura."</li>
+<li><strong>I-check ang seller o booking site bago magbayad.</strong> Basahin ang reviews, tingnan kung gaano na katagal ang page, at maghintay muna kung nagdududa.</li>
+<li><strong>Sa charity, sa kilala at opisyal na page lang mag-donate.</strong> Pwede mo ring tanungin ang simbahan o organisasyon mismo.</li>
+<li><strong>I-block at i-report ang number o account.</strong></li>
+</ul>
+<h2>Kung nabiktima ka na</h2>
+<ul>
+<li><strong>Tawagan agad ang bangko o e-wallet mo</strong> para ma-block ang card o account.</li>
+<li><strong>Palitan ang password at MPIN</strong> ng email, e-wallet at bank app mo.</li>
+<li><strong>I-save ang ebidensya:</strong> screenshots, receipts, account names at numbers, at messages.</li>
+<li><strong>Mag-report sa 1326</strong>, ang anti-scam hotline ng CICC, o sa PNP Anti-Cybercrime Group.</li>
+<li><strong>Sabihan ang pamilya at katrabaho</strong> para hindi rin sila mabiktima.</li>
+</ul>
+<h2>Pinagkunan</h2>
+<ul>
+<li><a href="https://www.gmanetwork.com/news/topstories/nation/1012286/explainer-what-are-the-12-scams-of-istmas/story/" rel="noopener">CICC: 12 Scams of Christmas</a> (GMA News, Dec 11, 2026)</li>
+<li><a href="https://tribune.net.ph/2026/11/30/pnp-warns-public-against-online-scams-ahead-of-christmas" rel="noopener">PNP: online scams bago mag-Pasko</a> (Daily Tribune, Nov 30, 2026)</li>
+<li><a href="https://tribune.net.ph/2026/12/08/microsoft-issues-payroll-scam-alert-ahead-of-13th-month-pay" rel="noopener">Microsoft: payroll scam alert</a> (Daily Tribune, Dec 8, 2026)</li>
+<li><a href="https://tribune.net.ph/2026/11/09/dole-reminds-employers-of-deadline-for-13th-month-pay" rel="noopener">DOLE: 13th month pay deadline, Labor Advisory No. 21, s. 2026</a> (Daily Tribune, Nov 9, 2026)</li>
+</ul>
+"""),
+
+dict(
 slug="online-selling-scam",
 title="Online Selling Scam: Bogus Seller at Pekeng Bayad",
 short="Bogus seller, pekeng screenshot ng bayad, at 'nasobrahan ang bayad'.",
