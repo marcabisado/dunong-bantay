@@ -9,7 +9,9 @@ import re, glob
 SITE = "https://bantay.dunong.org"
 OUT = os.path.join(os.path.dirname(__file__), "..")
 TODAY = datetime.date.today().isoformat()
-VER = "8"
+VER = "9"
+# Pages with the wider laptop/tablet layout (style.css .wide); phones look the same.
+WIDE = {"index", "en/index", "na-scam-ako", "saan-magreport", "en/scammed", "en/report"}
 
 # Iisang header para sa lahat ng pages (Taglish at English).
 NAV = {
@@ -89,12 +91,12 @@ def page(path, title, desc, body, schema=None, extra_head="", lang="fil", alt=No
 <link rel="apple-touch-icon" href="/icon-192.png?v=dl">
 <link rel="manifest" href="/manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&display=swap">
-<link rel="stylesheet" href="/header.css?v={VER}b">
+<link rel="stylesheet" href="/header.css?v={VER}">
 <link rel="stylesheet" href="/style.css?v={VER}">
 <script>/* Iisang English / Tagalog na pili sa buong Dunong Bantay */(function(){{var K='bantay-lang',v;try{{v=localStorage.getItem(K)}}catch(e){{}}var h=document.documentElement.lang==='en'?'en':'tl';if((v==='en'||v==='tl')&&v!==h){{var a=document.querySelector('link[rel=alternate][hreflang='+(v==='en'?'en':'fil')+']');if(a)location.replace(new URL(a.href).pathname+location.hash)}}}})()</script>
 {extra_head}{ld}
 </head>
-<body>
+<body{' class="wide"' if path in WIDE else ''}>
 {header(lang, active, alt or ('/en/' if lang == 'fil' else '/'), url_of(path))}
 <main class="wrap">
 {body}
@@ -106,6 +108,7 @@ def page(path, title, desc, body, schema=None, extra_head="", lang="fil", alt=No
 </div></footer>
 {FAMILY}
 <script>document.querySelectorAll('[data-bl]').forEach(function(a){{a.addEventListener('click',function(e){{try{{localStorage.setItem('bantay-lang',a.dataset.bl)}}catch(x){{}}if(a.hasAttribute('aria-current')){{e.preventDefault();return}}e.preventDefault();location.href=a.href+location.hash}})}})</script>
+<script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('/sw.js').catch(function(){{}})</script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "1165dacf41e048e7ae121510588b7a25"}}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
@@ -411,8 +414,9 @@ manifest = {
   "start_url": "/", "scope": "/", "display": "standalone",
   "background_color": "#fbf7f2", "theme_color": "#d9684f",
   "description": "Libreng gabay laban sa scam para sa Pilipino.",
-  "icons": [{"src": "/icon-192.png", "sizes": "192x192", "type": "image/png"},
-            {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}]
+  "icons": [{"src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+            {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+            {"src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]
 }
 open(os.path.join(OUT, "manifest.json"), "w").write(json.dumps(manifest, ensure_ascii=False, indent=2))
 pages = ["/", "/header.css?v=" + VER, "/style.css?v=" + VER, "/favicon.svg", "/na-scam-ako", "/saan-magreport", "/en/scammed", "/en/report", "/gabay/"]
@@ -423,7 +427,7 @@ self.addEventListener('activate',e=>{{e.waitUntil(caches.keys().then(ks=>Promise
 self.addEventListener('fetch',e=>{{
   const u=new URL(e.request.url);
   if(e.request.method!=='GET'||u.origin!==location.origin)return;
-  e.respondWith(fetch(e.request).then(r=>{{const c=r.clone();caches.open(CACHE).then(x=>x.put(e.request,c));return r}})
+  e.respondWith(fetch(e.request).then(r=>{{if(r.ok){{const c=r.clone();caches.open(CACHE).then(x=>x.put(e.request,c))}}return r}})
     .catch(()=>caches.match(e.request,{{ignoreSearch:u.pathname==='/'}}).then(r=>r||caches.match('/'))));
 }});
 """
