@@ -344,4 +344,56 @@ body="""
 <li>Huwag i-share ang link sa group chats. I-report ito bilang scam.</li>
 </ul>
 """),
+dict(
+slug="travel-booking-scam",
+title="Travel at Booking Scam: Pekeng Resort, Promo Ticket at Staycation",
+short="Sobrang murang resort, flight o staycation na pinapabayad ka agad sa personal na account.",
+desc="Bago mag-book para sa Holy Week at summer: paano makikilala ang pekeng resort page, pekeng promo ticket at staycation scam, paano i-check kung legit, at saan magre-report.",
+example="PROMO! 3D2N beach resort + roundtrip ticket, P2,999 na lang for 2 pax! Last 3 slots na lang po. Mag-down payment na sa GCash para ma-reserve, i-PM ang receipt.",
+body="""
+<p class="lead">Kung sobrang mura ang resort, flight o staycation at pinapabayad ka agad sa <strong>personal na GCash o bank account</strong>, huwag munang magbayad. Mag-book lang sa official na website o app ng airline at hotel, o sa accredited na travel agency, at i-check muna kung totoo ang page bago maglabas ng pera.</p>
+<h2>Bakit ngayon dapat mag-ingat</h2>
+<p>Dumarami ang booking scams bago ang Holy Week at summer, kasi ito ang panahon ng pagpaplano ng bakasyon. Ayon sa PNP Anti-Cybercrime Group, may 29 kaso ng pekeng accommodation deals noong Enero hanggang Pebrero 2026 pa lang. Sa Central Visayas, nakatanggap ang DOT 7 ng 198 reklamo mula Setyembre 2025 hanggang Marso 17, 2026, na kinasangkutan ng 26 accredited na resort at hotel na ginaya ng scammers, at mahigit ₱1 milyon ang nawala.</p>
+<h2>Paano ito ginagawa ng scammers</h2>
+<ul>
+<li><strong>Pekeng resort o hotel page.</strong> Kinukuha nila ang totoong litrato at video ng resort, gumagawa ng Facebook page na kamukha nito, at naglalagay ng pekeng comments at reviews.</li>
+<li><strong>Pekeng promo ticket.</strong> Nagpapanggap na konektado sa airline o accredited na travel agency, at nag-aalok ng ticket sa napakababang presyo. Ayon sa CAB, nauuwi ito sa invalid o pekeng booking at dagdag na singil.</li>
+<li><strong>Down payment muna.</strong> Pagkapadala mo ng down payment o buong bayad, iba-block ka na. Ang iba, pagdating sa address, walang resort o hotel pala doon.</li>
+</ul>
+<h2>Paano malalaman na scam</h2>
+<ul>
+<li><strong>Sobrang mura ("too good to be true").</strong> Ito ang unang pain, ayon sa PNP-ACG.</li>
+<li><strong>Sa personal na GCash o bank account ka pinapabayad.</strong> Ang totoong resort at airline ay may official na paraan ng pagbabayad.</li>
+<li><strong>Bagong gawang page, minamadali ka ("last 3 slots").</strong> Ayon sa DOT 7, ito ang palatandaan ng pekeng page, kahit marami pang followers.</li>
+<li><strong>Walang DOT Quality Seal o accreditation number.</strong> Ayon sa DOT, kailangan ng accreditation ang travel agencies at tour operators, kasama ang online bookings.</li>
+</ul>
+<h2>Paano i-check bago magbayad</h2>
+<ol>
+<li><strong>Bumili ng ticket sa official channel lang:</strong> website o app ng airline, ticket office nila, o accredited na travel partner (payo ng CAB).</li>
+<li><strong>Hanapin ang official na page ng resort o hotel</strong>, at doon mismo magtanong. Huwag umasa sa page na nag-message sa iyo o lumabas lang na ad.</li>
+<li><strong>Tingnan kung accredited.</strong> Hanapin ang DOT Quality Seal at accreditation number, at i-check ang listahan ng accredited establishments sa <a href="https://www.lovethephilippines.travel/" rel="noopener">lovethephilippines.travel</a>. Puwede ring tanungin ang LGU kung may permit ang resort.</li>
+<li><strong>Basahin ang reviews</strong> ng ibang biyahero sa labas ng page mismo, at hanapin kung may reklamo.</li>
+<li><strong>Basahin ang fine print</strong> at payment instructions, at siguraduhing may matatanggap kang e-ticket o reservation confirmation (payo ng DTI).</li>
+<li><strong>Huwag magmadali.</strong> Kung nagdududa, huwag munang magbayad.</li>
+</ol>
+<h2>Kung nabiktima ka na</h2>
+<ul>
+<li><strong>Tawagan agad ang bangko o e-wallet mo</strong> at i-report ang transaksyon.</li>
+<li><strong>I-save ang ebidensya:</strong> screenshots ng page at chat, link ng page, account name at number na pinagpadalhan, at resibo.</li>
+<li><strong>Mag-report sa 1326</strong> (CICC) o sa <a href="mailto:report@cicc.gov.ph">report@cicc.gov.ph</a>, o sa PNP Anti-Cybercrime Group.</li>
+<li><strong>Kung totoong negosyo pero hindi tumupad sa booking</strong>, mag-reklamo sa DTI: <a href="mailto:consumercare@dti.gov.ph">consumercare@dti.gov.ph</a>.</li>
+<li><strong>Sabihan ang resort o airline na ginaya</strong> para mapa-takedown nila ang pekeng page.</li>
+</ul>
+<h2>Pinagkunan</h2>
+<ul>
+<li><a href="https://tribune.net.ph/2026/03/11/pnp-warns-public-vs-fake-online-vacation-accommodation-scams" rel="noopener">PNP-ACG: babala laban sa pekeng vacation accommodation</a> (Daily Tribune, Mar 11, 2026)</li>
+<li><a href="https://www.diskurso.ph/news/2026/03/12/too-good-to-be-true-bogus-summer-promos-trap-unsuspecting-pinoys-pnp-warns" rel="noopener">PNP-ACG: bogus summer promos at LGU permit check</a> (Diskurso PH, Mar 12, 2026)</li>
+<li><a href="https://www.sunstar.com.ph/cebu/central-visayas-loses-p1m-to-online-booking-scams" rel="noopener">DOT 7, PRO-7 at CICC: "Turista iWAS Scam"</a> (SunStar Cebu, Mar 23, 2026)</li>
+<li><a href="https://mb.com.ph/2026/03/24/dot-7-launches-campaign-vs-online-booking-scams" rel="noopener">DOT 7: campaign laban sa online booking scams</a> (Manila Bulletin, Mar 24, 2026)</li>
+<li><a href="https://context.ph/2025/12/31/cab-warns-public-vs-fake-airline-ticket-sellers/" rel="noopener">CAB: babala laban sa pekeng airline ticket sellers</a> (Context.ph, Dec 31, 2025)</li>
+<li><a href="https://www.abs-cbn.com/business/2024/5/21/dti-warns-public-vs-travel-booking-scams-1702" rel="noopener">DTI: babala laban sa travel booking scams</a> (ABS-CBN News, May 21, 2024)</li>
+<li><a href="https://alpha.pna.gov.ph/articles/1070362" rel="noopener">DOT: babala laban sa non-accredited travel businesses</a> (PNA)</li>
+</ul>
+<p class="note">Huling na-check: December 23, 2026</p>
+"""),
 ]
