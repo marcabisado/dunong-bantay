@@ -322,4 +322,54 @@ body="""
 <li>Don't share the link in group chats. Report it as a scam.</li>
 </ul>
 """),
+"travel-booking-scam": dict(
+title="Travel and Booking Scams: Fake Resorts, Promo Tickets and Staycations",
+short="A too-cheap resort, flight or staycation that wants payment to a personal account right away.",
+desc="Before you book for Holy Week and summer: how to spot fake resort pages, fake promo tickets and staycation scams, how to check if a booking is legit, and where to report.",
+body="""
+<p class="lead">If a resort, flight or staycation is unusually cheap and you are asked to pay right away to a <strong>personal GCash or bank account</strong>, don't pay yet. Book only on the airline's or hotel's official website or app, or through an accredited travel agency, and check that the page is real before you send any money.</p>
+<h2>Why to be careful now</h2>
+<p>Booking scams rise before Holy Week and summer, when families plan their trips. The PNP Anti-Cybercrime Group recorded 29 cases of fake accommodation deals in January and February 2026 alone. In Central Visayas, DOT 7 received 198 complaints from September 2025 to March 17, 2026, involving 26 accredited resorts and hotels that scammers copied, with losses of over ₱1 million.</p>
+<h2>How scammers do it</h2>
+<ul>
+<li><strong>Fake resort or hotel page.</strong> They take a real resort's photos and videos, make a Facebook page that looks like it, and add fake comments and reviews.</li>
+<li><strong>Fake promo tickets.</strong> They claim a link to an airline or accredited travel agency and offer tickets at very low prices. The CAB says this leads to invalid or fake bookings and extra charges.</li>
+<li><strong>Down payment first.</strong> Once you send a down payment or the full amount, they block you. Some victims arrive at the address and find no resort or hotel there.</li>
+</ul>
+<h2>How to tell it's a scam</h2>
+<ul>
+<li><strong>Unusually cheap ("too good to be true").</strong> This is the first bait, according to the PNP-ACG.</li>
+<li><strong>You're told to pay a personal GCash or bank account.</strong> Real resorts and airlines have official ways to pay.</li>
+<li><strong>A newly created page that rushes you ("last 3 slots").</strong> DOT 7 says these are signs of a fake page, even one with many followers.</li>
+<li><strong>No DOT Quality Seal or accreditation number.</strong> The DOT says travel agencies and tour operators, including online bookings, need accreditation.</li>
+</ul>
+<h2>How to check before you pay</h2>
+<ol>
+<li><strong>Buy tickets only through official channels:</strong> the airline's website or app, its ticket offices, or an accredited travel partner (CAB advice).</li>
+<li><strong>Find the resort's or hotel's official page</strong> and ask there. Don't rely on a page that messaged you or showed up as an ad.</li>
+<li><strong>Check accreditation.</strong> Look for the DOT Quality Seal and accreditation number, and check the list of accredited establishments at <a href="https://www.lovethephilippines.travel/" rel="noopener">lovethephilippines.travel</a>. You can also ask the LGU whether the resort has a permit.</li>
+<li><strong>Read reviews</strong> from other travelers outside the page itself, and look for complaints.</li>
+<li><strong>Read the fine print</strong> and payment instructions, and make sure you will get an e-ticket or reservation confirmation (DTI advice).</li>
+<li><strong>Don't rush.</strong> If in doubt, don't pay yet.</li>
+</ol>
+<h2>If you were already scammed</h2>
+<ul>
+<li><strong>Call your bank or e-wallet right away</strong> and report the transaction.</li>
+<li><strong>Save the evidence:</strong> screenshots of the page and chat, the page link, the account name and number you paid, and receipts.</li>
+<li><strong>Report to 1326</strong> (CICC) or <a href="mailto:report@cicc.gov.ph">report@cicc.gov.ph</a>, or to the PNP Anti-Cybercrime Group.</li>
+<li><strong>If a real business didn't honor your booking</strong>, complain to the DTI: <a href="mailto:consumercare@dti.gov.ph">consumercare@dti.gov.ph</a>.</li>
+<li><strong>Tell the resort or airline that was copied</strong> so they can get the fake page taken down.</li>
+</ul>
+<h2>Sources</h2>
+<ul>
+<li><a href="https://tribune.net.ph/2026/03/11/pnp-warns-public-vs-fake-online-vacation-accommodation-scams" rel="noopener">PNP-ACG warns against fake vacation accommodation</a> (Daily Tribune, Mar 11, 2026)</li>
+<li><a href="https://www.diskurso.ph/news/2026/03/12/too-good-to-be-true-bogus-summer-promos-trap-unsuspecting-pinoys-pnp-warns" rel="noopener">PNP-ACG: bogus summer promos and the LGU permit check</a> (Diskurso PH, Mar 12, 2026)</li>
+<li><a href="https://www.sunstar.com.ph/cebu/central-visayas-loses-p1m-to-online-booking-scams" rel="noopener">DOT 7, PRO-7 and CICC: "Turista iWAS Scam"</a> (SunStar Cebu, Mar 23, 2026)</li>
+<li><a href="https://mb.com.ph/2026/03/24/dot-7-launches-campaign-vs-online-booking-scams" rel="noopener">DOT 7 campaign against online booking scams</a> (Manila Bulletin, Mar 24, 2026)</li>
+<li><a href="https://context.ph/2025/12/31/cab-warns-public-vs-fake-airline-ticket-sellers/" rel="noopener">CAB warns against fake airline ticket sellers</a> (Context.ph, Dec 31, 2025)</li>
+<li><a href="https://www.abs-cbn.com/business/2024/5/21/dti-warns-public-vs-travel-booking-scams-1702" rel="noopener">DTI warns against travel booking scams</a> (ABS-CBN News, May 21, 2024)</li>
+<li><a href="https://alpha.pna.gov.ph/articles/1070362" rel="noopener">DOT warns against non-accredited travel businesses</a> (PNA)</li>
+</ul>
+<p class="note">Last checked: December 23, 2026</p>
+"""),
 }
