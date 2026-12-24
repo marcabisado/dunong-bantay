@@ -4,6 +4,7 @@ from guides import GUIDES
 from guides_en import GUIDES_EN
 import help as helpdata
 import directory
+import papeles
 import re, glob
 
 SITE = "https://bantay.dunong.org"
@@ -135,7 +136,7 @@ home_body = """
   <p>Simpleng gabay sa mga karaniwang scam sa Pilipinas: paano ito gumagana, paano makikilala, at ano ang gagawin.</p>
 </section>
 <a class="sos" href="/na-scam-ako"><strong>🆘 Na-scam ka? Alamin ang gagawin ngayon</strong><span>Piliin ang nangyari at sundin ang mga hakbang, isa-isa →</span></a>
-""" + guide_cards() + """
+""" + papeles.promo("fil") + guide_cards() + """
 <div class="hotline">
   <div style="font-size:2rem">☎️</div>
   <div><a class="num" href="tel:1326">1326</a><br><span class="note">Anti-scam hotline ng gobyerno (CICC). Libre, 24/7, kasama ang holidays.</span></div>
@@ -175,7 +176,7 @@ for g in GUIDES:
 gi = """
 <section class="hero"><h1>Gabay laban sa scam</h1>
 <p>Simpleng paliwanag ng mga karaniwang scam sa Pilipinas — paano ito gumagana, paano makikilala, at ano ang gagawin.</p></section>
-""" + guide_cards() + """
+""" + papeles.promo("fil") + guide_cards() + """
 <div class="cta-box"><p><strong>Nabiktima ng scam?</strong></p><a class="btn" href="/saan-magreport">🚨 Saan magre-report</a></div>
 """
 page("gabay/index", "Gabay Laban sa Scam sa Pilipinas | Dunong Bantay",
@@ -221,7 +222,7 @@ home_body_en = """
   <p>Simple guides to common scams in the Philippines: how they work, how to recognize them, and what to do.</p>
 </section>
 <a class="sos" href="/en/scammed"><strong>🆘 Got scammed? See what to do now</strong><span>Pick what happened and follow the steps, one at a time →</span></a>
-""" + guide_cards(lang="en") + """
+""" + papeles.promo("en") + guide_cards(lang="en") + """
 <div class="hotline">
   <div style="font-size:2rem">☎️</div>
   <div><a class="num" href="tel:1326">1326</a><br><span class="note">The government's anti-scam hotline (CICC). Free, 24/7, holidays included.</span></div>
@@ -262,7 +263,7 @@ for g in GUIDES:
 gi_en = """
 <section class="hero"><h1>Guides against scams</h1>
 <p>Simple explanations of common scams in the Philippines — how they work, how to recognize them, and what to do.</p></section>
-""" + guide_cards(lang="en") + """
+""" + papeles.promo("en") + guide_cards(lang="en") + """
 <div class="cta-box"><p><strong>Been scammed?</strong></p><a class="btn" href="/en/report">🚨 Where to report</a></div>
 """
 page("en/guides/index", "Guides Against Scams in the Philippines | Dunong Bantay",
@@ -396,6 +397,9 @@ for _lang in ("fil", "en"):
                       "text": re.sub(r"<[^>]+>", "", " ".join(x[_lang]["now"]))} for x in helpdata.SITUATIONS]}
     page(_T["path"], _T["title"], _T["desc"], help_body(_lang), schema=_faq, lang=_lang, alt=_T["alt"], active="help")
 
+# ---------- Papeles nang walang fixer (both languages) ----------
+papeles.build(page, SITE)
+
 # ---------- 404 ----------
 page("404", "Hindi makita ang page | Dunong Bantay", "Hindi makita ang page.",
      '<section class="hero"><h1>Hindi makita ang page</h1><p>Baka mali ang link. <a href="/">Bumalik sa home</a> o <a href="/gabay/">tingnan ang mga gabay</a>.</p>'
@@ -404,6 +408,7 @@ page("404", "Hindi makita ang page | Dunong Bantay", "Hindi makita ang page.",
 # ---------- sitemap, robots, CNAME, manifest, service worker ----------
 urls = ["/", "/gabay/", "/na-scam-ako", "/saan-magreport", "/tungkol"] + [f"/gabay/{g['slug']}" for g in GUIDES]
 urls += ["/en/", "/en/guides/", "/en/scammed", "/en/report", "/en/about"] + [f"/en/guides/{g['slug']}" for g in GUIDES]
+urls += papeles.URLS
 sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + \
      "".join(f"  <url><loc>{SITE}{u}</loc><lastmod>{TODAY}</lastmod></url>\n" for u in urls) + "</urlset>\n"
 open(os.path.join(OUT, "sitemap.xml"), "w").write(sm)
@@ -419,8 +424,8 @@ manifest = {
             {"src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}]
 }
 open(os.path.join(OUT, "manifest.json"), "w").write(json.dumps(manifest, ensure_ascii=False, indent=2))
-pages = ["/", "/header.css?v=" + VER, "/style.css?v=" + VER, "/favicon.svg", "/na-scam-ako", "/saan-magreport", "/en/scammed", "/en/report", "/gabay/"]
-sw = f"""const CACHE='bantay-v{VER}';
+pages = ["/", "/header.css?v=" + VER, "/style.css?v=" + VER, "/favicon.svg", "/na-scam-ako", "/saan-magreport", "/en/scammed", "/en/report", "/gabay/"] + papeles.ASSETS + papeles.URLS
+sw = f"""const CACHE='bantay-v{VER}-papeles1';
 const CORE={json.dumps(pages)};
 self.addEventListener('install',e=>{{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))}});
 self.addEventListener('activate',e=>{{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))}});
@@ -428,7 +433,7 @@ self.addEventListener('fetch',e=>{{
   const u=new URL(e.request.url);
   if(e.request.method!=='GET'||u.origin!==location.origin)return;
   e.respondWith(fetch(e.request).then(r=>{{if(r.ok){{const c=r.clone();caches.open(CACHE).then(x=>x.put(e.request,c))}}return r}})
-    .catch(()=>caches.match(e.request,{{ignoreSearch:u.pathname==='/'}}).then(r=>r||caches.match('/'))));
+    .catch(()=>caches.match(e.request,{{ignoreSearch:!/\\.(css|js)$/.test(u.pathname)}}).then(r=>r||caches.match('/'))));
 }});
 """
 open(os.path.join(OUT, "sw.js"), "w").write(sw)

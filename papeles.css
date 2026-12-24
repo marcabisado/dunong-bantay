@@ -1,0 +1,23 @@
+/* Papeles nang walang fixer: checklists (/papeles/, /en/papers/) */
+.offline{background:var(--green-soft);color:#205c39;border-radius:12px;padding:10px 14px;font-size:.93rem;font-weight:600}
+.facts{margin:16px 0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px 16px}
+.facts div{display:flex;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.facts div:last-child{border-bottom:0}
+.facts dt{flex:0 0 125px;font-weight:700}
+.facts dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.plist{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--green);border-radius:12px;padding:4px 16px 8px;margin:14px 0}
+.plist h3{font-size:1.05rem;margin:12px 0 4px}
+.cnt{display:inline-block;font-size:.82rem;font-weight:600;color:var(--green);margin-left:4px}
+.plist ul{list-style:none;margin:0;padding:0}
+.plist li{border-bottom:1px dashed var(--line)}
+.plist li:last-child{border-bottom:0}
+.plist label{display:flex;gap:12px;align-items:flex-start;padding:11px 0;cursor:pointer}
+.plist input{width:22px;height:22px;margin:2px 0 0;flex:none;accent-color:var(--green)}
+.plist input:checked+span{opacity:.6;text-decoration:line-through}
+.papel ol li,.papel>ul li,article>ol li{margin:7px 0}
+.papel h3{margin:16px 0 2px;font-size:1.05rem}
+.papel h3+p{margin-top:2px}
+.sites{width:100%;border-collapse:collapse;font-size:.95rem}
+.sites th,.sites td{text-align:left;vertical-align:top;padding:9px 6px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.sites th{width:45%}
+@media print{.dbar,.dfol,.bh,.ptools,.offline,.tick,.crumbs,.grid,.example-msg,article+h2{display:none!important}.plist{break-inside:avoid}.plist input:checked+span{opacity:1;text-decoration:none}}

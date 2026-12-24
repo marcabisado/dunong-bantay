@@ -94,6 +94,11 @@ def build(lang):
              t("Online seller o tindahan na kilala ang pangalan o address pero hindi nagdeliver o nanloko. Kung hindi kilala ang seller, sa PNP o NBI dumiretso.",
                "An online seller or shop whose name or address is known but didn't deliver or cheated you. If the seller is unknown, go to the PNP or NBI instead."),
              [tel("1384", "1-384 (1-DTI)"), mail("consumercare@dti.gov.ph")]),
+        card("arta", "📄", t("ARTA at 8888", "ARTA and 8888"),
+             t("Fixer sa opisina ng gobyerno, o empleyadong humihingi ng dagdag na bayad para mapabilis ang papeles.",
+               "A fixer at a government office, or an employee asking for extra money to speed up your papers."),
+             [tel("12782", "1-ARTA (12782)"), mail("complaints@arta.gov.ph"), tel("8888"),
+              f'<a href="{t("/papeles/", "/en/papers/")}">{t("Checklist ng papeles nang walang fixer", "Checklists for papers without a fixer")}</a>']),
     ]
 
     text = [
