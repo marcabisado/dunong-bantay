@@ -425,7 +425,7 @@ manifest = {
 }
 open(os.path.join(OUT, "manifest.json"), "w").write(json.dumps(manifest, ensure_ascii=False, indent=2))
 pages = ["/", "/header.css?v=" + VER, "/style.css?v=" + VER, "/favicon.svg", "/na-scam-ako", "/saan-magreport", "/en/scammed", "/en/report", "/gabay/"] + papeles.ASSETS + papeles.URLS
-sw = f"""const CACHE='bantay-v{VER}-papeles1';
+sw = f"""const CACHE='bantay-v{VER}-papeles2';
 const CORE={json.dumps(pages)};
 self.addEventListener('install',e=>{{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))}});
 self.addEventListener('activate',e=>{{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))}});

@@ -23,6 +23,40 @@
     });
     document.getElementById('pprint').addEventListener('click', function () { window.print(); });
     count();
+
+    /* "Alin ka rito?": show only the chosen checklist. All of them show until someone picks. */
+    var pk = document.getElementById('ppick');
+    if (pk) {
+      var chips = [].slice.call(pk.querySelectorAll('[data-list]')), slot = 'pick:' + location.pathname.split('/').pop();
+      var show = function (id) {
+        [].forEach.call(box.querySelectorAll('.plist'), function (s) { s.hidden = !!id && s.id !== id; });
+        chips.forEach(function (c) { c.setAttribute('aria-pressed', c.dataset.list === id ? 'true' : 'false'); });
+      };
+      var known = function (id) { return chips.some(function (c) { return id && c.dataset.list === id; }); };
+      chips.forEach(function (c) {
+        c.addEventListener('click', function () {
+          var id = c.dataset.list; show(id);
+          if (id) store[slot] = id; else delete store[slot];
+          save();
+        });
+      });
+      var fromHash = function () { var h = location.hash.slice(1); if (known(h)) { show(h); return true; } return false; };
+      pk.hidden = false;
+      if (!fromHash()) show(known(store[slot]) ? store[slot] : '');
+      window.addEventListener('hashchange', fromHash);
+    }
+  }
+
+  var sh = document.getElementById('pshare');
+  if (sh && (navigator.share || navigator.clipboard)) {
+    var label = sh.textContent;
+    sh.hidden = false;
+    sh.addEventListener('click', function () {
+      if (navigator.share) { navigator.share({ title: document.title, url: sh.dataset.url }).catch(function () {}); return; }
+      navigator.clipboard.writeText(sh.dataset.url).then(function () {
+        sh.textContent = sh.dataset.copied; setTimeout(function () { sh.textContent = label; }, 2500);
+      }).catch(function () {});
+    });
   }
   var note = document.getElementById('offline');
   if (note && 'caches' in window && 'serviceWorker' in navigator) {

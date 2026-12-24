@@ -24,8 +24,8 @@
 <link rel="stylesheet" href="/header.css?v=9">
 <link rel="stylesheet" href="/style.css?v=9">
 <script>/* Iisang English / Tagalog na pili sa buong Dunong Bantay */(function(){var K='bantay-lang',v;try{v=localStorage.getItem(K)}catch(e){}var h=document.documentElement.lang==='en'?'en':'tl';if((v==='en'||v==='tl')&&v!==h){var a=document.querySelector('link[rel=alternate][hreflang='+(v==='en'?'en':'fil')+']');if(a)location.replace(new URL(a.href).pathname+location.hash)}})()</script>
-<link rel="stylesheet" href="/papeles.css?v=1">
-<script src="/papeles.js?v=1" defer></script>
+<link rel="stylesheet" href="/papeles.css?v=2">
+<script src="/papeles.js?v=2" defer></script>
 
 </head>
 <body>
@@ -37,10 +37,11 @@
 <section class="hero"><span class="pill">Libre · Gumagana kahit offline</span><h1>Kumuha ng papeles nang walang fixer.</h1><p>Kapag alam mo ang requirements at totoong bayad, wala nang maibebenta sa iyo ang fixer. Piliin ang papeles na kailangan mo.</p></section>
 <p class="offline" id="offline" hidden>📥 Naka-save na sa device na ito. Mabubuksan mo kahit walang internet.</p>
 <div class="grid"><a class="gcard" href="/papeles/psa-birth-certificate"><strong><span aria-hidden="true">📜</span> PSA birth certificate</strong><span>Sino ang puwedeng kumuha, ano ang dadalhin, at alin ang totoong website.</span></a><a class="gcard" href="/papeles/nbi-clearance"><strong><span aria-hidden="true">🔎</span> NBI clearance</strong><span>Dalawang ID, isang official na website, at ang totoo tungkol sa HIT.</span></a><a class="gcard" href="/papeles/passport"><strong><span aria-hidden="true">🛂</span> Passport</strong><span>Libre ang appointment. Checklist para sa bago, renewal, bata at nawalang passport.</span></a><a class="gcard" href="/papeles/sss"><strong><span aria-hidden="true">🧾</span> SSS number</strong><span>Libre at online ang pagkuha. Huwag ibigay ang My.SSS login kahit kanino.</span></a><a class="gcard" href="/papeles/philhealth"><strong><span aria-hidden="true">🏥</span> PhilHealth</strong><span>Walang bayad ang PhilHealth ID at MDR. Narito ang dadalhin.</span></a><a class="gcard" href="/papeles/pag-ibig"><strong><span aria-hidden="true">🏠</span> Pag-IBIG MID number</strong><span>Libre ang registration. Magkaiba ang RTN at MID, at ito ang ginagamit na panloloko.</span></a></div>
+<nav class="jump" aria-label="Lumipat sa"><a href="#sino">Sino ang fixer</a><a href="#iwas">5 paraan</a><a href="#sites">Official websites</a><a href="#naibigay">Naibigay ko na</a><a href="#report">I-report</a></nav>
 <article>
-<h2>Sino ang fixer?</h2>
+<h2 id="sino">Sino ang fixer?</h2>
 <p>Ang fixer ay taong nangangakong mapapabilis ang papeles mo kapalit ng bayad, may kakilala man siya sa loob o wala. Bawal ito sa ilalim ng <strong>RA 11032</strong>. Ang parusa ay 1 hanggang 6 na taong kulong at multang ₱500,000 hanggang ₱2,000,000. <a href="https://presyo.dunong.org/guides/iwas-fixer/" rel="noopener">Basahin ang tungkol sa batas</a>.</p>
-<h2>5 paraan para makaiwas</h2>
+<h2 id="iwas">5 paraan para makaiwas</h2>
 <ol>
 <li><strong>I-type mismo ang address</strong> ng official website. Huwag dumaan sa ad, Facebook post o link sa chat.</li>
 <li><strong>Alamin ang totoong bayad.</strong> Tingnan sa <a href="https://presyo.dunong.org/papeles/" rel="noopener">Presyo ng Papeles</a> ng Dunong Presyo.</li>
@@ -48,10 +49,12 @@
 <li><strong>Huwag ipadala ang ID, selfie, pirma, password o OTP</strong> sa hindi mo kilala. Puwede itong gamitin sa loan o account na nakapangalan sa iyo.</li>
 <li><strong>Magtanong sa information desk o guard na naka-uniform</strong>, hindi sa lumalapit sa iyo sa labas ng office.</li>
 </ol>
-<h2>Mga official na website</h2>
+<h2 id="sites">Mga official na website</h2>
 <p>Karaniwang nagtatapos sa <strong>.gov.ph</strong> ang website ng gobyerno. Hindi sakop nito ang dalawang site para sa online order ng PSA documents, kaya tandaan ang eksaktong address.</p>
 <table class="sites"><tbody><tr><th scope="row">PSA (outlet at appointment)</th><td><a href="https://psa.gov.ph/" rel="noopener">psa.gov.ph</a></td></tr><tr><th scope="row">PSA (order online)</th><td><a href="https://www.psaserbilis.com.ph/" rel="noopener">psaserbilis.com.ph</a><br><a href="https://psahelpline.ph/" rel="noopener">psahelpline.ph</a></td></tr><tr><th scope="row">NBI clearance</th><td><a href="https://clearance.nbi.gov.ph/" rel="noopener">clearance.nbi.gov.ph</a></td></tr><tr><th scope="row">Passport</th><td><a href="https://www.passport.gov.ph/" rel="noopener">passport.gov.ph</a></td></tr><tr><th scope="row">SSS</th><td><a href="https://www.sss.gov.ph/" rel="noopener">sss.gov.ph</a></td></tr><tr><th scope="row">PhilHealth</th><td><a href="https://www.philhealth.gov.ph/" rel="noopener">philhealth.gov.ph</a></td></tr><tr><th scope="row">Pag-IBIG</th><td><a href="https://www.pagibigfund.gov.ph/" rel="noopener">pagibigfund.gov.ph</a></td></tr></tbody></table>
-<h2>Naibigay mo na ang ID o pera sa fixer?</h2>
+<h2>May official na app din: eGovPH</h2>
+<p>Libre ang <strong>eGovPH</strong>, ang app ng gobyerno (gawa ng DICT). Doon puwedeng magsimula ng NBI clearance appointment, mag-request ng PSA documents, at buksan ang SSS, PhilHealth at Pag-IBIG. Kailangan ng National ID details at selfie para ma-verify. I-download lang ito sa Google Play o App Store, hindi sa link na galing sa chat. <a href="https://filipiknow.net/egovph-app-guide/" rel="noopener">Basahin ang gabay sa eGovPH</a>.</p>
+<h2 id="naibigay">Naibigay mo na ang ID o pera sa fixer?</h2>
 <ul>
 <li>Itigil ang pagbabayad, kahit sabihing "kulang na lang ng konti."</li>
 <li>I-screenshot ang usapan, pangalan, number at resibo.</li>
@@ -59,10 +62,11 @@
 <li>Huwag gamitin ang dokumentong galing sa fixer. Kung peke ito, ikaw ang puwedeng managot.</li>
 </ul>
 <p><a href="/na-scam-ako">Sundin ang step-by-step na gagawin →</a></p>
-<h2>🚨 May fixer? I-report</h2>
+<h2 id="report">🚨 May fixer? I-report</h2>
 <ul class="contacts"><li><strong>ARTA</strong> (Anti-Red Tape Authority): <a class="tel" href="tel:12782">📞 1-ARTA (12782)</a> · <a href="mailto:complaints@arta.gov.ph">✉️ complaints@arta.gov.ph</a></li><li><strong>Citizens' Complaint Center</strong>: <a class="tel" href="tel:8888">📞 8888</a></li><li><strong>Kung online scam o nawalan ka ng pera</strong>: <a class="tel" href="tel:1326">📞 1326</a> (CICC)</li></ul>
 <h2>First-time jobseeker ka ba?</h2>
 <p>May mga papeles na libre para sa iyo sa ilalim ng RA 11261, kasama ang NBI clearance at PSA birth certificate. <a href="https://presyo.dunong.org/guides/libreng-papeles-first-time-jobseeker/" rel="noopener">Tingnan kung ano ang sakop</a>.</p>
+<div class="pshare"><p>May kakilala kang kukuha ng papeles? I-share ito para makaiwas siya sa fixer.</p><button type="button" class="btn ghost small" id="pshare" hidden data-url="https://bantay.dunong.org/papeles/" data-copied="✅ Nakopya ang link">📤 I-share</button> <a class="btn ghost small" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fbantay.dunong.org%2Fpapeles%2F" target="_blank" rel="noopener">Facebook</a></div>
 <h2>Pinagkunan</h2>
 <ul><li><a href="https://lawphil.net/statutes/repacts/ra2018/ra_11032_2018.html" rel="noopener">Republic Act No. 11032 (Lawphil)</a></li><li><a href="https://presyo.dunong.org/guides/iwas-fixer/" rel="noopener">Dunong Presyo: Iwas fixer</a></li><li><a href="https://presyo.dunong.org/papeles/" rel="noopener">Dunong Presyo: Presyo ng Papeles</a></li></ul>
 <p class="note">Huling na-check: Disyembre 24, 2026. Puwedeng magbago ang bayad at requirements, kaya tingnan din ang official na website bago umalis ng bahay. Hindi konektado ang Dunong sa alinmang ahensya ng gobyerno.</p></article>

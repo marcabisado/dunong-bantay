@@ -20,4 +20,13 @@
 .sites{width:100%;border-collapse:collapse;font-size:.95rem}
 .sites th,.sites td{text-align:left;vertical-align:top;padding:9px 6px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
 .sites th{width:45%}
-@media print{.dbar,.dfol,.bh,.ptools,.offline,.tick,.crumbs,.grid,.example-msg,article+h2{display:none!important}.plist{break-inside:avoid}.plist input:checked+span{opacity:1;text-decoration:none}}
+h2[id],.plist{scroll-margin-top:72px}
+.jump a{padding:9px 13px}
+.ppick{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.ppick[hidden],.plist[hidden],#pshare[hidden]{display:none}
+.ppick strong{flex:0 0 100%}
+.ppick .chip{flex:0 1 auto}
+.pshare{background:var(--brand-soft);border-radius:12px;padding:12px 16px;margin:24px 0}
+.pshare p{margin:0 0 10px;font-weight:600}
+.pshare .btn{background:#fff}
+@media print{.jump,.ppick,.pshare,.dbar,.dfol,.bh,.ptools,.offline,.tick,.crumbs,.grid,.example-msg,article+h2{display:none!important}.plist{break-inside:avoid}.plist input:checked+span{opacity:1;text-decoration:none}}
